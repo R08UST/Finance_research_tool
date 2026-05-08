@@ -260,3 +260,8 @@ def test_sync_returns_auth_expired_immediately():
     assert result["error"] == "auth_expired"
     # Did NOT iterate to second filing
     assert client.add_pdf_source.call_count == 1
+    # Lock the contract: auth-abort payload exposes partial counters so the
+    # user can see how far we got before having to re-auth.
+    assert result.get("added") == 0
+    assert result.get("skipped") == 0
+    assert "errors" in result

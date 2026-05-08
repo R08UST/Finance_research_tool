@@ -12,6 +12,9 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from src.services.notebook_client import NotebookAuthError, NotebookRpcError
+from src.services.pdf_downloader import PdfDownloadError
+
 logger = logging.getLogger(__name__)
 
 
@@ -151,10 +154,6 @@ def _resolve_or_create_notebook(
             )
         raise
     return repo.find_by_id(notebook_id)
-
-
-from src.services.notebook_client import NotebookAuthError, NotebookRpcError
-from src.services.pdf_downloader import PdfDownloadError
 
 
 def _handle_notebook_sync(
