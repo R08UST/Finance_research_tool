@@ -43,3 +43,60 @@ class NotebookRepository:
             .filter(NotebookResearch.notebook_id == notebook_id)
             .one_or_none()
         )
+
+    def create_active(
+        self,
+        *,
+        notebook_id: str,
+        label: str,
+        label_kind: str,
+        code: Optional[str] = None,
+        persona_set: bool = False,
+    ) -> NotebookResearch:
+        """Create the local row only after the cloud notebook is confirmed.
+
+        Caller must NOT call this until ``client.create_notebook`` and
+        ``client.configure_persona`` (if any) have both succeeded.
+        """
+        if label_kind not in ("code", "theme"):
+            raise ValueError(f"label_kind must be 'code' or 'theme', got {label_kind!r}")
+        nb = NotebookResearch(
+            notebook_id=notebook_id, label=label, label_kind=label_kind,
+            code=code, persona_set=persona_set,
+        )
+        self.session.add(nb)
+        return nb
+
+    def record_source(
+        self,
+        *,
+        notebook_id: str,
+        content_hash: str,
+        source_id: str,
+        title: Optional[str] = None,
+        date: Optional[str] = None,
+        source_url: Optional[str] = None,
+        code: Optional[str] = None,
+    ) -> NotebookSource:
+        src = NotebookSource(
+            notebook_id=notebook_id, content_hash=content_hash,
+            source_id=source_id, title=title, date=date,
+            source_url=source_url, code=code,
+        )
+        self.session.add(src)
+        return src
+
+    def is_source_synced(self, notebook_id: str, content_hash: str) -> bool:
+        return (
+            self.session.query(NotebookSource)
+            .filter(NotebookSource.notebook_id == notebook_id,
+                    NotebookSource.content_hash == content_hash)
+            .one_or_none()
+            is not None
+        )
+
+    def update_last_synced(self, notebook_id: str) -> None:
+        self.session.query(NotebookResearch).filter(
+            NotebookResearch.notebook_id == notebook_id
+        ).update({NotebookResearch.last_synced_at: sa.func.now()},
+                 synchronize_session=False)
