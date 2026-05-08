@@ -129,3 +129,134 @@ def test_compensation_logs_orphan_when_cleanup_fails(caplog):
                 codes=["600519"], notebook_name=None, repo=repo, client=client,
                 company_name=resolver, persona_text="x")
     assert any("orphan notebook" in r.message for r in caplog.records)
+
+
+from src.services.pdf_downloader import DownloadedPdf, Filing
+
+
+def _filing(url, title="x", date="2025-04-28"):
+    return Filing(date=date, title=title, type="年报", url=url, code="600519")
+
+
+def _dpdf(content_hash, path="/tmp/x.pdf", size=10):
+    from pathlib import Path
+    return DownloadedPdf(path=Path(path), content_hash=content_hash, bytes_size=size)
+
+
+def test_sync_single_code_added_count(tmp_path):
+    from src.agent.tools.notebook_tools import _handle_notebook_sync
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb-1")
+    repo.is_source_synced.return_value = False
+    client = MagicMock()
+    client.add_pdf_source.return_value = "src-1"
+    fetcher = MagicMock()
+    fetcher.list_filings.return_value = [_filing("http://x/1.pdf")]
+    downloader = MagicMock()
+    downloader.download.return_value = _dpdf("hash1")
+
+    result = _handle_notebook_sync(
+        codes=["600519"], notebook_name=None, years=3, all_=False,
+        repo=repo, client=client, fetcher=fetcher, downloader=downloader,
+        pdf_root=tmp_path, persona_text="x", company_name=lambda c: "茅台",
+    )
+    assert result["ok"] is True
+    assert result["added"] == 1
+    assert result["skipped"] == 0
+    assert result["total"] == 1
+
+
+def test_sync_skips_already_synced_by_content_hash(tmp_path):
+    from src.agent.tools.notebook_tools import _handle_notebook_sync
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb-1")
+    repo.is_source_synced.return_value = True   # already synced
+    client = MagicMock()
+    fetcher = MagicMock()
+    fetcher.list_filings.return_value = [_filing("http://x/1.pdf")]
+    downloader = MagicMock()
+    downloader.download.return_value = _dpdf("hash1")
+
+    result = _handle_notebook_sync(
+        codes=["600519"], notebook_name=None, years=3, all_=False,
+        repo=repo, client=client, fetcher=fetcher, downloader=downloader,
+        pdf_root=tmp_path, persona_text="x", company_name=lambda c: "茅台",
+    )
+    assert result["added"] == 0
+    assert result["skipped"] == 1
+    client.add_pdf_source.assert_not_called()
+
+
+def test_sync_compensates_when_record_source_fails(tmp_path):
+    from src.agent.tools.notebook_tools import _handle_notebook_sync
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb-1")
+    repo.is_source_synced.return_value = False
+    repo.record_source.side_effect = RuntimeError("disk full")
+    client = MagicMock()
+    client.add_pdf_source.return_value = "src-1"
+    fetcher = MagicMock()
+    fetcher.list_filings.return_value = [_filing("http://x/1.pdf")]
+    downloader = MagicMock()
+    downloader.download.return_value = _dpdf("hash1")
+
+    result = _handle_notebook_sync(
+        codes=["600519"], notebook_name=None, years=3, all_=False,
+        repo=repo, client=client, fetcher=fetcher, downloader=downloader,
+        pdf_root=tmp_path, persona_text="x", company_name=lambda c: "茅台",
+    )
+    assert result["added"] == 0
+    assert len(result["errors"]) == 1
+    client.delete_source.assert_called_once_with("nb-1", "src-1")
+
+
+def test_sync_multi_code_into_theme_notebook(tmp_path):
+    from src.agent.tools.notebook_tools import _handle_notebook_sync
+    repo = MagicMock()
+    repo.find_by_theme.return_value = MagicMock(notebook_id="nb-theme")
+    repo.is_source_synced.return_value = False
+    client = MagicMock()
+    client.add_pdf_source.side_effect = ["s1", "s2"]
+    fetcher = MagicMock()
+    fetcher.list_filings.side_effect = [
+        [_filing("http://x/600519.pdf")],
+        [_filing("http://x/000858.pdf")],
+    ]
+    downloader = MagicMock()
+    downloader.download.side_effect = [_dpdf("h1"), _dpdf("h2")]
+
+    result = _handle_notebook_sync(
+        codes=["600519", "000858"], notebook_name="白酒 2026",
+        years=3, all_=False, repo=repo, client=client,
+        fetcher=fetcher, downloader=downloader, pdf_root=tmp_path,
+        persona_text="x", company_name=lambda c: "x",
+    )
+    assert result["added"] == 2
+    assert fetcher.list_filings.call_count == 2
+
+
+def test_sync_returns_auth_expired_immediately():
+    from src.agent.tools.notebook_tools import _handle_notebook_sync
+    from src.services.notebook_client import NotebookAuthError
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb-1")
+    repo.is_source_synced.return_value = False
+    client = MagicMock()
+    client.add_pdf_source.side_effect = NotebookAuthError("expired")
+    fetcher = MagicMock()
+    fetcher.list_filings.return_value = [
+        _filing("http://x/a.pdf"), _filing("http://x/b.pdf")
+    ]
+    downloader = MagicMock()
+    downloader.download.return_value = _dpdf("h1")
+
+    result = _handle_notebook_sync(
+        codes=["600519"], notebook_name=None, years=3, all_=False,
+        repo=repo, client=client, fetcher=fetcher, downloader=downloader,
+        pdf_root=__import__("pathlib").Path("/tmp"),
+        persona_text="x", company_name=lambda c: "茅台",
+    )
+    assert result["ok"] is False
+    assert result["error"] == "auth_expired"
+    # Did NOT iterate to second filing
+    assert client.add_pdf_source.call_count == 1

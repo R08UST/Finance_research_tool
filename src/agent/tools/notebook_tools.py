@@ -151,3 +151,125 @@ def _resolve_or_create_notebook(
             )
         raise
     return repo.find_by_id(notebook_id)
+
+
+from src.services.notebook_client import NotebookAuthError, NotebookRpcError
+from src.services.pdf_downloader import PdfDownloadError
+
+
+def _handle_notebook_sync(
+    *,
+    codes: List[str],
+    notebook_name: Optional[str],
+    years: int,
+    all_: bool,
+    repo,
+    client,
+    fetcher,
+    downloader,
+    pdf_root: Path,
+    persona_text: str,
+    company_name,
+) -> Dict[str, Any]:
+    if not codes:
+        return {"ok": False, "error": "codes_required"}
+    if len(codes) > 1 and not notebook_name:
+        return {
+            "ok": False,
+            "error": "notebook_name_required",
+            "message": "--notebook-name required when syncing >1 code",
+        }
+
+    try:
+        notebook = _resolve_or_create_notebook(
+            codes=codes, notebook_name=notebook_name,
+            repo=repo, client=client, company_name=company_name,
+            persona_text=persona_text,
+        )
+    except NotebookAuthError as exc:
+        return {"ok": False, "error": "auth_expired",
+                "remediation": "run: python -m ai_cli notebook-init",
+                "detail": str(exc)}
+    except NotebookRpcError as exc:
+        return {"ok": False, "error": "notebook_create_failed", "detail": str(exc)}
+
+    added = 0
+    skipped = 0
+    errors: List[Dict[str, Any]] = []
+
+    for code in codes:
+        try:
+            filings = fetcher.list_filings(code, years=years, only_main=not all_)
+        except Exception as exc:
+            errors.append({"code": code, "stage": "fetch", "error": str(exc)})
+            continue
+
+        for filing in filings:
+            try:
+                dl = downloader.download(filing, pdf_root / code)
+            except PdfDownloadError as exc:
+                errors.append({"code": code, "title": filing.title,
+                               "stage": "download", "error": str(exc)})
+                continue
+
+            if repo.is_source_synced(notebook.notebook_id, dl.content_hash):
+                skipped += 1
+                continue
+
+            try:
+                source_id = client.add_pdf_source(notebook.notebook_id, dl.path)
+            except NotebookAuthError as exc:
+                # auth errors abort the whole sync
+                return _auth_expired_payload(
+                    notebook=notebook, added=added, skipped=skipped,
+                    errors=errors, detail=str(exc),
+                )
+            except NotebookRpcError as exc:
+                errors.append({"code": code, "title": filing.title,
+                               "stage": "upload", "error": str(exc)})
+                continue
+
+            try:
+                repo.record_source(
+                    notebook_id=notebook.notebook_id,
+                    content_hash=dl.content_hash, source_id=source_id,
+                    title=filing.title, date=filing.date,
+                    source_url=filing.url, code=code,
+                )
+            except Exception as record_err:
+                try:
+                    client.delete_source(notebook.notebook_id, source_id)
+                except Exception as cleanup_err:
+                    logger.error(
+                        "orphan source %s/%s in cloud (cleanup failed: %s)",
+                        notebook.notebook_id, source_id, cleanup_err,
+                    )
+                errors.append({"code": code, "title": filing.title,
+                               "stage": "record", "error": str(record_err)})
+                continue
+
+            added += 1
+
+    repo.update_last_synced(notebook.notebook_id)
+
+    return {
+        "ok": True,
+        "notebook_id": notebook.notebook_id,
+        "notebook_url": f"https://notebooklm.google.com/notebook/{notebook.notebook_id}",
+        "codes": codes,
+        "added": added,
+        "skipped": skipped,
+        "total": added + skipped,
+        "errors": errors,
+    }
+
+
+def _auth_expired_payload(*, notebook, added, skipped, errors, detail):
+    return {
+        "ok": False,
+        "error": "auth_expired",
+        "remediation": "run: python -m ai_cli notebook-init",
+        "detail": detail,
+        "notebook_id": notebook.notebook_id if notebook else None,
+        "added": added, "skipped": skipped, "errors": errors,
+    }
