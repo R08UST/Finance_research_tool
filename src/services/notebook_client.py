@@ -43,36 +43,33 @@ class NotebookLMClient:
     def __init__(self) -> None:
         self._lib = _get_client()
 
-    def ensure_authenticated(self) -> bool:
+    def _call(self, fn, *args, **kwargs):
+        """Call a notebooklm RPC and classify its exceptions.
+
+        Centralizes the auth-vs-rpc try/except shape used by every public
+        method on this class.
+        """
         try:
-            self._lib.notebooks.list()
-            return True
+            return fn(*args, **kwargs)
         except Exception as exc:
             if _is_auth_error(exc):
                 raise NotebookAuthError(str(exc)) from exc
             raise NotebookRpcError(str(exc)) from exc
+
+    def ensure_authenticated(self) -> bool:
+        self._call(self._lib.notebooks.list)
+        return True
 
     def create_notebook(self, label: str) -> str:
-        try:
-            nb = self._lib.notebooks.create(title=label)
-            return nb.id
-        except Exception as exc:
-            if _is_auth_error(exc):
-                raise NotebookAuthError(str(exc)) from exc
-            raise NotebookRpcError(str(exc)) from exc
+        nb = self._call(self._lib.notebooks.create, title=label)
+        return nb.id
 
     def delete_notebook(self, notebook_id: str) -> None:
-        try:
-            self._lib.notebooks.delete(notebook_id)
-        except Exception as exc:
-            if _is_auth_error(exc):
-                raise NotebookAuthError(str(exc)) from exc
-            raise NotebookRpcError(str(exc)) from exc
+        self._call(self._lib.notebooks.delete, notebook_id)
 
     def configure_persona(self, notebook_id: str, persona_text: str) -> None:
-        try:
-            self._lib.notebooks.configure(notebook=notebook_id, persona=persona_text)
-        except Exception as exc:
-            if _is_auth_error(exc):
-                raise NotebookAuthError(str(exc)) from exc
-            raise NotebookRpcError(str(exc)) from exc
+        self._call(
+            self._lib.notebooks.configure,
+            notebook=notebook_id,
+            persona=persona_text,
+        )
