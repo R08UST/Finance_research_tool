@@ -99,3 +99,55 @@ def _handle_notebook_init() -> Dict[str, Any]:
     except Exception as exc:
         return {"ok": False, "error": f"login_failed: {exc}"}
     return {"ok": True, "message": "logged in", **result}
+
+
+def _resolve_or_create_notebook(
+    *,
+    codes: List[str],
+    notebook_name: Optional[str],
+    repo,
+    client,
+    company_name,           # callable: code -> Chinese name
+    persona_text: str,
+):
+    """Cloud-first state machine.
+
+    Local row only persists after both cloud-create AND persona-configure
+    succeed. On either failure, compensate by deleting the cloud notebook;
+    if compensation also fails, log an orphan warning and re-raise the
+    ORIGINAL exception (not the cleanup exception).
+    """
+    if notebook_name:
+        nb = repo.find_by_theme(notebook_name)
+        if nb is not None:
+            return nb
+        label, label_kind, primary_code = notebook_name, "theme", None
+    else:
+        # caller has already validated codes has length 1 in the no-name path
+        code = codes[0]
+        nb = repo.find_by_code(code)
+        if nb is not None:
+            return nb
+        label = f"{company_name(code)} ({code})"
+        label_kind, primary_code = "code", code
+
+    notebook_id = client.create_notebook(label)
+    try:
+        client.configure_persona(notebook_id, persona_text)
+        repo.create_active(
+            notebook_id=notebook_id,
+            label=label,
+            label_kind=label_kind,
+            code=primary_code,
+            persona_set=True,
+        )
+    except Exception:
+        try:
+            client.delete_notebook(notebook_id)
+        except Exception as cleanup_err:
+            logger.error(
+                "orphan notebook %s in cloud (cleanup failed: %s)",
+                notebook_id, cleanup_err,
+            )
+        raise
+    return repo.find_by_id(notebook_id)
