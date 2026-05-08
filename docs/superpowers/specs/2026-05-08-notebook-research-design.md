@@ -74,11 +74,13 @@ requirements.txt                               # 加 notebooklm-py + playwright
 - Fallback 钩子：函数签名预留 `_try_cninfo_direct(...)`，初版返回 None
 
 #### `pdf_downloader` (`src/services/pdf_downloader.py`)
-- `download(filing: Filing, dest_dir: Path) -> Path`
+- `download(filing: Filing, dest_dir: Path) -> DownloadedPdf`
+- 返回 `DownloadedPdf(path: Path, content_hash: str, bytes_size: int)`
 - httpx GET + 0.5–1.5s jittered sleep（CNinfo2Notebookllm 模式）
-- 落盘命名：`{date}_{title_slug}_{url_hash8}.pdf`
+- 落盘命名：`{date}_{title_slug}_{url_hash8}.pdf`（`url_hash8` 仅用于文件名唯一化，**不**作幂等键）
+- `content_hash = sha256(pdf_bytes)` —— 这是**唯一的内容幂等键**
 - 重试：HTTP 失败重试 2 次，最终失败抛 `PdfDownloadError`
-- 已存在同 hash 文件 → 直接返回路径不重下
+- 文件已存在（相同路径）：仍重新打开计算 sha256（不假设文件未被替换）
 
 #### `notebook_client` (`src/services/notebook_client.py`)
 薄包装 `notebooklm-py`，把 RPC 调用收敛在一处：
@@ -99,9 +101,9 @@ requirements.txt                               # 加 notebooklm-py + playwright
 ```python
 class NotebookResearch(Base):
     __tablename__ = "notebook_research"
-    notebook_id      = Column(String, primary_key=True)
+    notebook_id      = Column(String, primary_key=True)   # NotebookLM 的真实 ID（云端创建后才落库）
     label            = Column(String, nullable=False)
-    label_kind       = Column(String, nullable=False)  # "code" | "theme"
+    label_kind       = Column(String, nullable=False)     # "code" | "theme"
     code             = Column(String, nullable=True, index=True)
     persona_set      = Column(Boolean, default=False)
     created_at       = Column(DateTime, server_default=func.now())
@@ -111,23 +113,38 @@ class NotebookSource(Base):
     __tablename__ = "notebook_sources"
     notebook_id      = Column(String, ForeignKey("notebook_research.notebook_id"),
                               primary_key=True)
-    content_hash     = Column(String, primary_key=True)
+    content_hash     = Column(String, primary_key=True)   # sha256(PDF bytes), 内容幂等键
     source_id        = Column(String, nullable=False)
     title            = Column(String)
     date             = Column(String)
-    source_url       = Column(String)
-    code             = Column(String)  # 主题 notebook 时追溯每份 PDF 来源股票
+    source_url       = Column(String, index=True)         # 仅审计/溯源用，不参与去重
+    code             = Column(String)                      # 主题 notebook 时追溯每份 PDF 来源股票
     added_at         = Column(DateTime, server_default=func.now())
 ```
 
+**FK 级联说明**：现有 `src/storage.py` 只启用了 `busy_timeout` 和 WAL，**未** `PRAGMA foreign_keys=ON`。本 spec 不引入 PRAGMA 改动（避免影响其他既有表）。`delete()` 通过显式事务里先删 sources 再删 notebook 实现级联，**不依赖 ORM relationship cascade**。
+
 DAO 接口：
-- `get_or_create_for_code(code, label) -> (NotebookResearch, created: bool)`
-- `get_or_create_for_theme(name) -> (NotebookResearch, created: bool)`
-- `find_by_label(name) -> NotebookResearch | None`
-- `record_source(notebook_id, content_hash, ...)`
+- `find_by_code(code: str) -> NotebookResearch | None`
+- `find_by_theme(name: str) -> NotebookResearch | None`
+- `find_by_id(notebook_id: str) -> NotebookResearch | None`
+- `create_active(notebook_id, label, label_kind, code, persona_set)` —— 仅在云端创建成功后调用
+- `record_source(notebook_id, content_hash, source_id, title, date, source_url, code)`
 - `is_source_synced(notebook_id, content_hash) -> bool`
 - `list_all() -> list[NotebookResearch]`
-- `delete(notebook_id)` 级联删 sources
+- `delete(notebook_id)` —— **显式实现**，不依赖 cascade：
+  ```python
+  def delete(self, notebook_id: str) -> None:
+      with self.session.begin():
+          self.session.execute(
+              sa.delete(NotebookSource).where(NotebookSource.notebook_id == notebook_id)
+          )
+          self.session.execute(
+              sa.delete(NotebookResearch).where(NotebookResearch.notebook_id == notebook_id)
+          )
+  ```
+
+注意：DAO **没有** `get_or_create_*`——上层 handler 显式控制"先云端再本地"的状态机（见数据流），避免本地空主键或孤儿。
 
 #### `notebook_tools` handler (`src/agent/tools/notebook_tools.py`)
 
@@ -136,6 +153,33 @@ DAO 接口：
 #### CLI 接线（`ai_cli/cli.py`）
 
 加 5 个 subparser：`notebook-init`、`notebook-sync`、`notebook-list`、`notebook-ask`、`notebook-delete`。所有共享现有的 stdout JSON / stderr log / exit code 模型。
+
+`--codes` 与现有 `stock-data --codes 600519,hk00700,AAPL` 保持一致（comma-separated）：
+
+```bash
+# 首次：浏览器登录（自动检测 chromium 是否就绪，缺则自动 playwright install）
+python -m ai_cli notebook-init
+
+# 单只票（默认每股一 notebook，近 3 年主财报）
+python -m ai_cli notebook-sync --codes 600519
+python -m ai_cli notebook-sync --codes 600519 --years 5 --all
+
+# 主题 notebook：一条命令把多只票推进同一个 notebook
+python -m ai_cli notebook-sync --codes 002594,300750,002460 --notebook-name "新能源车 2026"
+
+# 已有主题 notebook 增量加票（再跑同 notebook-name，已有 source 自动 skip）
+python -m ai_cli notebook-sync --codes 002074 --notebook-name "新能源车 2026"
+
+python -m ai_cli notebook-list
+python -m ai_cli notebook-ask --code 600519 --q "近 3 年关联交易变化"
+python -m ai_cli notebook-ask --notebook-name "新能源车 2026" --q "四家毛利率横向对比"
+python -m ai_cli notebook-delete --code 600519
+python -m ai_cli notebook-delete --notebook-name "新能源车 2026"
+```
+
+**参数校验**：
+- `notebook-sync`：`--codes` 必填；多 code（>1）必须给 `--notebook-name`，否则报错 `--notebook-name required when syncing >1 code`
+- `notebook-ask` / `notebook-delete`：`--code` 与 `--notebook-name` 二选一（XOR），同时给则报错
 
 #### Skill (`ai_cli/skills/notebook-research/SKILL.md`)
 
@@ -150,39 +194,94 @@ DAO 接口：
 
 ## 数据流
 
-### `notebook-sync --code 600519 [--years N] [--all] [--notebook-name X]`
+### `notebook-sync --codes <C1[,C2,...]> [--years N] [--all] [--notebook-name X]`
+
+#### Notebook 解析与状态机（关键修复）
+
+`get_or_create_for_*` 已**移除**，handler 显式控制 cloud-first + compensation：
 
 ```
-1. parse args
-2. resolve company name (复用 src/data/ stock-name map)
-3. notebook = repo.get_or_create_for_code(code) 或 get_or_create_for_theme(name)
-   if created:
-     notebook_id = client.create_notebook(label)
-     client.configure_persona(notebook_id, load_persona())
-     repo.persist(notebook_id, persona_set=True)
-4. filings = disclosure_fetcher.list_filings(code, years, only_main=not all_)
-5. for each filing:
-     content_hash = sha256(filing.url)
-     if repo.is_source_synced(notebook_id, content_hash): skip++; continue
-     try:
-       pdf_path = pdf_downloader.download(filing, data/pdfs/{code}/)
-       source_id = client.add_pdf_source(notebook_id, pdf_path)
-       repo.record_source(notebook_id, content_hash, source_id, ...)
-       added++
-     except (PdfDownloadError, NotebookRpcError) as e:
-       errors.append({title, error: str(e)}); continue
-     except NotebookAuthError:
-       # 不再继续，立刻返回 auth_expired
-       return {ok: false, error: "auth_expired", ...}
-6. repo.update_last_synced(notebook_id)
-7. return {
+def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
+    # ── 解析阶段（仅本地查询，不涉及云端）
+    if notebook_name:
+        nb = repo.find_by_theme(notebook_name)
+        if nb: return nb
+        label, label_kind, primary_code = notebook_name, "theme", None
+    else:
+        # 单 code 路径（>1 code 已在校验阶段被拒）
+        code = codes[0]
+        nb = repo.find_by_code(code)
+        if nb: return nb
+        label = f"{company_name(code)} ({code})"
+        label_kind, primary_code = "code", code
+
+    # ── 创建阶段（cloud-first，本地 row 直到云端确认才落库）
+    notebook_id = client.create_notebook(label)        # 云端创建，拿真 id
+    try:
+        client.configure_persona(notebook_id, persona)
+        repo.create_active(notebook_id, label, label_kind,
+                           code=primary_code, persona_set=True)
+    except Exception as e:
+        # 补偿：云端 delete 失败不阻塞抛错，但记日志便于手动清理
+        try:
+            client.delete_notebook(notebook_id)
+        except Exception as cleanup_err:
+            logger.error("orphan notebook %s in cloud (cleanup failed: %s)",
+                         notebook_id, cleanup_err)
+        raise
+    return repo.find_by_id(notebook_id)
+```
+
+**不变量**：
+- 本地 `notebook_research` 行**只在云端创建+persona 配置成功后**才存在（无空主键、无 pending 行）
+- 云端 orphan 仅在"补偿删除也失败"的极端情况发生 → 日志告警 + 用户可去 NotebookLM Web UI 手动删
+
+#### 主流程（含多 code）
+
+```
+1. parse args；校验 --codes 与 --notebook-name 组合
+2. notebook = resolve_or_create_notebook(codes, notebook_name)
+3. for each code in codes:                            # 多 code 时主题 notebook 累积
+     filings = disclosure_fetcher.list_filings(code, years, only_main=not all_)
+     for filing in filings:
+         try:
+             # 下载 PDF（必须先下载才能算 content_hash）
+             dl = pdf_downloader.download(filing, data/pdfs/{code}/)
+             # 内容幂等键：sha256(PDF bytes)，**不是** sha256(url)
+             if repo.is_source_synced(notebook.notebook_id, dl.content_hash):
+                 skipped += 1
+                 continue
+             source_id = client.add_pdf_source(notebook.notebook_id, dl.path)
+             repo.record_source(
+                 notebook_id=notebook.notebook_id,
+                 content_hash=dl.content_hash,
+                 source_id=source_id,
+                 title=filing.title, date=filing.date,
+                 source_url=filing.url, code=code,
+             )
+             added += 1
+         except (PdfDownloadError, NotebookRpcError) as e:
+             errors.append({code, title: filing.title, error: str(e)})
+             continue
+         except NotebookAuthError:
+             # 立刻中止，返回 auth_expired
+             return {ok: false, error: "auth_expired",
+                     remediation: "run: python -m ai_cli notebook-init",
+                     added, skipped, errors}
+4. repo.update_last_synced(notebook.notebook_id)
+5. return {
      ok: true,
-     notebook_id,
-     notebook_url: f"https://notebooklm.google.com/notebook/{notebook_id}",
-     added, skipped, total: added + skipped,
-     errors,
+     notebook_id: notebook.notebook_id,
+     notebook_url: f"https://notebooklm.google.com/notebook/{notebook.notebook_id}",
+     codes, added, skipped, total: added + skipped, errors,
    }
 ```
+
+**带宽 trade-off**：内容哈希要求"先下载、再算 hash、再查重"，比 URL hash 多耗一次下载。可接受：
+- PDF ~1-5 MB，cninfo 国内带宽够
+- 增量 sync 实际下载量小（年报每年只新增 1-2 份）
+- jittered rate-limit 又顺便保护账号
+- **优先正确性**（不漏不重）> 省带宽
 
 ### `notebook-ask --code X --q "..."` 或 `--notebook-name X --q "..."`
 
@@ -195,12 +294,19 @@ DAO 接口：
 ### `notebook-init`
 
 ```
-1. 调 notebooklm-py 的 login 流程（playwright 打开 Chromium）
-2. 用户在浏览器登录 Google
-3. cookie 存到 notebooklm-py 默认凭据路径
-4. 探活：list notebooks → 成功即 OK
-5. return {ok: true, message: "logged in"}
+1. 预检：playwright chromium 浏览器是否安装
+   - 通过 `from playwright.sync_api import sync_playwright; p.chromium.launch(...)` 试启
+   - 失败（"Executable doesn't exist"）→ 自动跑 `python -m playwright install chromium`
+   - 自动安装也失败 → return {ok: false, error: "playwright_install_failed",
+                             remediation: "manually run: python -m playwright install chromium"}
+2. 调 notebooklm-py 的 login 流程（playwright 打开 Chromium）
+3. 用户在浏览器登录 Google
+4. cookie 存到 notebooklm-py 默认凭据路径
+5. 探活：list notebooks → 成功即 OK
+6. return {ok: true, message: "logged in", cookie_path: "..."}
 ```
+
+**注意**：playwright 的 Python 包只在 `pip install` 时被装；浏览器二进制要单独 `python -m playwright install chromium`（约 200 MB）。本流程把"浏览器二进制缺失"做成可恢复错误而不是脏栈。
 
 ## 错误处理
 
@@ -213,27 +319,37 @@ DAO 接口：
 | 单条 NotebookLM upload 失败 | 同上 | 0 |
 | 本地磁盘满/权限 | fail-fast，不部分上传 | 1 |
 | `notebook-delete` 找不到 | `{error: "not_found"}` | 1 |
-| `--code` + `--notebook-name` 同时给 | `--notebook-name` 优先（PDF 进主题 notebook） | 0 |
+| `notebook-sync` 多 code 但无 `--notebook-name` | `{error: "notebook_name_required"}` | 2 |
+| `notebook-ask`/`-delete` 同时给 `--code` + `--notebook-name` | `{error: "code_and_name_mutually_exclusive"}` | 2 |
+| Playwright chromium 二进制缺失（`notebook-init`） | 自动 `playwright install chromium`；仍失败 → `{error: "playwright_install_failed", remediation: ...}` | 1 |
+| 云端 create 成功 + persona 失败 | 触发补偿删除；如补偿也失败，记录孤儿日志，仍向用户抛错 | 1 |
 
 ## 测试策略
 
 ### Unit (pytest, 现有 `ai_cli/tests/` 风格)
 
 - `test_disclosure_fetcher.py`：mock akshare → 验证主财报过滤、years 截断、error 透传
-- `test_pdf_downloader.py`：mock httpx → 验证去重、rate limit、重试、命名
+- `test_pdf_downloader.py`：mock httpx → **验证 content_hash 来自 PDF bytes（不是 URL）**、rate limit、重试、命名规则
 - `test_notebook_client.py`：mock notebooklm-py → 验证异常分类（auth/rpc/other）
-- `test_notebook_repository.py`：sqlite 内存库 → 验证 CRUD + 级联删
-- `test_notebook_tools.py`：mock 所有 service → 验证每个 handler 的 stdout JSON shape + 错误码
-- `test_cli_dispatch.py`：argparse 路由 → 验证 5 个 subcommand 正确分发
+- `test_notebook_repository.py`：sqlite 内存库 → 验证 CRUD + **`delete()` 显式删 sources 后删 notebook 的事务顺序**（**不**依赖 ORM cascade，因 PRAGMA foreign_keys 未开）
+- `test_notebook_tools.py`：mock 所有 service → 验证每个 handler 的 stdout JSON shape + 错误码；**重点覆盖**：
+  - cloud create 成功 + persona 失败 → 补偿删除被调用 + 抛错 + 本地无 row
+  - 同 URL 不同 PDF 内容（mock 返回不同 bytes）→ 两次 sync 都 added（content_hash 不同）
+  - 同 PDF 内容不同 URL → 第二次 sync skipped（content_hash 相同）
+  - 多 code 单 notebook-name → 主题 notebook 累积所有 code 的 source
+  - 多 code 无 notebook-name → 立刻报错，未触达云端
+- `test_cli_dispatch.py`：argparse 路由 → 验证 5 个 subcommand 正确分发，参数 XOR 校验
 
 ### 手动 (`tests/manual/notebook_smoke.md`)
 
 集成测试不自动化（需真 Google 登录）。文档列：
-1. `notebook-init` 浏览器登录
-2. `notebook-sync --code 600519 --years 1`，看 NotebookLM Web UI 验证 sources 出现
+1. `python -m ai_cli notebook-init`：浏览器登录；如首次跑提示 `Executable doesn't exist`，验证 fallback 触发 `playwright install chromium` 自动安装
+2. `notebook-sync --codes 600519 --years 1`，看 NotebookLM Web UI 验证 sources 出现
 3. `notebook-ask --code 600519 --q "ROE 趋势"`，看是否带 citations
-4. 第二次 sync 同 code，验证 skipped 计数 > 0
-5. `notebook-delete --code 600519`，验证云端 + 本地都清干净
+4. 第二次同样 sync，验证 skipped 计数 > 0
+5. **多 code 主题 notebook**：`notebook-sync --codes 600519,000858 --notebook-name "白酒 2026"` → 验证两只票的 source 都进同一 notebook
+6. **缺 notebook-name 校验**：`notebook-sync --codes 600519,000858`（无 name）→ 验证立刻 exit 2，未触达云端
+7. `notebook-delete --code 600519`：验证云端 notebook 消失 + 本地 `notebook_research` 与 `notebook_sources` 行都删除（DAO 显式事务）
 
 ## 依赖增量
 
@@ -242,6 +358,13 @@ DAO 接口：
 notebooklm-py>=0.3.4
 playwright>=1.40
 ```
+
+**Playwright 浏览器二进制**：pip 装的是 Python 包，浏览器要单独装：
+```bash
+python -m playwright install chromium
+```
+
+不强制 README 装机步骤里跑这条——`notebook-init` 自己 detect 缺失并自动跑（fail-back 到清晰错误提示）。但 README 安装段会提一句"NotebookLM 后端首次需 ~200 MB chromium 二进制，由 `notebook-init` 自动安装"。
 
 不拆 `requirements-notebook.txt`——自用工具不在乎主依赖洁净度。
 
@@ -275,8 +398,9 @@ playwright>=1.40
 | Google 改 NotebookLM 内部 RPC | 锁版本到当前 stable；升级时手动跑 smoke 测；cookie/RPC 失败有清晰错误信息引导 user |
 | Google 账号被风控 | 加 jittered rate limit；PDF 上传也加间隔；用户已知"自用、订阅都有"接受此风险 |
 | akshare URL 字段格式变 | 现有 `disclosure_tools.py` 的 candidates 容错继续生效；fallback 钩子留好 |
-| 增量同步幂等性 | content-hash 主键去重 + 单测覆盖 |
-| Windows 兼容（playwright + 中文） | notebooklm-py 0.3.4 已自动处理 `WindowsSelectorEventLoopPolicy` + `PYTHONUTF8=1`，无需额外工作 |
+| 增量同步幂等性 | **content_hash = sha256(PDF bytes)**（**不是** URL hash）作主键去重 + 单测覆盖（同 URL 不同内容 / 同内容不同 URL 双向） |
+| 云端创建 + 本地落库不一致 | 显式 cloud-first 状态机 + 失败补偿删除 + 本地 row 仅在云端确认后落库；补偿失败时记录孤儿日志（自用场景可手动清理） |
+| Windows 兼容（playwright + 中文） | notebooklm-py 0.3.4 已自动处理 `WindowsSelectorEventLoopPolicy` + `PYTHONUTF8=1`；chromium 二进制在 `notebook-init` 时自动安装 |
 
 ## 决策记录
 
@@ -288,3 +412,8 @@ playwright>=1.40
 | PDF 来源 | akshare 主路径 + cninfo fallback hook（C） | 复用最多；fallback 钩子让后续易加 |
 | 新 skill vs 扩展现有 | 新 skill | 现有 `analyze-disclosure` 单一职责（只读 list），不污染 |
 | Spec review subagent | 跳过 | 自用工具 ~600 行；用户预先批准跳过 |
+| **去重键**（review 修订） | `sha256(PDF bytes)` | URL 不稳定（更正版换 URL；同 URL 内容可能更新），bytes 才是唯一内容幂等键 |
+| **notebook 创建状态机**（review 修订） | Cloud-first + 补偿删除 + 本地 row 仅在云端确认后落库 | 避免空主键 / pending row / 孤儿；自用工具可接受补偿失败时的孤儿日志告警 |
+| **多 code 单命令**（review 修订） | `--codes` 逗号分隔，与 `stock-data` 一致；多 code 强制 `--notebook-name` | 触发词承诺批量主题 notebook；命令一致性 |
+| **DAO 级联删**（review 修订） | 显式事务删 sources 后删 notebook，**不**启用 `PRAGMA foreign_keys=ON` | 不影响其他既有表；不依赖 ORM cascade 边角行为 |
+| **Playwright 浏览器二进制**（review 修订） | `notebook-init` 自动 detect 缺失并跑 `playwright install chromium` | 包安装与浏览器二进制是两件事；Python 包 install 不带浏览器 |
