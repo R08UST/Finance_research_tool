@@ -265,3 +265,76 @@ def test_sync_returns_auth_expired_immediately():
     assert result.get("added") == 0
     assert result.get("skipped") == 0
     assert "errors" in result
+
+
+def test_list_handler_returns_serialized_notebooks():
+    from src.agent.tools.notebook_tools import _handle_notebook_list
+    repo = MagicMock()
+    nb1 = MagicMock(notebook_id="nb1", label="贵州茅台 (600519)",
+                    label_kind="code", code="600519",
+                    last_synced_at=None, created_at=None)
+    repo.list_all.return_value = [nb1]
+    result = _handle_notebook_list(repo=repo)
+    assert result["ok"] is True
+    assert result["total"] == 1
+    assert result["items"][0]["label"] == "贵州茅台 (600519)"
+
+
+def test_delete_by_code_calls_cloud_then_local():
+    from src.agent.tools.notebook_tools import _handle_notebook_delete
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb1")
+    client = MagicMock()
+    result = _handle_notebook_delete(code="600519", notebook_name=None,
+                                      repo=repo, client=client)
+    client.delete_notebook.assert_called_once_with("nb1")
+    repo.delete.assert_called_once_with("nb1")
+    assert result["ok"] is True
+
+
+def test_delete_returns_not_found_when_no_local_row():
+    from src.agent.tools.notebook_tools import _handle_notebook_delete
+    repo = MagicMock()
+    repo.find_by_code.return_value = None
+    client = MagicMock()
+    result = _handle_notebook_delete(code="600519", notebook_name=None,
+                                      repo=repo, client=client)
+    assert result["ok"] is False
+    assert result["error"] == "not_found"
+    client.delete_notebook.assert_not_called()
+
+
+def test_delete_xor_validation_when_both_given():
+    from src.agent.tools.notebook_tools import _handle_notebook_delete
+    repo = MagicMock(); client = MagicMock()
+    result = _handle_notebook_delete(code="600519",
+                                      notebook_name="白酒 2026",
+                                      repo=repo, client=client)
+    assert result["ok"] is False
+    assert result["error"] == "code_and_name_mutually_exclusive"
+
+
+def test_ask_returns_answer_and_citations():
+    from src.agent.tools.notebook_tools import _handle_notebook_ask
+    repo = MagicMock()
+    repo.find_by_code.return_value = MagicMock(notebook_id="nb1")
+    client = MagicMock()
+    client.ask.return_value = {"answer": "毛利率 91%",
+                                "citations": [{"source_id": "s1"}]}
+    result = _handle_notebook_ask(code="600519", notebook_name=None,
+                                   question="毛利率怎么样", repo=repo, client=client)
+    assert result["ok"] is True
+    assert "毛利率" in result["answer"]
+    assert len(result["citations"]) == 1
+
+
+def test_ask_returns_not_found_if_no_notebook():
+    from src.agent.tools.notebook_tools import _handle_notebook_ask
+    repo = MagicMock()
+    repo.find_by_code.return_value = None
+    client = MagicMock()
+    result = _handle_notebook_ask(code="600519", notebook_name=None,
+                                   question="x", repo=repo, client=client)
+    assert result["ok"] is False
+    assert result["error"] == "not_found"
+    client.ask.assert_not_called()

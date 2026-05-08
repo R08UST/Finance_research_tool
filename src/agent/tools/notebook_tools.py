@@ -272,3 +272,63 @@ def _auth_expired_payload(*, notebook, added, skipped, errors, detail):
         "notebook_id": notebook.notebook_id if notebook else None,
         "added": added, "skipped": skipped, "errors": errors,
     }
+
+
+def _handle_notebook_list(*, repo) -> Dict[str, Any]:
+    items = []
+    for nb in repo.list_all():
+        items.append({
+            "notebook_id": nb.notebook_id,
+            "label": nb.label,
+            "label_kind": nb.label_kind,
+            "code": nb.code,
+            "last_synced_at": str(nb.last_synced_at) if nb.last_synced_at else None,
+            "created_at": str(nb.created_at) if nb.created_at else None,
+            "url": f"https://notebooklm.google.com/notebook/{nb.notebook_id}",
+        })
+    return {"ok": True, "total": len(items), "items": items}
+
+
+def _resolve_target_notebook(*, code, notebook_name, repo):
+    if code and notebook_name:
+        return None, "code_and_name_mutually_exclusive"
+    if not code and not notebook_name:
+        return None, "code_or_name_required"
+    nb = repo.find_by_code(code) if code else repo.find_by_theme(notebook_name)
+    if nb is None:
+        return None, "not_found"
+    return nb, None
+
+
+def _handle_notebook_delete(*, code, notebook_name, repo, client) -> Dict[str, Any]:
+    nb, err = _resolve_target_notebook(code=code, notebook_name=notebook_name, repo=repo)
+    if err:
+        return {"ok": False, "error": err}
+    try:
+        client.delete_notebook(nb.notebook_id)
+    except NotebookAuthError as exc:
+        return {"ok": False, "error": "auth_expired", "detail": str(exc)}
+    except NotebookRpcError as exc:
+        # Surface but still attempt local cleanup so user can re-create cleanly
+        logger.warning("cloud delete failed for %s: %s", nb.notebook_id, exc)
+    repo.delete(nb.notebook_id)
+    return {"ok": True, "notebook_id": nb.notebook_id, "deleted": True}
+
+
+def _handle_notebook_ask(*, code, notebook_name, question, repo, client) -> Dict[str, Any]:
+    nb, err = _resolve_target_notebook(code=code, notebook_name=notebook_name, repo=repo)
+    if err:
+        return {"ok": False, "error": err}
+    try:
+        result = client.ask(nb.notebook_id, question)
+    except NotebookAuthError as exc:
+        return {"ok": False, "error": "auth_expired", "detail": str(exc)}
+    except NotebookRpcError as exc:
+        return {"ok": False, "error": "ask_failed", "detail": str(exc)}
+    return {
+        "ok": True,
+        "notebook_id": nb.notebook_id,
+        "question": question,
+        "answer": result.get("answer", ""),
+        "citations": result.get("citations", []),
+    }
