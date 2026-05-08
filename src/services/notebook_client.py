@@ -73,3 +73,14 @@ class NotebookLMClient:
             notebook=notebook_id,
             persona=persona_text,
         )
+
+    def add_pdf_source(self, notebook_id: str, pdf_path: Path) -> str:
+        src = self._call(self._lib.sources.add, notebook=notebook_id, file=str(pdf_path))
+        return src.id
+
+    def delete_source(self, notebook_id: str, source_id: str) -> None:
+        self._call(self._lib.sources.delete, notebook=notebook_id, source=source_id)
+
+    def ask(self, notebook_id: str, question: str) -> Dict[str, Any]:
+        r = self._call(self._lib.chat.ask, notebook=notebook_id, question=question)
+        return {"answer": r.answer, "citations": list(r.citations or [])}
