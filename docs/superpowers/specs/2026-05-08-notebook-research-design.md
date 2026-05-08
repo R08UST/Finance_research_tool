@@ -77,10 +77,15 @@ requirements.txt                               # 加 notebooklm-py + playwright
 - `download(filing: Filing, dest_dir: Path) -> DownloadedPdf`
 - 返回 `DownloadedPdf(path: Path, content_hash: str, bytes_size: int)`
 - httpx GET + 0.5–1.5s jittered sleep（CNinfo2Notebookllm 模式）
-- 落盘命名：`{date}_{title_slug}_{url_hash8}.pdf`（`url_hash8` 仅用于文件名唯一化，**不**作幂等键）
-- `content_hash = sha256(pdf_bytes)` —— 这是**唯一的内容幂等键**
 - 重试：HTTP 失败重试 2 次，最终失败抛 `PdfDownloadError`
-- 文件已存在（相同路径）：仍重新打开计算 sha256（不假设文件未被替换）
+
+**强制每次拉远端**——不基于本地文件路径短路：
+1. 总是发起 HTTP GET 取 PDF bytes
+2. `content_hash = sha256(pdf_bytes).hexdigest()` —— 唯一的内容幂等键
+3. 落盘命名：`{date}_{title_slug}_{content_hash[:8]}.pdf`（**用 content_hash 而非 url_hash**，确保同 URL 内容更新产生新路径，旧 PDF 文件保留在磁盘审计可追溯）
+4. 写盘：`final_path.write_bytes(pdf_bytes)`；若同 content_hash 文件已存在（同内容重复 sync），write_bytes 会幂等覆盖
+
+**为什么不用本地缓存短路**：cninfo 存在"同 URL 内容更新"的真实场景（比如审计后小修订），本地路径短路会导致永远用旧 PDF + 错失更新。带宽代价（每次 sync 都重下整个 in-scope PDF）在 PDF ~1-5MB 量级可接受，换正确性。
 
 #### `notebook_client` (`src/services/notebook_client.py`)
 薄包装 `notebooklm-py`，把 RPC 调用收敛在一处：
@@ -90,6 +95,7 @@ requirements.txt                               # 加 notebooklm-py + playwright
 - `configure_persona(notebook_id: str, persona_text: str) -> None`
 - `ask(notebook_id: str, question: str) -> {"answer": str, "citations": [...]}`
 - `delete_notebook(notebook_id: str) -> None`
+- **`delete_source(notebook_id: str, source_id: str) -> None`** —— 用于 source 级补偿（见数据流）
 
 异常模型：
 - `NotebookAuthError` → 上层转 stdout JSON 的 `auth_expired`
@@ -245,20 +251,31 @@ def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
      filings = disclosure_fetcher.list_filings(code, years, only_main=not all_)
      for filing in filings:
          try:
-             # 下载 PDF（必须先下载才能算 content_hash）
+             # 必须先下载才能算 content_hash（不能基于 URL 短路）
              dl = pdf_downloader.download(filing, data/pdfs/{code}/)
              # 内容幂等键：sha256(PDF bytes)，**不是** sha256(url)
              if repo.is_source_synced(notebook.notebook_id, dl.content_hash):
                  skipped += 1
                  continue
+             # 上传成功 + 本地记录失败时必须补偿（防云端 orphan source）
              source_id = client.add_pdf_source(notebook.notebook_id, dl.path)
-             repo.record_source(
-                 notebook_id=notebook.notebook_id,
-                 content_hash=dl.content_hash,
-                 source_id=source_id,
-                 title=filing.title, date=filing.date,
-                 source_url=filing.url, code=code,
-             )
+             try:
+                 repo.record_source(
+                     notebook_id=notebook.notebook_id,
+                     content_hash=dl.content_hash,
+                     source_id=source_id,
+                     title=filing.title, date=filing.date,
+                     source_url=filing.url, code=code,
+                 )
+             except Exception as record_err:
+                 try:
+                     client.delete_source(notebook.notebook_id, source_id)
+                 except Exception as cleanup_err:
+                     logger.error(
+                         "orphan source %s/%s in cloud (cleanup failed: %s)",
+                         notebook.notebook_id, source_id, cleanup_err,
+                     )
+                 raise record_err
              added += 1
          except (PdfDownloadError, NotebookRpcError) as e:
              errors.append({code, title: filing.title, error: str(e)})
@@ -296,7 +313,7 @@ def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
 ```
 1. 预检：playwright chromium 浏览器是否安装
    - 通过 `from playwright.sync_api import sync_playwright; p.chromium.launch(...)` 试启
-   - 失败（"Executable doesn't exist"）→ 自动跑 `python -m playwright install chromium`
+   - 失败（"Executable doesn't exist"）→ 自动跑安装命令（见下方 stdout 隔离）
    - 自动安装也失败 → return {ok: false, error: "playwright_install_failed",
                              remediation: "manually run: python -m playwright install chromium"}
 2. 调 notebooklm-py 的 login 流程（playwright 打开 Chromium）
@@ -305,6 +322,26 @@ def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
 5. 探活：list notebooks → 成功即 OK
 6. return {ok: true, message: "logged in", cookie_path: "..."}
 ```
+
+**stdout 隔离（关键）**：`python -m playwright install chromium` 默认向 stdout/stderr 打下载进度（"Downloading Chromium 119..."）。CLI 的 stdout 单行 JSON 契约要求**绝不能让进度泄到 stdout**。实现要求：
+
+```python
+result = subprocess.run(
+    [sys.executable, "-m", "playwright", "install", "chromium"],
+    capture_output=True,        # 捕获，不继承 fd
+    text=True,
+    check=False,
+)
+# 安装过程的 stdout/stderr → 走 logger（最终落到主进程的 stderr，跟 LOG_LEVEL 一致）
+if result.stdout:
+    logger.info("playwright install stdout: %s", result.stdout)
+if result.stderr:
+    logger.info("playwright install stderr: %s", result.stderr)
+if result.returncode != 0:
+    raise PlaywrightInstallError(f"exit {result.returncode}")
+```
+
+同样适用：notebooklm-py 内部如有 print 输出（playwright 浏览器打开 / cookie 写入流程），handler 必须用 `contextlib.redirect_stdout(sys.stderr)` 包裹其调用，确保只有最终 `_emit(result_dict)` 写 stdout。
 
 **注意**：playwright 的 Python 包只在 `pip install` 时被装；浏览器二进制要单独 `python -m playwright install chromium`（约 200 MB）。本流程把"浏览器二进制缺失"做成可恢复错误而不是脏栈。
 
@@ -317,6 +354,7 @@ def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
 | akshare 全部失败 | 复用 `disclosure_tools` 现有错误，透传 | 1 |
 | 单条 PDF 下载失败 | skip + `errors[]` 记录，继续 | 0（除非全失败）|
 | 单条 NotebookLM upload 失败 | 同上 | 0 |
+| `add_pdf_source` 成功 + `record_source` 失败 | 触发 `client.delete_source` 补偿；补偿也失败时记孤儿日志，单条计入 errors[] 继续 | 0（除非全失败） |
 | 本地磁盘满/权限 | fail-fast，不部分上传 | 1 |
 | `notebook-delete` 找不到 | `{error: "not_found"}` | 1 |
 | `notebook-sync` 多 code 但无 `--notebook-name` | `{error: "notebook_name_required"}` | 2 |
@@ -329,15 +367,23 @@ def resolve_or_create_notebook(codes, notebook_name) -> NotebookResearch:
 ### Unit (pytest, 现有 `ai_cli/tests/` 风格)
 
 - `test_disclosure_fetcher.py`：mock akshare → 验证主财报过滤、years 截断、error 透传
-- `test_pdf_downloader.py`：mock httpx → **验证 content_hash 来自 PDF bytes（不是 URL）**、rate limit、重试、命名规则
+- `test_pdf_downloader.py`：mock httpx →
+  - **`content_hash` 来自 PDF bytes（不是 URL）**
+  - **同 URL、第二次响应不同 bytes → 重新下载 + 新 content_hash + 新文件路径**（不基于本地路径短路）
+  - 同 URL、相同 bytes → 同 content_hash + 幂等覆盖到同路径
+  - 命名规则：`{date}_{title_slug}_{content_hash[:8]}.pdf`
+  - rate limit、重试 2 次
 - `test_notebook_client.py`：mock notebooklm-py → 验证异常分类（auth/rpc/other）
 - `test_notebook_repository.py`：sqlite 内存库 → 验证 CRUD + **`delete()` 显式删 sources 后删 notebook 的事务顺序**（**不**依赖 ORM cascade，因 PRAGMA foreign_keys 未开）
 - `test_notebook_tools.py`：mock 所有 service → 验证每个 handler 的 stdout JSON shape + 错误码；**重点覆盖**：
-  - cloud create 成功 + persona 失败 → 补偿删除被调用 + 抛错 + 本地无 row
+  - cloud create 成功 + persona 失败 → 补偿 `delete_notebook` 被调用 + 抛错 + 本地无 row
+  - **`add_pdf_source` 成功 + `record_source` 失败 → 补偿 `delete_source` 被调用，单条计入 errors[]，整体仍 ok**
+  - 补偿 `delete_source` 也失败 → 记 logger.error（捕获日志验证），单条进 errors[]，整体仍 ok
   - 同 URL 不同 PDF 内容（mock 返回不同 bytes）→ 两次 sync 都 added（content_hash 不同）
   - 同 PDF 内容不同 URL → 第二次 sync skipped（content_hash 相同）
   - 多 code 单 notebook-name → 主题 notebook 累积所有 code 的 source
   - 多 code 无 notebook-name → 立刻报错，未触达云端
+  - **`notebook-init` 触发 `playwright install` 时 stdout 仍只有最终 JSON（subprocess capture_output 验证）**
 - `test_cli_dispatch.py`：argparse 路由 → 验证 5 个 subcommand 正确分发，参数 XOR 校验
 
 ### 手动 (`tests/manual/notebook_smoke.md`)
@@ -398,8 +444,10 @@ python -m playwright install chromium
 | Google 改 NotebookLM 内部 RPC | 锁版本到当前 stable；升级时手动跑 smoke 测；cookie/RPC 失败有清晰错误信息引导 user |
 | Google 账号被风控 | 加 jittered rate limit；PDF 上传也加间隔；用户已知"自用、订阅都有"接受此风险 |
 | akshare URL 字段格式变 | 现有 `disclosure_tools.py` 的 candidates 容错继续生效；fallback 钩子留好 |
-| 增量同步幂等性 | **content_hash = sha256(PDF bytes)**（**不是** URL hash）作主键去重 + 单测覆盖（同 URL 不同内容 / 同内容不同 URL 双向） |
+| 增量同步幂等性 | **content_hash = sha256(PDF bytes)**（**不是** URL hash）作主键去重 + 单测覆盖（同 URL 不同内容 / 同内容不同 URL 双向）；downloader 强制每次拉远端，不基于本地路径短路 |
 | 云端创建 + 本地落库不一致 | 显式 cloud-first 状态机 + 失败补偿删除 + 本地 row 仅在云端确认后落库；补偿失败时记录孤儿日志（自用场景可手动清理） |
+| 云端 source 上传 + 本地 record 不一致 | `add_pdf_source` 后 `record_source` 失败 → 补偿 `client.delete_source`；补偿也失败时记孤儿 source 日志 |
+| `playwright install` 进度污染 stdout | `subprocess.run(..., capture_output=True)` 隔离；进度写 stderr/logger，stdout 仅由 `_emit` 写最终 JSON |
 | Windows 兼容（playwright + 中文） | notebooklm-py 0.3.4 已自动处理 `WindowsSelectorEventLoopPolicy` + `PYTHONUTF8=1`；chromium 二进制在 `notebook-init` 时自动安装 |
 
 ## 决策记录
@@ -417,3 +465,6 @@ python -m playwright install chromium
 | **多 code 单命令**（review 修订） | `--codes` 逗号分隔，与 `stock-data` 一致；多 code 强制 `--notebook-name` | 触发词承诺批量主题 notebook；命令一致性 |
 | **DAO 级联删**（review 修订） | 显式事务删 sources 后删 notebook，**不**启用 `PRAGMA foreign_keys=ON` | 不影响其他既有表；不依赖 ORM cascade 边角行为 |
 | **Playwright 浏览器二进制**（review 修订） | `notebook-init` 自动 detect 缺失并跑 `playwright install chromium` | 包安装与浏览器二进制是两件事；Python 包 install 不带浏览器 |
+| **Downloader 强制远端拉取**（review2 修订） | 不基于本地路径短路；同 URL 内容更新通过 sha256(bytes) 自然识别 | cninfo 存在同 URL 内容修订；本地路径短路会永远用旧 PDF |
+| **Source 上传 + 记录原子性**（review2 修订） | `notebook_client.delete_source` 作为 `record_source` 失败时的补偿 | 与 notebook 级补偿对称；防云端 orphan source + 重传 |
+| **`playwright install` 输出隔离**（review2 修订） | `subprocess.run(capture_output=True)` + logger 写 stderr | CLI stdout 单行 JSON 契约不能被进度行污染 |
