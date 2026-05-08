@@ -332,3 +332,102 @@ def _handle_notebook_ask(*, code, notebook_name, question, repo, client) -> Dict
         "answer": result.get("answer", ""),
         "citations": result.get("citations", []),
     }
+
+
+# === CLI-facing wrappers ===
+#
+# The underscore handlers above are deliberately dependency-injected so they
+# can be unit-tested with fakes. The wrappers here build the real session /
+# repo / client / fetcher / downloader and forward the call. The CLI layer
+# (ai_cli/cli.py) imports only these public ``handle_*_cli`` functions.
+
+
+def _build_session():
+    """Return a fresh SQLAlchemy ``Session`` from the project's DB singleton.
+
+    The project's storage layer does NOT export a free ``get_session`` —
+    callers go through ``DatabaseManager.get_instance().get_session()``
+    (see ``src/repositories/analysis_repo.py`` for the canonical pattern).
+    """
+    from src.storage import DatabaseManager
+    return DatabaseManager.get_instance().get_session()
+
+
+def _build_deps():
+    from src.repositories.notebook_repository import NotebookRepository
+    from src.services.notebook_client import NotebookLMClient
+    from src.services.disclosure_fetcher import DisclosureFetcher
+    from src.services.pdf_downloader import PdfDownloader
+
+    repo = NotebookRepository(_build_session())
+    client = NotebookLMClient()
+    return {
+        "repo": repo,
+        "client": client,
+        "fetcher": DisclosureFetcher(),
+        "downloader": PdfDownloader(),
+    }
+
+
+def _load_persona_text() -> str:
+    p = (
+        Path(__file__).resolve().parents[3]
+        / "ai_cli" / "skills" / "notebook-research"
+        / "references" / "persona_prompt.md"
+    )
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def _company_name(code: str) -> str:
+    """Best-effort code -> Chinese name; falls back to the code itself.
+
+    The project ships a ``STOCK_NAME_MAP`` dict in
+    ``src/data/stock_mapping.py`` but no ``lookup_name`` function. We try
+    the dict lookup and degrade gracefully on any import error so this
+    helper never raises.
+    """
+    try:
+        from src.data.stock_mapping import STOCK_NAME_MAP  # type: ignore
+        return STOCK_NAME_MAP.get(code) or code
+    except Exception:
+        return code
+
+
+def handle_notebook_sync_cli(*, codes, notebook_name, years, all_):
+    deps = _build_deps()
+    return _handle_notebook_sync(
+        codes=codes,
+        notebook_name=notebook_name,
+        years=years,
+        all_=all_,
+        pdf_root=Path("data/pdfs"),
+        persona_text=_load_persona_text(),
+        company_name=_company_name,
+        **deps,
+    )
+
+
+def handle_notebook_list_cli():
+    deps = _build_deps()
+    return _handle_notebook_list(repo=deps["repo"])
+
+
+def handle_notebook_delete_cli(*, code, notebook_name):
+    deps = _build_deps()
+    return _handle_notebook_delete(
+        code=code,
+        notebook_name=notebook_name,
+        repo=deps["repo"],
+        client=deps["client"],
+    )
+
+
+def handle_notebook_ask_cli(*, code, notebook_name, question):
+    deps = _build_deps()
+    return _handle_notebook_ask(
+        code=code,
+        notebook_name=notebook_name,
+        question=question,
+        repo=deps["repo"],
+        client=deps["client"],
+    )
