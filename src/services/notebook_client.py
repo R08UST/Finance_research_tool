@@ -51,3 +51,28 @@ class NotebookLMClient:
             if _is_auth_error(exc):
                 raise NotebookAuthError(str(exc)) from exc
             raise NotebookRpcError(str(exc)) from exc
+
+    def create_notebook(self, label: str) -> str:
+        try:
+            nb = self._lib.notebooks.create(title=label)
+            return nb.id
+        except Exception as exc:
+            if _is_auth_error(exc):
+                raise NotebookAuthError(str(exc)) from exc
+            raise NotebookRpcError(str(exc)) from exc
+
+    def delete_notebook(self, notebook_id: str) -> None:
+        try:
+            self._lib.notebooks.delete(notebook_id)
+        except Exception as exc:
+            if _is_auth_error(exc):
+                raise NotebookAuthError(str(exc)) from exc
+            raise NotebookRpcError(str(exc)) from exc
+
+    def configure_persona(self, notebook_id: str, persona_text: str) -> None:
+        try:
+            self._lib.notebooks.configure(notebook=notebook_id, persona=persona_text)
+        except Exception as exc:
+            if _is_auth_error(exc):
+                raise NotebookAuthError(str(exc)) from exc
+            raise NotebookRpcError(str(exc)) from exc
