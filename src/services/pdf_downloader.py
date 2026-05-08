@@ -69,7 +69,7 @@ class PdfDownloader:
                 # Politeness sleep AFTER a successful download
                 time.sleep(0.5 + random.random())
                 return DownloadedPdf(path=path, content_hash=content_hash, bytes_size=len(content))
-            except Exception as exc:
+            except (httpx.HTTPError, OSError) as exc:
                 last_exc = exc
                 logger.info("pdf download attempt %d failed: %s", attempt + 1, exc)
                 time.sleep(0.5 + random.random())

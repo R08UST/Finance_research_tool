@@ -1,5 +1,6 @@
 from pathlib import Path
 from unittest.mock import patch, MagicMock
+import httpx
 import pytest
 
 from src.services.pdf_downloader import PdfDownloader, PdfDownloadError, Filing
@@ -21,8 +22,7 @@ def test_download_writes_file_named_by_content_hash(tmp_path):
          patch("src.services.pdf_downloader.time.sleep", return_value=None):
         d = PdfDownloader().download(f, tmp_path)
     assert d.path.exists()
-    assert d.content_hash == \
-        "23bdb6abe2e2d6c7e87f0d39ae8efd6f9c3aa1f0c8a08f7a9c8db5b04c95b8de"[:0] or len(d.content_hash) == 64
+    assert len(d.content_hash) == 64
     assert d.path.name.endswith(d.content_hash[:8] + ".pdf")
     assert d.bytes_size == 9
 
@@ -55,8 +55,12 @@ def test_download_same_bytes_idempotent_path(tmp_path):
 def test_download_retries_twice_then_raises(tmp_path):
     f = _filing()
     bad = MagicMock()
-    bad.raise_for_status.side_effect = Exception("500 server error")
-    with patch("httpx.get", return_value=bad), \
-         patch("src.services.pdf_downloader.time.sleep", return_value=None):
+    bad.raise_for_status.side_effect = httpx.HTTPError("500 server error")
+    with patch("httpx.get", return_value=bad) as mock_get, \
+         patch("src.services.pdf_downloader.time.sleep", return_value=None) as mock_sleep:
         with pytest.raises(PdfDownloadError):
             PdfDownloader().download(f, tmp_path)
+    # Default retries=2 means 3 total attempts. Confirm we did not short-circuit.
+    assert mock_get.call_count == 3
+    # One sleep per attempt (politeness rate limit on each iteration).
+    assert mock_sleep.call_count == 3
