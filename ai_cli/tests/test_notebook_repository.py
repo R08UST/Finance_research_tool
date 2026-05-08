@@ -103,3 +103,35 @@ def test_delete_removes_notebook_and_all_sources_in_one_transaction(repo):
 def test_delete_unknown_id_is_noop(repo):
     # No row exists; should not raise.
     repo.delete("nope")
+
+
+def test_delete_does_not_commit_unrelated_pending_writes(repo):
+    """delete() must not silently commit other pending session writes.
+
+    Regression guard for the inline-commit footgun discovered in Task 4 review.
+    Before the fix, delete() ended with self.session.commit(), which would
+    persist any pending writes the caller had queued in the same session.
+    After the fix, delete() uses begin_nested() (SAVEPOINT) when an outer
+    transaction is already in progress, so the caller retains full control
+    of commit/rollback.
+    """
+    # Seed: one notebook, then commit so the next operations create a fresh
+    # autobegun outer transaction.
+    repo.create_active(notebook_id="nb1", label="x", label_kind="code", code="600519")
+    repo.session.commit()
+
+    # Pending uncommitted write the caller cares about (some other row).
+    repo.create_active(notebook_id="nb2", label="y", label_kind="code", code="000858")
+    # Do NOT commit. Now invoke delete on the unrelated row.
+    repo.delete("nb1")
+
+    # Roll back the caller's outer transaction. nb2 must NOT have been committed
+    # by delete()'s internal flow. Standard SAVEPOINT semantics also mean nb1's
+    # deletion (which happened inside the outer tx via a released SAVEPOINT) is
+    # undone by the outer rollback -- the caller fully owns the outer tx.
+    repo.session.rollback()
+
+    # The contract: delete() did not silently commit the caller's pending write.
+    assert repo.find_by_id("nb2") is None  # nb2 was rolled back (delete didn't commit it)
+    # And the outer rollback also undid nb1's deletion (caller owns outer tx).
+    assert repo.find_by_id("nb1") is not None  # nb1 came back via outer rollback

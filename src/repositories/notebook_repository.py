@@ -105,16 +105,23 @@ class NotebookRepository:
         return self.session.query(NotebookResearch).all()
 
     def delete(self, notebook_id: str) -> None:
-        """Delete a notebook and all its sources in one transaction.
+        """Delete a notebook and all its sources atomically.
 
         Implemented explicitly because PRAGMA foreign_keys=ON is NOT enabled
         in src/storage.py; ORM relationship cascade would not be enforced.
 
-        Uses ``begin_nested()`` (a SAVEPOINT) so this works whether or not the
-        session has already autobegun an outer transaction; the outer commit
-        is then issued explicitly.
+        Uses :meth:`Session.begin_nested` when an outer transaction already
+        exists (SAVEPOINT), or :meth:`Session.begin` when none does. This
+        keeps the method composable: callers wrapping :meth:`delete` in their
+        own transaction retain full control of commit/rollback, and standalone
+        callers get a self-contained atomic operation.
         """
-        with self.session.begin_nested():
+        ctx = (
+            self.session.begin_nested()
+            if self.session.in_transaction()
+            else self.session.begin()
+        )
+        with ctx:
             self.session.execute(
                 sa.delete(NotebookSource).where(
                     NotebookSource.notebook_id == notebook_id
@@ -125,4 +132,3 @@ class NotebookRepository:
                     NotebookResearch.notebook_id == notebook_id
                 )
             )
-        self.session.commit()
