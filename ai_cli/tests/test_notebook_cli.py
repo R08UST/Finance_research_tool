@@ -100,3 +100,103 @@ def test_notebook_delete_dispatches():
     ):
         code, out, _ = _run(["notebook-delete", "--code", "600519"])
     assert code == 0
+
+
+def test_notebook_sync_cli_actually_persists_local_row(tmp_path, monkeypatch):
+    """Regression test for the CRITICAL bug found in final review.
+
+    ``handle_notebook_sync_cli`` previously built a ``NotebookRepository``
+    on a fresh session and never committed. ``notebook-sync`` would create
+    the cloud notebook + upload PDFs successfully and return ``ok=true``,
+    but the local SQLite row never persisted. The next sync would find
+    nothing locally and create a duplicate cloud notebook (orphan).
+
+    This test exercises the REAL session/repo path (mocking only the
+    cloud + IO layers) and verifies the row exists when queried via a
+    SECOND fresh session.
+    """
+    from unittest.mock import MagicMock, patch as _patch
+    from pathlib import Path as _Path
+
+    # 1. Point DatabaseManager (and Config) at a temp SQLite file.
+    db_file = tmp_path / "test.db"
+    monkeypatch.setenv("DATABASE_PATH", str(db_file))
+
+    from src import storage as _storage
+    from src import config as _config
+    _config.Config.reset_instance()
+    _storage.DatabaseManager.reset_instance()
+
+    # Re-instantiate against the temp DB. __init__ already calls
+    # Base.metadata.create_all on the engine, so all ORM tables exist.
+    _storage.DatabaseManager.get_instance()
+    try:
+        # 2. Mock cloud + IO layers but exercise the REAL session/repo path.
+        from src.services.pdf_downloader import DownloadedPdf, Filing
+
+        fake_client = MagicMock()
+        fake_client.create_notebook.return_value = "nb-real-1"
+        fake_client.configure_persona.return_value = None
+        fake_client.add_pdf_source.return_value = "src-1"
+
+        fake_fetcher = MagicMock()
+        fake_fetcher.list_filings.return_value = [
+            Filing(
+                date="2025-04-28", title="2024 年度报告", type="年报",
+                url="http://x/1.pdf", code="600519",
+            )
+        ]
+
+        fake_downloader = MagicMock()
+        fake_downloader.download.return_value = DownloadedPdf(
+            path=_Path("/tmp/x.pdf"),
+            content_hash="hash1" + "0" * 59,
+            bytes_size=1,
+        )
+
+        # NotebookLMClient / DisclosureFetcher / PdfDownloader are imported
+        # lazily inside _build_deps_for_session, so patch them at their
+        # source module rather than at notebook_tools.
+        with _patch(
+            "src.services.notebook_client.NotebookLMClient",
+            return_value=fake_client,
+        ), _patch(
+            "src.services.disclosure_fetcher.DisclosureFetcher",
+            return_value=fake_fetcher,
+        ), _patch(
+            "src.services.pdf_downloader.PdfDownloader",
+            return_value=fake_downloader,
+        ):
+            from src.agent.tools.notebook_tools import handle_notebook_sync_cli
+            result = handle_notebook_sync_cli(
+                codes=["600519"], notebook_name=None, years=1, all_=False,
+            )
+
+        assert result["ok"] is True, f"sync failed: {result!r}"
+        assert result["notebook_id"] == "nb-real-1"
+
+        # 3. CRITICAL: verify the row actually persists across a fresh session.
+        # This is the assertion that would have FAILED against the broken code.
+        from src.repositories.notebook_repository import NotebookRepository
+        fresh_session = _storage.DatabaseManager.get_instance().get_session()
+        try:
+            repo2 = NotebookRepository(fresh_session)
+            nb = repo2.find_by_code("600519")
+            assert nb is not None, (
+                "BUG: notebook row was not committed; next CLI run will "
+                "create a duplicate cloud notebook"
+            )
+            assert nb.notebook_id == "nb-real-1"
+            assert nb.label_kind == "code"
+            # The source row should also be persisted.
+            from src.storage import NotebookSource
+            srcs = fresh_session.query(NotebookSource).filter(
+                NotebookSource.notebook_id == "nb-real-1"
+            ).all()
+            assert len(srcs) == 1, f"expected 1 source row, got {len(srcs)}"
+        finally:
+            fresh_session.close()
+    finally:
+        # Reset singletons so other tests pick up their default config.
+        _storage.DatabaseManager.reset_instance()
+        _config.Config.reset_instance()

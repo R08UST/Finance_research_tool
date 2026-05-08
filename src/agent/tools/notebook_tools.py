@@ -137,7 +137,7 @@ def _resolve_or_create_notebook(
     notebook_id = client.create_notebook(label)
     try:
         client.configure_persona(notebook_id, persona_text)
-        repo.create_active(
+        nb = repo.create_active(
             notebook_id=notebook_id,
             label=label,
             label_kind=label_kind,
@@ -153,7 +153,13 @@ def _resolve_or_create_notebook(
                 notebook_id, cleanup_err,
             )
         raise
-    return repo.find_by_id(notebook_id)
+    # ``find_by_id`` would round-trip through the DB, but the session is
+    # configured with ``autoflush=False`` (see src/storage.py); the just-added
+    # row would not yet be visible to a query in the same session. Return the
+    # in-memory entity from ``create_active`` directly — it carries the
+    # ``notebook_id`` and ``label_kind`` the caller needs, and will be
+    # flushed/committed by the surrounding ``session_scope``.
+    return nb
 
 
 def _handle_notebook_sync(
@@ -249,7 +255,8 @@ def _handle_notebook_sync(
 
             added += 1
 
-    repo.update_last_synced(notebook.notebook_id)
+    if added > 0 or skipped > 0:
+        repo.update_last_synced(notebook.notebook_id)
 
     return {
         "ok": True,
@@ -307,7 +314,9 @@ def _handle_notebook_delete(*, code, notebook_name, repo, client) -> Dict[str, A
     try:
         client.delete_notebook(nb.notebook_id)
     except NotebookAuthError as exc:
-        return {"ok": False, "error": "auth_expired", "detail": str(exc)}
+        return {"ok": False, "error": "auth_expired",
+                "remediation": "run: python -m ai_cli notebook-init",
+                "detail": str(exc)}
     except NotebookRpcError as exc:
         # Surface but still attempt local cleanup so user can re-create cleanly
         logger.warning("cloud delete failed for %s: %s", nb.notebook_id, exc)
@@ -322,7 +331,9 @@ def _handle_notebook_ask(*, code, notebook_name, question, repo, client) -> Dict
     try:
         result = client.ask(nb.notebook_id, question)
     except NotebookAuthError as exc:
-        return {"ok": False, "error": "auth_expired", "detail": str(exc)}
+        return {"ok": False, "error": "auth_expired",
+                "remediation": "run: python -m ai_cli notebook-init",
+                "detail": str(exc)}
     except NotebookRpcError as exc:
         return {"ok": False, "error": "ask_failed", "detail": str(exc)}
     return {
@@ -342,28 +353,40 @@ def _handle_notebook_ask(*, code, notebook_name, question, repo, client) -> Dict
 # (ai_cli/cli.py) imports only these public ``handle_*_cli`` functions.
 
 
-def _build_session():
-    """Return a fresh SQLAlchemy ``Session`` from the project's DB singleton.
+def _open_session_scope():
+    """Yield a transactional session scoped to one CLI invocation.
 
-    The project's storage layer does NOT export a free ``get_session`` —
-    callers go through ``DatabaseManager.get_instance().get_session()``
-    (see ``src/repositories/analysis_repo.py`` for the canonical pattern).
+    Delegates to ``DatabaseManager.session_scope`` (defined in
+    ``src/storage.py``), which is the canonical project context manager:
+    commits on normal exit, rolls back on exception, always closes the
+    session. Use with a ``with`` statement::
+
+        with _open_session_scope() as session:
+            ...
+
+    This is the fix for the CRITICAL bug where the previous wrappers
+    built a ``NotebookRepository`` on a fresh, never-committed session
+    and the local row was lost after a successful cloud sync.
     """
     from src.storage import DatabaseManager
-    return DatabaseManager.get_instance().get_session()
+    return DatabaseManager.get_instance().session_scope()
 
 
-def _build_deps():
+def _build_deps_for_session(session):
+    """Build handler dependencies bound to a specific session.
+
+    The session must be supplied by the caller (typically via
+    :func:`_open_session_scope`) so commit/rollback semantics live at
+    the CLI wrapper boundary, not inside the repository.
+    """
     from src.repositories.notebook_repository import NotebookRepository
     from src.services.notebook_client import NotebookLMClient
     from src.services.disclosure_fetcher import DisclosureFetcher
     from src.services.pdf_downloader import PdfDownloader
 
-    repo = NotebookRepository(_build_session())
-    client = NotebookLMClient()
     return {
-        "repo": repo,
-        "client": client,
+        "repo": NotebookRepository(session),
+        "client": NotebookLMClient(),
         "fetcher": DisclosureFetcher(),
         "downloader": PdfDownloader(),
     }
@@ -394,40 +417,46 @@ def _company_name(code: str) -> str:
 
 
 def handle_notebook_sync_cli(*, codes, notebook_name, years, all_):
-    deps = _build_deps()
-    return _handle_notebook_sync(
-        codes=codes,
-        notebook_name=notebook_name,
-        years=years,
-        all_=all_,
-        pdf_root=Path("data/pdfs"),
-        persona_text=_load_persona_text(),
-        company_name=_company_name,
-        **deps,
-    )
+    with _open_session_scope() as session:
+        deps = _build_deps_for_session(session)
+        return _handle_notebook_sync(
+            codes=codes,
+            notebook_name=notebook_name,
+            years=years,
+            all_=all_,
+            pdf_root=Path("data/pdfs"),
+            persona_text=_load_persona_text(),
+            company_name=_company_name,
+            **deps,
+        )
 
 
 def handle_notebook_list_cli():
-    deps = _build_deps()
-    return _handle_notebook_list(repo=deps["repo"])
+    from src.repositories.notebook_repository import NotebookRepository
+    with _open_session_scope() as session:
+        return _handle_notebook_list(repo=NotebookRepository(session))
 
 
 def handle_notebook_delete_cli(*, code, notebook_name):
-    deps = _build_deps()
-    return _handle_notebook_delete(
-        code=code,
-        notebook_name=notebook_name,
-        repo=deps["repo"],
-        client=deps["client"],
-    )
+    from src.repositories.notebook_repository import NotebookRepository
+    from src.services.notebook_client import NotebookLMClient
+    with _open_session_scope() as session:
+        return _handle_notebook_delete(
+            code=code,
+            notebook_name=notebook_name,
+            repo=NotebookRepository(session),
+            client=NotebookLMClient(),
+        )
 
 
 def handle_notebook_ask_cli(*, code, notebook_name, question):
-    deps = _build_deps()
-    return _handle_notebook_ask(
-        code=code,
-        notebook_name=notebook_name,
-        question=question,
-        repo=deps["repo"],
-        client=deps["client"],
-    )
+    from src.repositories.notebook_repository import NotebookRepository
+    from src.services.notebook_client import NotebookLMClient
+    with _open_session_scope() as session:
+        return _handle_notebook_ask(
+            code=code,
+            notebook_name=notebook_name,
+            question=question,
+            repo=NotebookRepository(session),
+            client=NotebookLMClient(),
+        )
