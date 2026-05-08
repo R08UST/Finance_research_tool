@@ -46,18 +46,25 @@ def _ensure_chromium_installed() -> Optional[str]:
             capture_output=True,
             text=True,
             check=False,
+            timeout=600,  # 10 min — generous for a 200 MB download on slow links
         )
-        if result.stdout:
-            logger.info("playwright install stdout: %s", result.stdout)
-        if result.stderr:
-            logger.info("playwright install stderr: %s", result.stderr)
-        if result.returncode != 0:
-            return (
-                "playwright_install_failed: exit "
-                f"{result.returncode}; manually run: python -m playwright install chromium"
-            )
+    except subprocess.TimeoutExpired as exc:
+        return (
+            "playwright_install_timeout: install exceeded 600 s; "
+            "manually run: python -m playwright install chromium"
+        )
     except Exception as exc:
         return f"playwright_install_failed: {exc}"
+
+    if result.stdout:
+        logger.info("playwright install stdout: %s", result.stdout)
+    if result.stderr:
+        logger.info("playwright install stderr: %s", result.stderr)
+    if result.returncode != 0:
+        return (
+            "playwright_install_failed: exit "
+            f"{result.returncode}; manually run: python -m playwright install chromium"
+        )
 
     # Verify chromium is now usable
     try:

@@ -46,3 +46,17 @@ def test_init_fails_clearly_when_install_fails():
         result = _handle_notebook_init()
     assert result["ok"] is False
     assert "playwright_install_failed" in result.get("error", "")
+
+
+def test_init_returns_clear_error_when_install_times_out():
+    import subprocess as _sp
+    fake_pw = MagicMock()
+    fake_pw.__enter__.return_value.chromium.launch.side_effect = Exception(
+        "Executable doesn't exist"
+    )
+    with patch("src.agent.tools.notebook_tools.sync_playwright", return_value=fake_pw), \
+         patch("src.agent.tools.notebook_tools.subprocess.run",
+               side_effect=_sp.TimeoutExpired(cmd="...", timeout=600)):
+        result = _handle_notebook_init()
+    assert result["ok"] is False
+    assert "playwright_install_timeout" in result.get("error", "")
