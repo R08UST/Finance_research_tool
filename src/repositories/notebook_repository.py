@@ -100,3 +100,29 @@ class NotebookRepository:
             NotebookResearch.notebook_id == notebook_id
         ).update({NotebookResearch.last_synced_at: sa.func.now()},
                  synchronize_session=False)
+
+    def list_all(self) -> list[NotebookResearch]:
+        return self.session.query(NotebookResearch).all()
+
+    def delete(self, notebook_id: str) -> None:
+        """Delete a notebook and all its sources in one transaction.
+
+        Implemented explicitly because PRAGMA foreign_keys=ON is NOT enabled
+        in src/storage.py; ORM relationship cascade would not be enforced.
+
+        Uses ``begin_nested()`` (a SAVEPOINT) so this works whether or not the
+        session has already autobegun an outer transaction; the outer commit
+        is then issued explicitly.
+        """
+        with self.session.begin_nested():
+            self.session.execute(
+                sa.delete(NotebookSource).where(
+                    NotebookSource.notebook_id == notebook_id
+                )
+            )
+            self.session.execute(
+                sa.delete(NotebookResearch).where(
+                    NotebookResearch.notebook_id == notebook_id
+                )
+            )
+        self.session.commit()

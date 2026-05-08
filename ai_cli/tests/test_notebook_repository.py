@@ -74,3 +74,32 @@ def test_update_last_synced_at(repo):
     repo.session.commit()
     nb = repo.find_by_id("nb1")
     assert nb.last_synced_at is not None
+
+
+def test_list_all_returns_all_rows(repo):
+    repo.create_active(notebook_id="nb1", label="x", label_kind="code", code="600519")
+    repo.create_active(notebook_id="nb2", label="白酒 2026", label_kind="theme")
+    repo.session.commit()
+    items = repo.list_all()
+    ids = sorted(i.notebook_id for i in items)
+    assert ids == ["nb1", "nb2"]
+
+
+def test_delete_removes_notebook_and_all_sources_in_one_transaction(repo):
+    repo.create_active(notebook_id="nb1", label="x", label_kind="code", code="600519")
+    repo.session.commit()
+    for h in ("h1", "h2", "h3"):
+        repo.record_source(notebook_id="nb1", content_hash=h, source_id=f"s_{h}")
+    repo.session.commit()
+    from src.storage import NotebookSource
+    assert repo.session.query(NotebookSource).count() == 3
+
+    repo.delete("nb1")
+    # delete() commits its own transaction
+    assert repo.find_by_id("nb1") is None
+    assert repo.session.query(NotebookSource).count() == 0
+
+
+def test_delete_unknown_id_is_noop(repo):
+    # No row exists; should not raise.
+    repo.delete("nope")
