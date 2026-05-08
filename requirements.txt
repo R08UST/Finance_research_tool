@@ -1,0 +1,65 @@
+# Finance_research_tool — runtime dependencies
+#
+# This project is a *data-layer* CLI: it pulls raw quotes / K-line / NAV /
+# fundamentals / news for an upstream agent (Claude Code, Codex, Cursor, etc.)
+# to analyze. No LLM call is made on this side, so litellm/anthropic/openai
+# are NOT pinned here.
+#
+# Hard deps — required for `python -m ai_cli` to import-clean and run any
+# subcommand.
+
+python-dotenv>=1.0.0          # .env loader (src/config.py)
+sqlalchemy>=2.0.0             # local SQLite cache + portfolio (src/storage.py)
+tenacity>=8.2.0               # retry decorators
+pandas>=2.0.0                 # used by every K-line / NAV path
+numpy>=1.24.0                 # technical indicators
+PyYAML>=6.0                   # strategies/*.yaml + LITELLM_CONFIG (data side reads it)
+requests>=2.31.0              # HTTP calls for fetchers + news search
+
+# Article extraction in src/search_service.py — lxml_html_clean fixes lxml.html.clean
+newspaper3k>=0.2.8
+lxml_html_clean
+
+# Trading-calendar gating in some history paths
+exchange-calendars>=4.5.0
+
+# JSON repair in some fetcher paths
+json-repair>=0.55.1
+
+# Used by name-to-code resolver — kept because data_tools imports a util chain
+pypinyin>=0.50.0
+
+
+# -----------------------------------------------------------------------------
+# Data-source backends — ALL OPTIONAL.
+#
+# Each fetcher is lazy-imported on first use; the data-provider manager
+# falls back to whichever backend is installed. Install one or more:
+# -----------------------------------------------------------------------------
+
+efinance>=0.5.5               # priority 0 (CN)
+akshare>=1.12.0               # priority 1 (CN, HK, US)
+tushare>=1.4.0                # priority 2 (needs TUSHARE_TOKEN)
+pytdx>=1.72                   # priority 2 (Tongdaxin server)
+baostock>=0.8.0               # priority 3 (CN)
+yfinance>=0.2.0               # priority 4 (US fallback)
+# longbridge>=0.2.0           # uncomment if you have a Longbridge API key
+# tickflow>=0.1.0             # uncomment for market-review enhancement
+
+
+# -----------------------------------------------------------------------------
+# Search backends — pick whichever you have keys for. SearXNG (self-hosted) is
+# also auto-detected via env var; no extra package required.
+# -----------------------------------------------------------------------------
+
+# tavily-python>=0.3.0
+# google-search-results>=2.4.0
+
+
+# -----------------------------------------------------------------------------
+# Dev / test
+# -----------------------------------------------------------------------------
+
+# pytest>=7.0
+
+httpx>=0.27                   # PDF downloader (src/services/pdf_downloader.py); transitive dep of notebooklm-py
