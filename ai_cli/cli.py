@@ -1,0 +1,1091 @@
+# -*- coding: utf-8 -*-
+"""AI-friendly CLI for Claude Code skills (data-layer architecture).
+
+This CLI is a thin shell over the project's *pure-data* tool handlers in
+``src/agent/tools/*``. It deliberately does NOT invoke any LLM — analysis is
+the responsibility of the calling agent (e.g. Claude Code). That removes the
+``LLM_API_KEY`` dependency from the agent path and makes the project a clean
+data backend.
+
+Subcommands
+-----------
+stock-data  --codes A[,B,...] [--days 60] [--no-news]
+market-data [--region cn|us] [--top-n 10] [--commodities [groups]]
+
+Contracts
+---------
+- JSON payload is written to stdout (single line).
+- Logs / human-readable messages go to stderr.
+- ``LOG_LEVEL`` defaults to ``WARNING``.
+- Tool handlers never raise — failures surface as ``{"error": ...}`` inside
+  the bundle, so partial-failure is the normal case.
+- Exit codes: 0 success, 1 every code failed, 2 argparse, 3 import/dep missing.
+"""
+
+import os
+
+os.environ.setdefault("LOG_LEVEL", "WARNING")
+
+import argparse
+import json
+import logging
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+logger = logging.getLogger("ai_cli")
+
+_CST = timezone(timedelta(hours=8))
+
+
+def _now_iso() -> str:
+    return datetime.now(_CST).isoformat(timespec="seconds")
+
+
+# Module-level holder for the *real* stdout (the one our caller is reading).
+# ``run()`` snapshots ``sys.stdout`` here, then redirects ``sys.stdout`` to
+# stderr for the duration of the business call so any stray ``print()`` from
+# third-party libraries (e.g. baostock prints "login success!" / "logout
+# success!") cannot pollute the JSON contract. ``_emit`` writes through this
+# saved handle instead of the live ``sys.stdout``.
+_emit_target: Optional[Any] = None
+
+
+def _emit(payload: Dict[str, Any]) -> None:
+    target = _emit_target if _emit_target is not None else sys.stdout
+    json.dump(payload, target, ensure_ascii=False, default=str)
+    target.write("\n")
+    target.flush()
+
+
+def _log_stderr(msg: str) -> None:
+    sys.stderr.write(msg.rstrip() + "\n")
+    sys.stderr.flush()
+
+
+def _safe_call(fn: Callable[..., Dict[str, Any]], *args: Any, **kwargs: Any) -> Dict[str, Any]:
+    """Call a tool handler that returns a dict. Convert any exception into a
+    ``{"error": ...}`` dict so a single tool failure never poisons the bundle.
+    """
+    try:
+        return fn(*args, **kwargs)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("tool %s raised", getattr(fn, "__name__", repr(fn)), exc_info=True)
+        return {"error": f"{type(exc).__name__}: {exc}"}
+
+
+def _bundle_has_any_data(bundle: Dict[str, Any]) -> bool:
+    """A bundle is useful if at least one tool slot is not an error dict."""
+    for key, value in bundle.items():
+        if key in ("code", "kind"):
+            continue
+        if isinstance(value, dict) and "error" not in value:
+            return True
+    return False
+
+
+# A股 ETF 前缀（与 data_provider/base.py:ETF_PREFIXES 保持一致）
+_ETF_PREFIXES = ("51", "52", "56", "58", "15", "16", "18")
+# 常见开放式基金代码段（保守列表；非命中则回退为 stock 路径）
+_OPEN_FUND_PREFIXES = (
+    "519", "110", "070", "040", "080", "090", "217", "270", "320",
+    "470", "481", "540", "590",
+)
+
+
+def _classify_code(code: str) -> str:
+    """Return one of ``"fund" | "etf" | "stock"``.
+
+    Non-6-digit codes (US tickers, HK ``HK00700`` etc.) fall through to
+    ``"stock"`` — the existing pipeline already routes them correctly.
+    """
+    c = (code or "").strip()
+    if not (c.isdigit() and len(c) == 6):
+        return "stock"
+    # Check the 3-char fund prefixes BEFORE the 2-char ETF prefixes so that
+    # ``519066`` (open fund) is not mis-classified as ETF (since it also
+    # starts with "51").
+    if c.startswith(_OPEN_FUND_PREFIXES):
+        return "fund"
+    if c.startswith(_ETF_PREFIXES):
+        return "etf"
+    return "stock"
+
+
+# --------------------------------------------------------------------------
+# stock-data
+# --------------------------------------------------------------------------
+
+
+def _build_stock_bundle(code: str, args: argparse.Namespace, kind: str = "stock") -> Dict[str, Any]:
+    """Stock / ETF / LOF bundle (OHLCV-based).
+
+    ``kind`` is the classifier output (``stock`` / ``etf``). When ``etf``,
+    we additionally attach ``nav`` / ``premium`` / ``tracking_error`` /
+    ``share_flow`` slots.
+    """
+    from src.agent.tools.data_tools import (
+        _handle_get_realtime_quote,
+        _handle_get_daily_history,
+        _handle_get_chip_distribution,
+        _handle_get_stock_info,
+        _handle_get_capital_flow,
+    )
+    from src.agent.tools.analysis_tools import (
+        _handle_analyze_trend,
+        _handle_get_volume_analysis,
+        _handle_analyze_pattern,
+    )
+    from src.agent.tools.search_tools import _handle_search_stock_news
+    from src.agent.tools.risk_tools import (
+        _handle_get_correlation,
+        _handle_get_liquidity,
+    )
+
+    bundle: Dict[str, Any] = {"code": code}
+    bundle["quote"] = _safe_call(_handle_get_realtime_quote, code)
+    bundle["history"] = _safe_call(_handle_get_daily_history, code, days=args.days)
+    bundle["trend"] = _safe_call(_handle_analyze_trend, code)
+    bundle["volume"] = _safe_call(_handle_get_volume_analysis, code, days=min(args.days, 30))
+    bundle["pattern"] = _safe_call(_handle_analyze_pattern, code, days=args.days)
+    bundle["info"] = _safe_call(_handle_get_stock_info, code)
+    bundle["chip"] = _safe_call(_handle_get_chip_distribution, code)
+    bundle["capital_flow"] = _safe_call(_handle_get_capital_flow, code)
+
+    # New slots (zero new data sources): liquidity always; correlation only
+    # when --no-correlation isn't set (default off — opt-in to keep the
+    # bundle cheap; benchmarks are an extra fetch each).
+    bundle["liquidity"] = _safe_call(
+        _handle_get_liquidity, code, days=max(args.days, 60),
+    )
+    if getattr(args, "correlation", False):
+        bundle["correlation"] = _safe_call(
+            _handle_get_correlation,
+            code,
+            days=max(args.days, 120),
+        )
+
+    # ETF-specific slots
+    if kind == "etf":
+        from src.agent.tools.etf_tools import (
+            _handle_get_etf_nav,
+            _handle_get_etf_premium,
+            _handle_get_etf_tracking_error,
+            _handle_get_etf_share_flow,
+        )
+        bundle["nav"] = _safe_call(_handle_get_etf_nav, code, days=args.days)
+        bundle["premium"] = _safe_call(_handle_get_etf_premium, code)
+        bundle["tracking_error"] = _safe_call(
+            _handle_get_etf_tracking_error, code, days=max(args.days, 120),
+        )
+        bundle["share_flow"] = _safe_call(_handle_get_etf_share_flow, code, days=30)
+
+    info = bundle["info"] if isinstance(bundle["info"], dict) else {}
+    stock_name = info.get("name") or code
+
+    if not args.no_news:
+        bundle["news"] = _safe_call(_handle_search_stock_news, code, stock_name)
+
+    if getattr(args, "intel", False):
+        # Multi-dimensional deep-research search (机构分析 / 风险 / 公告 / 业绩 / ...).
+        # Slow: ~30s with multiple SearXNG queries; opt-in via --intel.
+        from src.agent.tools.search_tools import _handle_search_comprehensive_intel
+        bundle["intel"] = _safe_call(_handle_search_comprehensive_intel, code, stock_name)
+
+    return bundle
+
+
+def _build_fund_bundle(code: str, args: argparse.Namespace) -> Dict[str, Any]:
+    """Open-end fund bundle (NAV-based, no OHLCV)."""
+    from src.agent.tools.fund_tools import (
+        _handle_get_fund_nav,
+        _handle_get_fund_info,
+        _handle_get_fund_holdings,
+    )
+
+    bundle: Dict[str, Any] = {"code": code}
+    bundle["info"] = _safe_call(_handle_get_fund_info, code)
+    bundle["nav"] = _safe_call(_handle_get_fund_nav, code, days=args.days)
+    bundle["holdings"] = _safe_call(_handle_get_fund_holdings, code, top_n=10)
+    return bundle
+
+
+def cmd_stock_data(args: argparse.Namespace) -> int:
+    try:
+        # Touch each tool module so an early ImportError surfaces as exit 3.
+        # We import lazily inside _build_*_bundle, but the import here lets us
+        # fail fast before parsing per-code logic.
+        import src.agent.tools.data_tools  # noqa: F401
+        import src.agent.tools.analysis_tools  # noqa: F401
+        import src.agent.tools.search_tools  # noqa: F401
+        import src.agent.tools.fund_tools  # noqa: F401
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "stock-data",
+            "as_of": _now_iso(),
+            "results": [],
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    codes = [c.strip() for c in (args.codes or "").split(",") if c.strip()]
+    if not codes:
+        _log_stderr("error: --codes is empty after parsing")
+        return 2
+
+    results: List[Dict[str, Any]] = []
+    errors: List[Dict[str, Any]] = []
+
+    for code in codes:
+        kind = _classify_code(code)
+        if kind == "fund":
+            bundle = _build_fund_bundle(code, args)
+        else:
+            bundle = _build_stock_bundle(code, args, kind=kind)
+        bundle["kind"] = kind  # stock | etf | fund
+
+        if _bundle_has_any_data(bundle):
+            results.append(bundle)
+        else:
+            errors.append({
+                "code": "NO_DATA",
+                "stock": code,
+                "kind": kind,
+                "message": "所有数据源对该代码都失败了；可能是无效代码或全部数据源不可用",
+            })
+
+    _emit({
+        "ok": len(errors) == 0,
+        "command": "stock-data",
+        "as_of": _now_iso(),
+        "results": results,
+        "errors": errors,
+    })
+    return 0 if results else 1
+
+
+# --------------------------------------------------------------------------
+# market-data
+# --------------------------------------------------------------------------
+
+
+# --------------------------------------------------------------------------
+# portfolio-data
+# --------------------------------------------------------------------------
+
+
+def cmd_portfolio_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.data_tools import _handle_get_portfolio_snapshot
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "portfolio-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    payload_kwargs: Dict[str, Any] = {
+        "account_id": args.account_id,
+        "cost_method": args.cost_method,
+        "include_positions": bool(args.include_positions),
+        "include_risk": not args.no_risk,
+        "as_of": args.as_of,
+    }
+
+    result = _safe_call(_handle_get_portfolio_snapshot, **payload_kwargs)
+
+    # The handler returns ``{"status": "ok"|"failed"|"not_supported", ...}`` —
+    # translate to our ok/errors convention.
+    status = result.get("status") if isinstance(result, dict) else None
+    errors: List[Dict[str, Any]] = []
+    if status != "ok":
+        errors.append({
+            "code": (status or "UNKNOWN").upper(),
+            "message": str(result.get("error", "portfolio snapshot unavailable"))
+            if isinstance(result, dict) else "portfolio snapshot unavailable",
+        })
+
+    _emit({
+        "ok": status == "ok",
+        "command": "portfolio-data",
+        "as_of": _now_iso(),
+        "snapshot": result.get("snapshot") if isinstance(result, dict) else None,
+        "risk": result.get("risk") if isinstance(result, dict) else None,
+        "errors": errors,
+    })
+    return 0 if status == "ok" else 1
+
+
+# --------------------------------------------------------------------------
+# backtest-data
+# --------------------------------------------------------------------------
+
+
+def _list_strategies() -> List[Dict[str, Any]]:
+    """Read strategies/*.yaml and return their public metadata."""
+    strategies_dir = _ROOT / "strategies"
+    if not strategies_dir.is_dir():
+        return []
+
+    out: List[Dict[str, Any]] = []
+    try:
+        import yaml  # type: ignore
+    except ImportError:
+        return [{
+            "error": "PyYAML not installed; cannot read strategies/*.yaml",
+        }]
+
+    for path in sorted(strategies_dir.glob("*.yaml")):
+        try:
+            with path.open("r", encoding="utf-8") as f:
+                data = yaml.safe_load(f) or {}
+        except Exception as exc:  # noqa: BLE001
+            out.append({"id": path.stem, "error": str(exc)})
+            continue
+        out.append({
+            "id": data.get("name") or path.stem,
+            "display_name": data.get("display_name"),
+            "description": data.get("description"),
+            "category": data.get("category"),
+            "required_tools": data.get("required_tools"),
+        })
+    return out
+
+
+def cmd_backtest_data(args: argparse.Namespace) -> int:
+    if args.list_strategies:
+        _emit({
+            "ok": True,
+            "command": "backtest-data",
+            "as_of": _now_iso(),
+            "mode": "list-strategies",
+            "strategies": _list_strategies(),
+            "errors": [],
+        })
+        return 0
+
+    try:
+        from src.agent.tools.backtest_tools import (
+            _handle_get_overall_backtest_summary,
+            _handle_get_skill_backtest_summary,
+            _handle_get_stock_backtest_summary,
+        )
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "backtest-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    eval_window = args.eval_window_days
+
+    if args.strategy:
+        result = _safe_call(_handle_get_skill_backtest_summary, args.strategy, eval_window_days=eval_window)
+        mode = "strategy"
+        extras = {"strategy_id": args.strategy}
+    elif args.stock:
+        result = _safe_call(_handle_get_stock_backtest_summary, args.stock,
+                            eval_window_days=eval_window, limit=args.limit)
+        mode = "stock"
+        extras = {"stock_code": args.stock}
+    else:
+        result = _safe_call(_handle_get_overall_backtest_summary, eval_window_days=eval_window)
+        mode = "overall"
+        extras = {}
+
+    # Backtest handlers may return ``{"info": ...}`` (no data run yet) or
+    # ``{"error": ...}`` (real failure). Both are valid responses; surface
+    # them in the payload but only flag exit-1 on hard error.
+    has_error = isinstance(result, dict) and "error" in result and not isinstance(result.get("info"), str)
+
+    payload: Dict[str, Any] = {
+        "ok": not has_error,
+        "command": "backtest-data",
+        "as_of": _now_iso(),
+        "mode": mode,
+        "eval_window_days": eval_window,
+        **extras,
+        "result": result,
+        "errors": [{"code": "BACKTEST_FAILED", "message": result["error"]}] if has_error else [],
+    }
+    _emit(payload)
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# market-data
+# --------------------------------------------------------------------------
+
+
+def cmd_market_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.market_tools import (
+            _handle_get_market_indices,
+            _handle_get_sector_rankings,
+            _handle_get_commodities,
+        )
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "market-data",
+            "as_of": _now_iso(),
+            "indices": None,
+            "sectors": None,
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    indices = _safe_call(_handle_get_market_indices, region=args.region)
+    sectors = _safe_call(_handle_get_sector_rankings, top_n=args.top_n)
+
+    indices_ok = isinstance(indices, dict) and "error" not in indices
+    sectors_ok = isinstance(sectors, dict) and "error" not in sectors
+
+    errors: List[Dict[str, Any]] = []
+    if not indices_ok:
+        errors.append({"code": "INDICES_FAILED", "message": indices.get("error", "unknown")})
+    if not sectors_ok:
+        errors.append({"code": "SECTORS_FAILED", "message": sectors.get("error", "unknown")})
+
+    payload: Dict[str, Any] = {
+        "ok": indices_ok and sectors_ok,
+        "command": "market-data",
+        "as_of": _now_iso(),
+        "region": args.region,
+        "indices": indices,
+        "sectors": sectors,
+        "errors": errors,
+    }
+
+    commodity_groups = getattr(args, "commodities", None)
+    if commodity_groups:
+        commodities = _safe_call(_handle_get_commodities, groups=commodity_groups)
+        commodities_ok = isinstance(commodities, dict) and "error" not in commodities
+        if not commodities_ok:
+            errors.append({
+                "code": "COMMODITIES_FAILED",
+                "message": commodities.get("error", "unknown"),
+            })
+        payload["commodities"] = commodities
+        payload["ok"] = payload["ok"] and commodities_ok
+
+    _emit(payload)
+
+    # Only fail hard if every slot we attempted is dead.
+    any_ok = indices_ok or sectors_ok
+    if commodity_groups:
+        any_ok = any_ok or commodities_ok
+    return 0 if any_ok else 1
+
+
+# --------------------------------------------------------------------------
+# strategy-analyze
+# --------------------------------------------------------------------------
+
+
+def cmd_strategy_analyze(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.strategy_tools import (
+            _handle_list_strategies,
+            _handle_run_strategy_analysis,
+        )
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "strategy-analyze",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    if args.list_strategies:
+        result = _safe_call(_handle_list_strategies)
+        _emit({
+            "ok": True,
+            "command": "strategy-analyze",
+            "as_of": _now_iso(),
+            "mode": "list-strategies",
+            **result,
+            "errors": [],
+        })
+        return 0
+
+    if not args.code or not args.strategy:
+        _log_stderr("error: --code and --strategy are both required (or pass --list-strategies)")
+        return 2
+
+    bundle = _safe_call(
+        _handle_run_strategy_analysis,
+        args.code,
+        args.strategy,
+        days=args.days,
+    )
+
+    has_error = isinstance(bundle, dict) and "error" in bundle and "strategy" not in bundle
+    _emit({
+        "ok": not has_error,
+        "command": "strategy-analyze",
+        "as_of": _now_iso(),
+        "mode": "analyze",
+        "result": bundle,
+        "errors": [{"code": "STRATEGY_FAILED", "message": bundle["error"]}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# disclosure-data
+# --------------------------------------------------------------------------
+
+
+def cmd_disclosure_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.disclosure_tools import _handle_get_disclosures
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "disclosure-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    result = _safe_call(_handle_get_disclosures, args.code, days=args.days, limit=args.limit)
+    has_error = isinstance(result, dict) and "error" in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "disclosure-data",
+        "as_of": _now_iso(),
+        "code": args.code,
+        "window_days": args.days,
+        "result": result if not has_error else None,
+        "errors": [{"code": "DISCLOSURE_FAILED", "message": result["error"]}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# sentiment-data
+# --------------------------------------------------------------------------
+
+
+def cmd_sentiment_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.sentiment_tools import _handle_get_sentiment
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "sentiment-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    result = _safe_call(_handle_get_sentiment, args.code)
+    has_error = isinstance(result, dict) and "error" in result and "signals" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "sentiment-data",
+        "as_of": _now_iso(),
+        "code": args.code,
+        "result": result if not has_error else None,
+        "errors": [{"code": "SENTIMENT_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# notebook-research
+# --------------------------------------------------------------------------
+
+
+def _cmd_notebook_init(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.notebook_tools import _handle_notebook_init
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "notebook-init",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    result = _safe_call(_handle_notebook_init)
+    _emit({
+        "ok": bool(result.get("ok")),
+        "command": "notebook-init",
+        "as_of": _now_iso(),
+        "result": result,
+    })
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_notebook_sync(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.notebook_tools import handle_notebook_sync_cli
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "notebook-sync",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    codes = [c.strip() for c in (args.codes or "").split(",") if c.strip()]
+    if len(codes) > 1 and not args.notebook_name:
+        _emit({
+            "ok": False,
+            "command": "notebook-sync",
+            "as_of": _now_iso(),
+            "error": "notebook_name_required",
+            "message": "--notebook-name required when syncing >1 code",
+        })
+        return 2
+
+    result = _safe_call(
+        handle_notebook_sync_cli,
+        codes=codes,
+        notebook_name=args.notebook_name,
+        years=args.years,
+        all_=args.all,
+    )
+    _emit({
+        "ok": bool(result.get("ok")),
+        "command": "notebook-sync",
+        "as_of": _now_iso(),
+        **{k: v for k, v in result.items() if k != "ok"},
+    })
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_notebook_list(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.notebook_tools import handle_notebook_list_cli
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "notebook-list",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    result = _safe_call(handle_notebook_list_cli)
+    _emit({
+        "ok": bool(result.get("ok")),
+        "command": "notebook-list",
+        "as_of": _now_iso(),
+        **{k: v for k, v in result.items() if k != "ok"},
+    })
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_notebook_ask(args: argparse.Namespace) -> int:
+    # XOR validation runs BEFORE handler import so it surfaces even when
+    # the notebook handler module fails to import (exit 2 beats exit 3 here
+    # because the user's invocation is structurally wrong regardless).
+    if (args.code and args.notebook_name) or (not args.code and not args.notebook_name):
+        _emit({
+            "ok": False,
+            "command": "notebook-ask",
+            "as_of": _now_iso(),
+            "error": (
+                "code_and_name_mutually_exclusive"
+                if args.code and args.notebook_name
+                else "code_or_name_required"
+            ),
+        })
+        return 2
+    try:
+        from src.agent.tools.notebook_tools import handle_notebook_ask_cli
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "notebook-ask",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    result = _safe_call(
+        handle_notebook_ask_cli,
+        code=args.code,
+        notebook_name=args.notebook_name,
+        question=args.q,
+    )
+    _emit({
+        "ok": bool(result.get("ok")),
+        "command": "notebook-ask",
+        "as_of": _now_iso(),
+        **{k: v for k, v in result.items() if k != "ok"},
+    })
+    return 0 if result.get("ok") else 1
+
+
+def _cmd_notebook_delete(args: argparse.Namespace) -> int:
+    if (args.code and args.notebook_name) or (not args.code and not args.notebook_name):
+        _emit({
+            "ok": False,
+            "command": "notebook-delete",
+            "as_of": _now_iso(),
+            "error": (
+                "code_and_name_mutually_exclusive"
+                if args.code and args.notebook_name
+                else "code_or_name_required"
+            ),
+        })
+        return 2
+    try:
+        from src.agent.tools.notebook_tools import handle_notebook_delete_cli
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "notebook-delete",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    result = _safe_call(
+        handle_notebook_delete_cli,
+        code=args.code,
+        notebook_name=args.notebook_name,
+    )
+    _emit({
+        "ok": bool(result.get("ok")),
+        "command": "notebook-delete",
+        "as_of": _now_iso(),
+        **{k: v for k, v in result.items() if k != "ok"},
+    })
+    return 0 if result.get("ok") else 1
+
+
+# --------------------------------------------------------------------------
+# parser & runner
+# --------------------------------------------------------------------------
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ai_cli",
+        description=(
+            "Data-layer CLI for Claude Code skills. Returns raw quotes / "
+            "K-line / indicators / news so the calling agent can analyze."
+        ),
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    p_stock = sub.add_parser(
+        "stock-data",
+        help="拉取个股原始数据（行情 / K线 / 指标 / 新闻），不做 LLM 分析",
+    )
+    p_stock.add_argument(
+        "--codes",
+        required=True,
+        help="股票代码，逗号分隔（A 股 / 港股 / 美股）",
+    )
+    p_stock.add_argument(
+        "--days",
+        type=int,
+        default=60,
+        help="K 线 / 形态分析回看天数（默认 60）",
+    )
+    p_stock.add_argument(
+        "--no-news",
+        action="store_true",
+        help="跳过新闻搜索（SearXNG 不可用时建议加）",
+    )
+    p_stock.add_argument(
+        "--intel",
+        action="store_true",
+        help="附带多维度深度调研（机构分析/风险/公告/业绩等），慢约 30s",
+    )
+    p_stock.add_argument(
+        "--correlation",
+        action="store_true",
+        help="附带 correlation slot（vs 沪深300/中证500/上证；US 走 SPY/QQQ）。多 2-3 次基准抓取",
+    )
+    p_stock.set_defaults(func=cmd_stock_data)
+
+    p_mkt = sub.add_parser(
+        "market-data",
+        help="拉取大盘原始数据（指数 / 板块涨跌榜），不做 LLM 复盘",
+    )
+    p_mkt.add_argument(
+        "--region",
+        choices=["cn", "us"],
+        default="cn",
+        help="市场区域（默认 cn）",
+    )
+    p_mkt.add_argument(
+        "--top-n",
+        type=int,
+        default=10,
+        help="板块榜单条数（默认 10）",
+    )
+    p_mkt.add_argument(
+        "--commodities",
+        nargs="?",
+        const="metals,energy",
+        default=None,
+        help=(
+            "附带商品期货行情(SHFE 主连+COMEX/NYMEX EOD)。"
+            "传值为逗号分隔分组: metals,energy,all。"
+            "不传则不抓; 加 --commodities 默认 metals,energy。"
+        ),
+    )
+    p_mkt.set_defaults(func=cmd_market_data)
+
+    p_pf = sub.add_parser(
+        "portfolio-data",
+        help="拉取持仓 + 风险快照（来自项目 PortfolioService）",
+    )
+    p_pf.add_argument(
+        "--account-id",
+        type=int,
+        default=None,
+        help="账户 id；省略时聚合所有活跃账户",
+    )
+    p_pf.add_argument(
+        "--cost-method",
+        choices=["fifo", "avg"],
+        default="fifo",
+        help="成本核算方法（默认 fifo）",
+    )
+    p_pf.add_argument(
+        "--include-positions",
+        action="store_true",
+        help="包含完整持仓明细（默认仅返回汇总，省 token）",
+    )
+    p_pf.add_argument(
+        "--no-risk",
+        action="store_true",
+        help="跳过风险报告（更快）",
+    )
+    p_pf.add_argument(
+        "--as-of",
+        default=None,
+        help="快照日期 YYYY-MM-DD（默认今日）",
+    )
+    p_pf.set_defaults(func=cmd_portfolio_data)
+
+    p_bt = sub.add_parser(
+        "backtest-data",
+        help="拉取回测摘要（整体 / 策略级 / 个股级），可列出可用策略",
+    )
+    bt_mode = p_bt.add_mutually_exclusive_group()
+    bt_mode.add_argument(
+        "--strategy",
+        default=None,
+        help="按策略 id 查（如 bull_trend / chan_theory；用 --list-strategies 看全部）",
+    )
+    bt_mode.add_argument(
+        "--stock",
+        default=None,
+        help="按股票代码查（如 600519）",
+    )
+    bt_mode.add_argument(
+        "--list-strategies",
+        action="store_true",
+        help="列出 strategies/*.yaml 里所有策略 id 与描述",
+    )
+    p_bt.add_argument(
+        "--eval-window-days",
+        type=int,
+        default=30,
+        help="评估窗口天数（默认 30）",
+    )
+    p_bt.add_argument(
+        "--limit",
+        type=int,
+        default=10,
+        help="个股模式下返回最近评估记录数（默认 10）",
+    )
+    p_bt.set_defaults(func=cmd_backtest_data)
+
+    p_strat = sub.add_parser(
+        "strategy-analyze",
+        help="按 strategies/*.yaml 中的某个策略评估单只标的（rubric + 数据切片）",
+    )
+    p_strat.add_argument("--code", default=None, help="股票代码（与 --list-strategies 互斥）")
+    p_strat.add_argument(
+        "--strategy",
+        default=None,
+        help="策略 id (e.g. bull_trend / chan_theory)；接受 alias 或中文 display_name",
+    )
+    p_strat.add_argument(
+        "--days",
+        type=int,
+        default=60,
+        help="K 线回看天数（默认 60）",
+    )
+    p_strat.add_argument(
+        "--list-strategies",
+        action="store_true",
+        help="列出 strategies/*.yaml 全部策略元数据",
+    )
+    p_strat.set_defaults(func=cmd_strategy_analyze)
+
+    p_disc = sub.add_parser(
+        "disclosure-data",
+        help="拉 A 股个股近期公告（标题 / 类型 / 日期 / 链接）",
+    )
+    p_disc.add_argument("--code", required=True, help="A 股代码 (e.g. 600519)")
+    p_disc.add_argument("--days", type=int, default=90, help="时间窗口（默认 90 天）")
+    p_disc.add_argument("--limit", type=int, default=30, help="最多返回条数（默认 30）")
+    p_disc.set_defaults(func=cmd_disclosure_data)
+
+    p_sent = sub.add_parser(
+        "sentiment-data",
+        help="拉 A 股散户情绪代理指标（东财热度 / 雪球粉丝 / 百度投票）",
+    )
+    p_sent.add_argument("--code", required=True, help="A 股代码")
+    p_sent.set_defaults(func=cmd_sentiment_data)
+
+    # notebook-research subcommands
+    p_init = sub.add_parser(
+        "notebook-init",
+        help="首次浏览器登录 NotebookLM（自动安装 chromium，约 200 MB）",
+    )
+    p_init.set_defaults(func=_cmd_notebook_init)
+
+    p_nbsync = sub.add_parser(
+        "notebook-sync",
+        help="把 A 股财报 PDF 同步到 NotebookLM（每股一本 / 主题本）",
+    )
+    p_nbsync.add_argument(
+        "--codes",
+        required=True,
+        help="A 股代码，逗号分隔；多个 code 时必须给 --notebook-name",
+    )
+    p_nbsync.add_argument(
+        "--years",
+        type=int,
+        default=3,
+        help="回溯年数（默认 3）",
+    )
+    p_nbsync.add_argument(
+        "--all",
+        action="store_true",
+        help="不仅推主财报，也推所有公告（噪声大，谨慎）",
+    )
+    p_nbsync.add_argument(
+        "--notebook-name",
+        dest="notebook_name",
+        default=None,
+        help="主题 notebook 名（多 code 必填）",
+    )
+    p_nbsync.set_defaults(func=_cmd_notebook_sync)
+
+    p_nblist = sub.add_parser(
+        "notebook-list",
+        help="列出本地维护的所有 notebook",
+    )
+    p_nblist.set_defaults(func=_cmd_notebook_list)
+
+    p_nbask = sub.add_parser(
+        "notebook-ask",
+        help="向 notebook 提问（带引用）；--code 与 --notebook-name 二选一",
+    )
+    p_nbask.add_argument("--code", default=None)
+    p_nbask.add_argument("--notebook-name", dest="notebook_name", default=None)
+    p_nbask.add_argument("--q", required=True, help="问题")
+    p_nbask.set_defaults(func=_cmd_notebook_ask)
+
+    p_nbdel = sub.add_parser(
+        "notebook-delete",
+        help="删除 notebook（云端 + 本地）；--code 与 --notebook-name 二选一",
+    )
+    p_nbdel.add_argument("--code", default=None)
+    p_nbdel.add_argument("--notebook-name", dest="notebook_name", default=None)
+    p_nbdel.set_defaults(func=_cmd_notebook_delete)
+
+    return parser
+
+
+def _configure_logging() -> None:
+    logging.basicConfig(
+        level=os.environ.get("LOG_LEVEL", "WARNING").upper(),
+        stream=sys.stderr,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        force=True,
+    )
+
+
+def run(argv: Optional[List[str]] = None) -> int:
+    global _emit_target
+
+    _configure_logging()
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "command", None):
+        parser.print_help(sys.stderr)
+        return 2
+
+    # Capture the caller's stdout (or whatever pytest / redirect_stdout swapped
+    # in) before running business code, then route stray prints to stderr.
+    real_stdout = sys.stdout
+    _emit_target = real_stdout
+    sys.stdout = sys.stderr
+    try:
+        return args.func(args)
+    finally:
+        sys.stdout = real_stdout
+        _emit_target = None
+
+
+def main() -> None:
+    try:
+        sys.exit(run())
+    except KeyboardInterrupt:
+        sys.exit(130)
+
+
+if __name__ == "__main__":
+    main()
