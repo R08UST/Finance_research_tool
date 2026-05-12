@@ -628,6 +628,293 @@ def cmd_sentiment_data(args: argparse.Namespace) -> int:
 
 
 # --------------------------------------------------------------------------
+# estimate-data
+# --------------------------------------------------------------------------
+
+
+def cmd_estimate_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.estimate_tools import _handle_get_estimates
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "estimate-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    result = _safe_call(_handle_get_estimates, args.code)
+    # The handler always returns at least code/market/as_of; treat hard error
+    # only when *every* sub-slot is an error dict.
+    has_any = False
+    if isinstance(result, dict):
+        for key in ("consensus", "revisions", "rating_breakdown"):
+            v = result.get(key)
+            if isinstance(v, dict) and "error" not in v:
+                has_any = True
+                break
+
+    _emit({
+        "ok": has_any,
+        "command": "estimate-data",
+        "as_of": _now_iso(),
+        "code": args.code,
+        "result": result if has_any else None,
+        "errors": [] if has_any else [{
+            "code": "ESTIMATE_FAILED",
+            "message": "all estimate slots returned error",
+        }],
+    })
+    return 0 if has_any else 1
+
+
+# --------------------------------------------------------------------------
+# earnings-data
+# --------------------------------------------------------------------------
+
+
+def cmd_earnings_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.earnings_tools import _handle_get_earnings
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "earnings-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    result = _safe_call(_handle_get_earnings, args.code, mode=args.mode)
+    has_error = isinstance(result, dict) and "error" in result and "mode" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "earnings-data",
+        "as_of": _now_iso(),
+        "code": args.code,
+        "result": result if not has_error else None,
+        "errors": [{"code": "EARNINGS_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# options-data
+# --------------------------------------------------------------------------
+
+
+def cmd_options_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.options_tools import _handle_get_options
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "options-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    strikes_list: Optional[List[float]] = None
+    if args.strikes:
+        try:
+            strikes_list = [float(x) for x in args.strikes.split(",") if x.strip()]
+        except ValueError:
+            _log_stderr("error: --strikes must be comma-separated floats")
+            return 2
+
+    result = _safe_call(
+        _handle_get_options,
+        args.ticker,
+        args.strategy,
+        expiry=args.expiry,
+        strike=args.strike,
+        strike_long=args.strike_long,
+        strike_short=args.strike_short,
+        strike_put=args.strike_put,
+        strike_call=args.strike_call,
+        strikes=strikes_list,
+    )
+    has_error = isinstance(result, dict) and "error" in result and "payoff_curve" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "options-data",
+        "as_of": _now_iso(),
+        "ticker": args.ticker,
+        "strategy": args.strategy,
+        "result": result if not has_error else None,
+        "errors": [{"code": "OPTIONS_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# saas-valuation-data
+# --------------------------------------------------------------------------
+
+
+def cmd_saas_valuation_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.saas_tools import _handle_get_saas_valuation
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "saas-valuation-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    peers = [p.strip() for p in (args.peers or "").split(",") if p.strip()]
+    result = _safe_call(
+        _handle_get_saas_valuation,
+        args.ticker,
+        peers=peers or None,
+    )
+    has_error = isinstance(result, dict) and "error" in result and "metrics" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "saas-valuation-data",
+        "as_of": _now_iso(),
+        "ticker": args.ticker,
+        "result": result if not has_error else None,
+        "errors": [{"code": "SAAS_VALUATION_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# voice-data
+# --------------------------------------------------------------------------
+
+
+def cmd_voice_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.voice_tools import _handle_get_voice
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "voice-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    aliases = [a.strip() for a in (args.aliases or "").split(",") if a.strip()]
+    result = _safe_call(
+        _handle_get_voice,
+        args.ticker,
+        days=args.days,
+        aliases=aliases or None,
+    )
+    has_error = isinstance(result, dict) and "error" in result and "kol_layer" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "voice-data",
+        "as_of": _now_iso(),
+        "ticker": args.ticker,
+        "result": result if not has_error else None,
+        "errors": [{"code": "VOICE_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# funda-data (SEC EDGAR)
+# --------------------------------------------------------------------------
+
+
+def cmd_funda_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.funda_tools import _handle_get_sec_filings
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "funda-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    types = [t.strip() for t in (args.types or "").split(",") if t.strip()]
+    result = _safe_call(
+        _handle_get_sec_filings,
+        args.ticker,
+        types=types or None,
+        limit=args.limit,
+    )
+    has_error = isinstance(result, dict) and "error" in result and "filings" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "funda-data",
+        "as_of": _now_iso(),
+        "ticker": args.ticker,
+        "result": result if not has_error else None,
+        "errors": [{"code": "FUNDA_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# valuation-data
+# --------------------------------------------------------------------------
+
+
+def cmd_valuation_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.valuation_tools import _handle_get_valuation
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "valuation-data",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    methods = [m.strip() for m in (args.methods or "dcf,relative,sotp").split(",") if m.strip()]
+    result = _safe_call(_handle_get_valuation, args.code, methods=methods)
+    has_error = isinstance(result, dict) and "error" in result and "methods" not in result
+
+    _emit({
+        "ok": not has_error,
+        "command": "valuation-data",
+        "as_of": _now_iso(),
+        "code": args.code,
+        "result": result if not has_error else None,
+        "errors": [{"code": "VALUATION_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
 # notebook-research
 # --------------------------------------------------------------------------
 
@@ -987,6 +1274,95 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_sent.add_argument("--code", required=True, help="A 股代码")
     p_sent.set_defaults(func=cmd_sentiment_data)
+
+    p_est = sub.add_parser(
+        "estimate-data",
+        help="拉一致预期 + 分析师评级修正趋势（A 股走 akshare，美股 / 港股走 yfinance）",
+    )
+    p_est.add_argument("--code", required=True, help="股票代码（A 股 / 港股 / 美股）")
+    p_est.set_defaults(func=cmd_estimate_data)
+
+    p_earn = sub.add_parser(
+        "earnings-data",
+        help="财报前瞻 / 复盘（距财报日 <14d 走 preview，刚出 <14d 走 recap）",
+    )
+    p_earn.add_argument("--code", required=True, help="股票代码")
+    p_earn.add_argument(
+        "--mode",
+        choices=["auto", "preview", "recap"],
+        default="auto",
+        help="模式选择（默认 auto：按距下次/上次财报日自动切）",
+    )
+    p_earn.set_defaults(func=cmd_earnings_data)
+
+    p_val = sub.add_parser(
+        "valuation-data",
+        help="DCF + 相对估值 + SOTP 三角输出（rubric + 数据切片，结论由 Claude 写）",
+    )
+    p_val.add_argument("--code", required=True, help="股票代码")
+    p_val.add_argument(
+        "--methods",
+        default="dcf,relative,sotp",
+        help="估值方法（逗号分隔）；默认全开。可选: dcf, relative, sotp",
+    )
+    p_val.set_defaults(func=cmd_valuation_data)
+
+    p_voice = sub.add_parser(
+        "voice-data",
+        help="KOL × News × Crowd 三层声音聚合 + 交叉判断（按 ticker / 主题）",
+    )
+    p_voice.add_argument("--ticker", required=True, help="股票代码 / cashtag (e.g. NVDA, 600519)")
+    p_voice.add_argument("--days", type=int, default=14, help="回看天数（默认 14）")
+    p_voice.add_argument(
+        "--aliases",
+        default=None,
+        help="逗号分隔的中英文别名 (e.g. '英伟达,Nvidia') — 用于在 KOL 文本中匹配",
+    )
+    p_voice.set_defaults(func=cmd_voice_data)
+
+    p_funda = sub.add_parser(
+        "funda-data",
+        help="美股 SEC EDGAR filings 列表（10-K / 10-Q / 8-K / proxy 等），返回 url 不下载",
+    )
+    p_funda.add_argument("--ticker", required=True, help="美股代码 (e.g. NVDA, AAPL)")
+    p_funda.add_argument(
+        "--types",
+        default="10-K,10-Q,8-K",
+        help="filing 类型逗号分隔；默认 '10-K,10-Q,8-K'",
+    )
+    p_funda.add_argument("--limit", type=int, default=10, help="最多返回 filing 数（默认 10）")
+    p_funda.set_defaults(func=cmd_funda_data)
+
+    p_opt = sub.add_parser(
+        "options-data",
+        help="期权 payoff 计算（covered_call / vertical / straddle / iron_condor 等，美股 yfinance 链）",
+    )
+    p_opt.add_argument("--ticker", required=True, help="美股标的代码")
+    p_opt.add_argument(
+        "--strategy",
+        required=True,
+        help="策略名（covered_call / cash_secured_put / vertical_call / vertical_put / straddle / strangle / collar / iron_condor）",
+    )
+    p_opt.add_argument("--expiry", default=None, help="到期日 YYYY-MM-DD；省略则用最近一个")
+    p_opt.add_argument("--strike", type=float, default=None, help="单腿策略的行权价（covered_call / cash_secured_put / straddle）")
+    p_opt.add_argument("--strike-long", dest="strike_long", type=float, default=None, help="vertical 策略的多腿行权价")
+    p_opt.add_argument("--strike-short", dest="strike_short", type=float, default=None, help="vertical 策略的空腿行权价")
+    p_opt.add_argument("--strike-put", dest="strike_put", type=float, default=None, help="strangle / collar 的 put 腿")
+    p_opt.add_argument("--strike-call", dest="strike_call", type=float, default=None, help="strangle / collar 的 call 腿")
+    p_opt.add_argument("--strikes", default=None, help="多腿策略，逗号分隔 (e.g. iron_condor: K_sp,K_lp,K_lc,K_sc)")
+    p_opt.set_defaults(func=cmd_options_data)
+
+    p_saas = sub.add_parser(
+        "saas-valuation-data",
+        help="SaaS 估值压缩（EV/ARR + Rule of 40 + peer compression history），仅美股",
+    )
+    p_saas.add_argument("--ticker", required=True, help="美股 SaaS 代码")
+    p_saas.add_argument(
+        "--peers",
+        default=None,
+        help="可选 peer ticker 列表（逗号分隔）；省略时用内置 SaaS 同业池",
+    )
+    p_saas.set_defaults(func=cmd_saas_valuation_data)
 
     # notebook-research subcommands
     p_init = sub.add_parser(

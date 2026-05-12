@@ -1,0 +1,25 @@
+{
+  "name": "finance-research-tool",
+  "displayName": "Finance Research Tool",
+  "description": "A-share / HK / US stock, ETF, fund + valuation / earnings / options / SEC filings / KOL crossover skills (15 skills).",
+  "version": "0.3.0",
+  "author": {
+    "name": "Finance_research_tool contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "stocks",
+    "etf",
+    "mutual-funds",
+    "portfolio",
+    "backtest",
+    "valuation",
+    "earnings",
+    "options",
+    "saas",
+    "sec-filings",
+    "kol-tracking",
+    "agent-skills"
+  ],
+  "skills": "./ai_cli/skills/"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "finance-research-tool",
+  "description": "A-share / HK / US stock + valuation / earnings / options / SEC / KOL crossover skills (data layer; 15 skills).",
+  "version": "0.3.0",
+  "contextFileName": "README.md"
+}
