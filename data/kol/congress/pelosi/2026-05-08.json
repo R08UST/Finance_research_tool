@@ -1,0 +1,152 @@
+{
+  "politician_id": "P000197",
+  "name": "Nancy Pelosi",
+  "fetched_at": "2026-05-08T04:12:00+00:00",
+  "count": 12,
+  "trades": [
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "AllianceBernstein Holding LP",
+      "ticker": "AB",
+      "published": "26 Jan 2026",
+      "traded": "16 Jan 2026",
+      "filed_after": "7 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "1M–5M",
+      "price": "$40.17"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Alphabet Inc",
+      "ticker": "GOOGL",
+      "published": "26 Jan 2026",
+      "traded": "16 Jan 2026",
+      "filed_after": "7 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "500K–1M",
+      "price": "$150.00"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Alphabet Inc",
+      "ticker": "GOOGL",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "undisclosed",
+      "type": "buy",
+      "size": "250K–500K",
+      "price": "N/A"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Alphabet Inc",
+      "ticker": "GOOGL",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "spouse",
+      "type": "sell",
+      "size": "1M–5M",
+      "price": "$313.85"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Amazon.com Inc",
+      "ticker": "AMZN",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "100K–250K",
+      "price": "N/A"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Amazon.com Inc",
+      "ticker": "AMZN",
+      "published": "26 Jan 2026",
+      "traded": "24 Dec 2025",
+      "filed_after": "30 days",
+      "owner": "spouse",
+      "type": "sell",
+      "size": "1M–5M",
+      "price": "$232.38"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Amazon.com Inc",
+      "ticker": "AMZN",
+      "published": "26 Jan 2026",
+      "traded": "16 Jan 2026",
+      "filed_after": "7 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "500K–1M",
+      "price": "$150.00"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Apple Inc",
+      "ticker": "AAPL",
+      "published": "26 Jan 2026",
+      "traded": "24 Dec 2025",
+      "filed_after": "30 days",
+      "owner": "undisclosed",
+      "type": "sell",
+      "size": "5M–25M",
+      "price": "$273.81"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Apple Inc",
+      "ticker": "AAPL",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "250K–500K",
+      "price": "N/A"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "Apple Inc",
+      "ticker": "AAPL",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "spouse",
+      "type": "sell",
+      "size": "5M–25M",
+      "price": "$273.08"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "published": "26 Jan 2026",
+      "traded": "30 Dec 2025",
+      "filed_after": "24 days",
+      "owner": "spouse",
+      "type": "buy",
+      "size": "100K–250K",
+      "price": "N/A"
+    },
+    {
+      "politician": "Nancy Pelosi Democrat House CA",
+      "issuer": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "published": "26 Jan 2026",
+      "traded": "24 Dec 2025",
+      "filed_after": "30 days",
+      "owner": "spouse",
+      "type": "sell",
+      "size": "1M–5M",
+      "price": "$188.61"
+    }
+  ]
+}

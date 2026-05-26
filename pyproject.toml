@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-research-tool"
+version = "0.1.0"
+description = "Data-layer CLI + agent skills for A-share / HK / US stocks, ETFs, open-end funds, portfolios, and backtests. Returns raw quotes / K-line / NAV / indicators so an upstream agent (Claude Code, Codex, Cursor, OpenCode, Gemini) can write the analysis."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "ZhuLinsen et al." },
+]
+keywords = [
+  "stocks", "a-share", "hk-stocks", "us-stocks",
+  "etf", "mutual-funds", "portfolio", "backtest",
+  "agent-skills", "claude-code",
+]
+dependencies = [
+  "python-dotenv>=1.0.0",
+  "sqlalchemy>=2.0.0",
+  "tenacity>=8.2.0",
+  "pandas>=2.0.0",
+  "numpy>=1.24.0",
+  "PyYAML>=6.0",
+  "requests>=2.31.0",
+  "newspaper3k>=0.2.8",
+  "lxml_html_clean",
+  "exchange-calendars>=4.5.0",
+  "json-repair>=0.55.1",
+  "pypinyin>=0.50.0",
+]
+
+[project.optional-dependencies]
+# Pick one or more data backends; the fetcher manager auto-falls-back.
+data-cn = ["efinance>=0.5.5", "akshare>=1.12.0", "baostock>=0.8.0", "pytdx>=1.72"]
+data-us = ["yfinance>=0.2.0"]
+data-tushare = ["tushare>=1.4.0"]
+data-all = [
+  "efinance>=0.5.5", "akshare>=1.12.0", "baostock>=0.8.0", "pytdx>=1.72",
+  "yfinance>=0.2.0", "tushare>=1.4.0",
+]
+search = ["tavily-python>=0.3.0", "google-search-results>=2.4.0"]
+kol = ["youtube-transcript-api>=1.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+ai_cli = "ai_cli.__main__:main"
+finance-research = "ai_cli.__main__:main"
+
+[tool.setuptools]
+# Treat ai_cli, src, data_provider as flat packages at repo root.
+packages = [
+  "ai_cli",
+  "ai_cli.skills",
+  "ai_cli.tests",
+  "data_provider",
+  "data_provider.kol",
+  "src",
+  "src.agent",
+  "src.agent.tools",
+  "src.core",
+  "src.data",
+  "src.repositories",
+  "src.services",
+]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.md", "*.json"]
+
+[tool.pytest.ini_options]
+markers = [
+  "unit: fast unit tests (mock all I/O; default)",
+  "network: hits external services; opt-in via -m network",
+]

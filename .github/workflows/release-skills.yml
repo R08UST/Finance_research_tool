@@ -1,0 +1,61 @@
+name: release-skills
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag name to attach the assets to (e.g. v0.2.0)"
+        required: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML (used by the validator side-effect-free)
+        run: pip install pyyaml
+
+      - name: Validate skills first
+        run: python ai_cli/skills/_validate.py
+
+      - name: Package each skill into ai_cli/skills/_dist/
+        run: python ai_cli/skills/_package.py
+
+      - name: Build plugin variants (finance-data, finance-portfolio)
+        run: python tools/build_plugin_variants.py --out dist/plugin-variants
+
+      - name: Zip plugin variants
+        run: |
+          cd dist/plugin-variants
+          for d in */; do
+            name="${d%/}"
+            zip -r "../${name}.zip" "$name"
+          done
+
+      - name: Resolve tag
+        id: tag
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            echo "name=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF##*/}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload skill zips to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          files: |
+            ai_cli/skills/_dist/*.zip
+            dist/*.zip
+          fail_on_unmatched_files: false

@@ -1,0 +1,34 @@
+name: skill-lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai_cli/skills/**"
+      - ".claude-plugin/**"
+      - ".codex-plugin/**"
+      - ".cursor-plugin/**"
+      - "gemini-extension.json"
+      - ".github/workflows/skill-lint.yml"
+  pull_request:
+    paths:
+      - "ai_cli/skills/**"
+      - ".claude-plugin/**"
+      - ".codex-plugin/**"
+      - ".cursor-plugin/**"
+      - "gemini-extension.json"
+      - ".github/workflows/skill-lint.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate SKILL.md frontmatter and host manifests
+        run: python ai_cli/skills/_validate.py

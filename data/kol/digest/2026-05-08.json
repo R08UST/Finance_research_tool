@@ -1,0 +1,2339 @@
+{
+  "date": "2026-05-08",
+  "count": 133,
+  "items": [
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051446486127534415",
+      "created_at": "Mon May 04 23:38:50 +0000 2026",
+      "text": "AI Didn't Just Create a Chip Shortage. It Created a Customer Hierarchy.\n\nLast week, Tim Cook told analysts that Mac mini and Mac Studio shortages could last \"several months.\" The cause was not what most expected. Demand for these machines as local AI platforms, running agentic tools like OpenClaw, surged far beyond Apple's forecast. Cook said the company simply \"under-called the demand.\" Some configurations are listed as \"Currently Unavailable\" on Apple's store. The Mac Studio with 512GB RAM has been delisted entirely.\n\nThis is a squeeze from both sides. On the demand side, AI is driving Apple's own customers to buy more hardware than predicted. On the supply side, the same AI boom is draining the manufacturing resources Apple needs to build that hardware. TSMC's 3nm capacity and global DRAM supply are both being consumed by AI infrastructure at a rate that leaves less room for consumer electronics.\n\nIn January, Cook made a separate and equally rare admission. TSMC's 3nm node is \"gating\" iPhone production, and Apple has only secured DRAM allocation through the first half of 2026. The company could not project supply conditions beyond that. This was the first time in years Apple publicly acknowledged a foundry constraint on its flagship product.\n\nReading Chinese and Taiwanese supply chain sources fills in the mechanics behind these admissions. Morgan Stanley's AI supply chain report, widely cited in Chinese financial media, shows TSMC is emergency-expanding 3nm capacity by converting part of Fab 18's 4nm line in Tainan, adding roughly 25,000 wafers per month. Jensen Huang personally visited TSMC's Tainan 3nm fab to negotiate allocation for Nvidia's next-generation products. Some customers are reportedly willing to pay 50% to 100% premiums for rush orders. Total 3nm monthly capacity is being pushed from roughly 100K-110K toward 140K-160K wafers, with most of the increment going to AI accelerators.\n\nAccording to TrendForce data cited in Chinese financial media, 3nm capacity is dominated by Nvidia, AMD, and major cloud ASICs. TrendForce data shows only about 3,000 wafers per month of new 3nm capacity being added in 2026, compared to 55,000 wafers of new 2nm capacity. TSMC's expansion priority has already shifted to the next node, which means the 3nm squeeze is not going to be solved by building more 3nm lines. It will only ease when customers migrate to 2nm.\n\nApple's position within this hierarchy is layered. On 2nm, Apple has reportedly secured over half of TSMC's initial 2026 capacity, alongside Qualcomm. But 2nm revenue does not begin meaningfully until Q3 2026. The A19 and A19 Pro chips powering the current iPhone 17 lineup are on N3P, the exact node being squeezed. Apple remains TSMC's leading customer on the newest node. On 3nm, which is the node that matters right now, Apple is competing for capacity against customers willing to pay double.\n\nThe DRAM constraint compounds the problem from a different direction. Cook said memory cost impact was \"minimal\" in fiscal Q1 but would be \"more pronounced\" in Q2. Samsung and SK Hynix are preparing price hikes for mobile DRAM as HBM conversion continues to drain conventional memory capacity. Apple has only confirmed DRAM supply through H1 2026. The second half is open.\n\nBoth constraints trace to the same root cause. AI infrastructure buildout is consuming manufacturing resources that used to serve consumer electronics. TSMC's 3nm lines are being pulled toward GPUs and ASICs. Samsung and SK Hynix's DRAM fabs are converting to HBM. This is not a shortage in the traditional sense. It is a repricing. AI customers pay more per wafer, consume more wafers per product, and lock capacity further in advance. Consumer electronics is moving down the priority stack.\n\nThe downstream impact on Android chipmakers is less visible but structurally similar. Qualcomm and MediaTek are both on TSMC 3nm for their current flagships: Snapdragon 8 Elite at a reported procurement cost of roughly $190, Dimensity 9400 at roughly $155, both approximately 20% above the prior generation. Xiaomi's VP of marketing publicly confirmed that the shift to 3nm is a key driver of flagship phone price increases. These cost pressures intensify as long as AI demand gates 3nm supply.\n\nOn 2nm, the allocation math is tighter. Initial monthly capacity is projected at roughly 55,000 wafers. Apple reportedly takes the majority. Qualcomm is confirmed as a 2026 customer but queues behind Apple. MediaTek's Dimensity 9600 taped out in September 2025, targeting H2 2026 mass production. What remains for Qualcomm, MediaTek, AMD, and everyone else is thin.\n\nThis flows directly to Chinese OEMs. Xiaomi, OPPO, and vivo depend entirely on Qualcomm and MediaTek for flagship SoCs. If those chipmakers cannot secure enough 3nm or 2nm allocation because AI customers outbid them, the constraint transmits straight to handset production. Xiaomi's self-developed Xuanjie O1, which taped out on TSMC 3nm, adds yet another competitor for the same constrained lines.\n\nThe response is telling. Digitimes reported in January that Apple, Qualcomm, and MediaTek are all shifting next-generation chip strategy from pure node shrinks toward architecture optimization and cache expansion. This is partly technical evolution. It is also a capacity hedge. If 2nm is oversubscribed, extracting more performance from 3nm through architectural improvements becomes a necessity.\n\nOne divergence worth watching. Samsung Foundry's 4nm is now fully booked through next year, partly driven by Chinese customers using it as a TSMC alternative. If TSMC's leading nodes remain gated by AI, Samsung could absorb overflow demand from mobile chipmakers willing to trade peak performance for guaranteed supply. For Qualcomm, which has historically split orders between TSMC and Samsung, this hedge becomes more active.\n\nJPMorgan projects TSMC will capture over 95% of the global AI accelerator market on 2nm. If that happens, the tension between AI and consumer electronics only deepens on the next node. The question is no longer whether Apple can afford TSMC's capacity. It is whether TSMC's allocation model, optimized for the highest-margin AI customers, will structurally disadvantage consumer electronics going forward.\n\nAI did not just create a chip shortage. It created a customer hierarchy. Apple just learned where it ranks. Qualcomm, MediaTek, and every Chinese OEM behind them are next.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [
+          "added",
+          "long",
+          "buy",
+          "fab",
+          "foundry",
+          "wafer",
+          "node",
+          "hbm",
+          "dram",
+          "supply chain"
+        ],
+        "score": 18
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051668351605522462",
+      "created_at": "Tue May 05 14:20:27 +0000 2026",
+      "text": "The deeper I dig into semiconductor supply chains, the more convinced I am the demand is real.\n\nThe more I look at the stock prices, the less comfortable I feel.\n\nBoth of these things are true at the same time. That's the hard part.\n\nHow are you feeling when you look at $INTC, $AMD, $SNDK, $MU, $DRAM, $GOOG? 😇",
+      "signal": {
+        "cashtags": [
+          "AMD",
+          "DRAM",
+          "GOOG",
+          "INTC",
+          "MU",
+          "SNDK"
+        ],
+        "naked_tickers": [
+          "AMD",
+          "GOOG",
+          "INTC",
+          "MU"
+        ],
+        "actions": [
+          "dram"
+        ],
+        "score": 17
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052059960058814800",
+      "created_at": "Wed May 06 16:16:34 +0000 2026",
+      "text": "I think many people are surprised to learn that stocks don’t move in a straight line up.\n\nToday: \n\nLaser companies from $LITE to $SIVE to $AAOI are down -8.0%, 10.2%, and -4.38%.\n\nTaiwan limit down -10% on CPO names like MSSCorps, Shunsin, and adjacent like Win Semi.\n\n$AXTI and $SOI are down -7% and -10.2%.\n\nAfter $LITE reported earnings. \n\nPretty sure markets missed the heavy nuance that this was extremely bullish for CPO names like $SIVEF or Shunsin from the earnings transcript, but algos sold off everything optical.\n\nThis is still the very beginning of the entire CPO supercycle curve. \n\nBefore any volume ramp.",
+      "signal": {
+        "cashtags": [
+          "AAOI",
+          "AXTI",
+          "LITE",
+          "SIVE",
+          "SIVEF",
+          "SOI"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "sold",
+          "earnings"
+        ],
+        "score": 17
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052435712126161008",
+      "created_at": "Thu May 07 17:09:40 +0000 2026",
+      "text": "Agreed high-level directionally, $FLNC compelling at $3B valuation post-earnings after taking a closer look. \n\nVery rare to see a US energy player that small get 2 direct Hyperscaler deals...\n\nThe $5.6B+ backlog derisks the company growth, not including new hyperscalers backlog like $GOOGL or $MSFT.\n\nThe hyperscaler deals were framework agreements, which are likely to convert \"soon\" Q3 this year, and aren't included in numbers.\n\nOnce that's released it's major positive catalyst, similar to qualification -> volume ramp in semi players.\n\nCiti Analyst: \"The possibility of a hyperscaler order will likely overshadow everything else in the quarter. We expect a positive reaction to the announcement\"\n\nI'm going to go ahead and guess they'll likely rerated once they announce their hyperscaler orders maybe anytime in the next 3 months so I jumped on the boat as a short term catalyst trade. (not just 1 but 2)\n\nAlso, if they hit ~$288M net income off gross-margin expansion ($6B revenue, 13.0% gross margins) from their software segment expansion, ~11.6x fwd p/e for 2027.\n\nThe current stock price is -50% Feb's prices despite hyperscalers + backlog de-risking the company looks like a great entry point to me (NFA).",
+      "signal": {
+        "cashtags": [
+          "FLNC",
+          "GOOGL",
+          "MSFT"
+        ],
+        "naked_tickers": [
+          "GOOGL",
+          "MSFT"
+        ],
+        "actions": [
+          "short",
+          "earnings",
+          "hyperscaler",
+          "hyperscalers"
+        ],
+        "score": 16
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052331073863122985",
+      "created_at": "Thu May 07 10:13:53 +0000 2026",
+      "text": "AMD to Entrust 2nm Production to Samsung Foundry\n\nSamsung Electronics has entered into substantive discussions with AMD on semiconductor contract manufacturing (foundry). As global Big Tech companies' orders for AI chips surge explosively, intensifying supply bottlenecks for CPUs and other semiconductors, Samsung Foundry is emerging as an alternative to incumbent TSMC.\n\nAccording to industry sources on the 7th, Samsung Electronics' Foundry Division has recently been advancing discussions with AMD regarding a 2nm (nanometer; 1nm = one-billionth of a meter) chip order. It is understood that following AMD CEO Lisa Su's visit to Korea this past March, during which she toured Samsung Electronics' Pyeongtaek foundry site, discussions on a 2nm order have been progressing, with concrete results expected to materialize in the near future.\n\nAs the AI era shifts away from simple chatbots that merely answer questions toward \"agentic AI\" capable of autonomously executing tasks, demand is rising not only for GPUs but also for CPUs. The importance of CPUs—which manage the entire workflow of increasingly complex operations—has grown accordingly. As a result, AMD, which holds the dominant position in the CPU market, is seeing its profitability expand rapidly. AMD's Q1 revenue reached $10.25 billion, up 38% year-over-year.\n\nWhile CPU demand is rising rapidly, supply remains constrained, and the resulting bottleneck has intensified. AMD outsources most of its CPU production to TSMC, the world's No. 1 foundry, but TSMC has been struggling to meet demand amid an order surge from Big Tech customers including NVIDIA, Tesla, and Apple. A significant portion of TSMC's 2nm and below advanced node capacity is reportedly already pre-booked through 2028 and beyond.\n\nAMD's decision to partner with Samsung Electronics is interpreted in this context as an effort to diversify its supply base. The strategy is to meet demand by entrusting production to Samsung Electronics, which has been steadily improving its 2nm process yields. As Samsung Electronics secures a portion of AMD's next-generation CPU production volume, opportunities for Samsung Foundry are expected to expand. The deal also carries symbolic weight as the addition of yet another Big Tech customer following Tesla.\n\nSamsung Electronics has officially confirmed an order for Tesla's next-generation AI chip \"AI6,\" and has also been awarded production of the \"AI5\" chip. Starting next year, Samsung plans to produce 2nm and below leading-edge chips for these Big Tech customers at its Taylor, Texas fab in the U.S., setting the stage for a return to profitability.\n\n$AMD $TSM",
+      "signal": {
+        "cashtags": [
+          "AMD",
+          "TSM"
+        ],
+        "naked_tickers": [
+          "AMD",
+          "TSM"
+        ],
+        "actions": [
+          "fab",
+          "foundry",
+          "node",
+          "bottleneck",
+          "yields"
+        ],
+        "score": 14
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052324852703658138",
+      "created_at": "Thu May 07 09:49:09 +0000 2026",
+      "text": "Samsung's Semiconductor Speed Race... Samsung Brings Forward P5 Fab 2 Groundbreaking\n\nSamsung Electronics will break ground in July on P5 Fab 2 (P6), the final production line at its Pyeongtaek semiconductor campus in Gyeonggi Province. The groundbreaking has been pulled forward by roughly six months from the originally scheduled early 2027 timeline. The move reflects a strategy to preemptively build out capacity in preparation for surging high-bandwidth memory (HBM) demand driven by the AI boom and a memory supercycle expected to extend beyond next year.\n\nAccording to industry sources on the 7th, Samsung Electronics has finalized the July groundbreaking for P5 Fab 2 and has begun preparatory work, including site grading. The target operational date is 2029.\n\nSamsung's all-out push to expand capacity stems from the fact that demand across memory — including HBM-led DRAM and NAND flash — is significantly outpacing expectations. Beyond merely responding to current demand, the move reflects an intent to cement market dominance throughout the multi-year AI semiconductor boom.\n\nP5 Fab 2 will be built on a footprint measuring 662 meters by 194 meters. It is expected to have annual production capacity of 200,000 to 300,000 wafers on a 12-inch (300mm) wafer basis. As a single semiconductor fab, it is projected to have the largest production capacity in the world.\n\nSamsung Goes All-In on Memory Capacity Expansion to Sustain the Supercycle — P5 Fab 2 Groundbreaking Pulled Forward by Six Months\n\nJust a year ago, the clock had stopped at Samsung Electronics' 2.98-million-square-meter Pyeongtaek campus. As an unprecedented memory downturn drove Samsung's Device Solutions (DS) division to a 15 trillion won loss in 2023, construction on the existing P5 Fab 1 was halted entirely roughly eight months after groundbreaking. The vast site — equivalent to 16 soccer fields — turned into an empty lot, with cold winds blowing through where steel framing should have stood. It was a stark visual representation of the \"semiconductor winter.\"\n\nThe dormant Pyeongtaek campus has been reignited by AI-driven tailwinds. Samsung Electronics, which announced a triumphant return with 57 trillion won in operating profit in Q1, has launched comprehensive capex investments in step with the HBM supply crunch and rising foundry demand.\n\n◇ Simultaneous Buildout of P5 Fab 1 and Fab 2\n\nSamsung Electronics will begin construction on P5 Fab 2, the final production line at its Pyeongtaek campus, in July. The schedule has been pulled forward by roughly six months from the originally planned early 2027 timeline. This construction will proceed in parallel with P5 Fab 1, which resumed late last year. Total investment across the two lines is estimated at 120 trillion won.\n\nSamsung's accelerated timeline reflects the explosive demand from AI infrastructure expansion overwhelming supply, deepening the memory shortage. According to market research firm DRAMeXchange, the contract price for legacy PC DDR4 DRAM surged from $1.65 in April last year to $16 in April this year — a nearly tenfold jump in a single year.\n\nP5 Fab 2, set to begin operations in 2029, will be built as a multi-fab capable of flexibly responding to market conditions. It will house everything from HBM and next-generation DRAM — Samsung's mainstay — to NAND flash and advanced-node foundry lines. Combined production capacity of P5 Fab 1 and Fab 2 will reach 600,000 wafers per month (on a 12-inch wafer basis). This is an overwhelming scale, comparable to Samsung's current total DRAM production (650,000 wafers per month).\n\nTectonic shifts in the foundry market are also seen as influencing Samsung's accelerated push. Big Tech firms such as Nvidia, Tesla, and Qualcomm — previously fully reliant on Taiwan's TSMC — have substantially strengthened their cooperation with Samsung Foundry to diversify their supply chains and disperse risk. Securing the production base to accommodate these customers has become a critical variable that will determine the outcome of future market share battles. An industry official said, \"Once Samsung Electronics begins pumping out volume in earnest, it will be able to overwhelm competitors on cost competitiveness through economies of scale.\"\n\n◇ Global Expansion Race in Full Swing\n\nCompetitors are mounting a fierce chase. SK Hynix plans to fill its new M15X fab in Cheongju, North Chungcheong Province, with 70,000 wafers/month of DRAM production equipment within this year. The opening of the Yongin cluster's first fab cleanroom has also been moved up by three months — from May to February next year. This site will become the core mass-production base for 6th-generation (1c) DRAM, which will form the foundation of next-generation 7th-generation HBM (HBM4E).\n\nSK Hynix CFO Kim Woo-hyun stated on last month's Q1 earnings conference call, \"This year's capex is expected to increase substantially year-on-year due to expanded future infrastructure investment.\"\n\nUS-based Micron has joined the race as well. Micron is building advanced memory fabs, including for HBM, in New York and Iowa. Including its Hiroshima, Japan fab expansion, Micron's production capacity is also expected to grow rapidly within two to three years. An industry official said, \"Whereas past expansion races were simply chicken games to grab market share, the current battle is over who can complete infrastructure faster and prove their AI chip supply capability.\"",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "earnings",
+          "capex",
+          "fab",
+          "foundry",
+          "wafer",
+          "node",
+          "hbm",
+          "dram",
+          "nand"
+        ],
+        "score": 14
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2051996115093033426",
+      "created_at": "Wed May 06 12:02:52 +0000 2026",
+      "text": "Most-bought U.S. stocks by Koreans over the past month:\n\n1. $SOXL\n2. $INTC\n3. $DRAM\n4. $SNDK https://t.co/hqB8ioxMG5",
+      "signal": {
+        "cashtags": [
+          "DRAM",
+          "INTC",
+          "SNDK",
+          "SOXL"
+        ],
+        "naked_tickers": [
+          "INTC"
+        ],
+        "actions": [
+          "bought",
+          "dram"
+        ],
+        "score": 13
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052278391928500502",
+      "created_at": "Thu May 07 06:44:32 +0000 2026",
+      "text": "$COHR earnings note:\n\nCoherent's CEO basically reaffirmed GS research note about CPO being a massive revenue driver:\n\nTranscript: “One of the most important long-term growth opportunities for Coherent”\n\nIn terms of timeline implications on $SIVE, $LITE, and other CPO adjacent names, just confirms timelines:\n\n\"Initial scale-out CPO revenue is expected to begin in the second half of calendar 2026, with scale-up CPO revenue following in the second half of calendar 2027\"\n\n\"Coherent is working with multiple other customers and expects CPO solutions to be widely adopted.\" - This also reaffirmed adoption level. \n\nScale-up CPO is the biggest value driver across the board that happens start of H2 next year. We're still in H1 2026 entering H2 2026.\n\nSo this is the ideal time to frontrun CPO names before anything hits the balance sheet. \n\nThis is known as \"alpha\"... pricing in things market fully don't know yet by looking at financials.\n\nMarkets are typically forward looking 8-12 months... So if massive volume ramp happens July 2027 (might get pushed forward again)...\n\nAnd it's May 2026, a lot of that gets priced in between July 2026 and July 2027... between volume agreements H2 2026, and pre-production ramp H1 2027.\n\n2 months before markets price in the largest volume drivers is what I call \"frontrunning\" the next CPO Supercycle.\n\nWe know it's coming. Just a matter of waiting.",
+      "signal": {
+        "cashtags": [
+          "COHR",
+          "LITE",
+          "SIVE"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "long",
+          "entering",
+          "earnings"
+        ],
+        "score": 13
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052126435721318528",
+      "created_at": "Wed May 06 20:40:43 +0000 2026",
+      "text": "I guess, post earnings when $ARM touched $268...\n\n$ARM is now #18 on the individual stock list that I went long on that hit 100%-1000%+ YTD?\n\nI've lost count TBH. Some others like $LPK and $SIMO and $HPS.A are getting really close now. \n\nBut feels like I'm one of the few ones out there on X with actual receipts of all the returns + original thesis post.",
+      "signal": {
+        "cashtags": [
+          "ARM",
+          "HPS.A",
+          "LPK",
+          "SIMO"
+        ],
+        "naked_tickers": [
+          "ARM"
+        ],
+        "actions": [
+          "long",
+          "earnings"
+        ],
+        "score": 13
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052296867653066978",
+      "created_at": "Thu May 07 07:57:57 +0000 2026",
+      "text": "I'm still laughing how much Swedish hate their own frontier companies so much. \n\nThat they write hit pieces every day on $SIVE. \n\nThis one was entertaining: Local journalists show up to an empty $SIVE administrative building uninvited.\n\nBecause they can't fathom the CEO is in Silicon Valley or design team is working on US Gov CHIPS act dev in the US. And because there weren't many cars parked outside + CFO wouldn't take questions about secretive hyperscaler deal financials.\n\nThey wrote a random negative hit piece. \n\nBy repeating \"There are several who make lasers like these and Sivers are far from alone\". \n\nSeveral like $LITE, $COHR, $60B+ companies.\n\nand reported earlier that \"CPO is nothing special, it's been around for years.\" \n\nWhile GS projects CPO going from $1B -> $91B TAM over the next two years. \n\nEven put \"Plans\" in quotation marks because they didn't think Sivers is supplying lasers to $JBL 1.6T LRO.\n\nIMO, $SIVE ends up as a $10B+ company next year, especially if they follow what $LITE / $COHR did with downstream IP integration to capture more of CPO module BOM.\n\nJust don't think Swedish people understand hyperscaler supply chains, concept of forward growth, or the fact that employee count doesn't equate to revenue. \n\nTransfer of control from local Swedish -> West is always appreciated, as this was a majority owned local retail company before.",
+      "signal": {
+        "cashtags": [
+          "COHR",
+          "JBL",
+          "LITE",
+          "SIVE"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "hyperscaler",
+          "bom"
+        ],
+        "score": 11
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052485912714752144",
+      "created_at": "Thu May 07 20:29:09 +0000 2026",
+      "text": "$AAOI reported earnings, it's actually extremely positive so far contrary to market reactions.\n\nLike all 2027 hyperbolic forward growth companies: \n\nNobody should care about current financials. \n\nKey things market missed was: \n\nAOI: hit They hit 100K units/month capacity for 800G transceivers. \n\nAnd: -> \"Significant larger growth expected starting in Q3 as capacity comes online\"\n\nIf you do look at financials: \n\nIt's ~29.2% non GAAP gross margin \n\non ~$151.1M revenue, guiding $180-$198m Q2.\n\nWe already know from Lumentum earnings that it's more of capacity bottleneck, not a demand one. And anything they make they sell out.\n\nIt's a forward growth story, so important thing aside from these notes is the earnings call on hyperscaler demand implications and capacity ramp.",
+      "signal": {
+        "cashtags": [
+          "AAOI"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "sell",
+          "earnings",
+          "hyperscaler",
+          "bottleneck"
+        ],
+        "score": 10
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051940128407609444",
+      "created_at": "Wed May 06 08:20:24 +0000 2026",
+      "text": "Semis equipment vendors... $ASML $AMAT $LRCX $KLAC",
+      "signal": {
+        "cashtags": [
+          "AMAT",
+          "ASML",
+          "KLAC",
+          "LRCX"
+        ],
+        "naked_tickers": [
+          "ASML"
+        ],
+        "actions": [],
+        "score": 9
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051562022521938009",
+      "created_at": "Tue May 05 07:17:57 +0000 2026",
+      "text": "Meta is assembling a ~$13B financing package for its El Paso, Texas data center. Morgan Stanley and JPMorgan are leading. The project is internally codenamed “Sopaipilla,” after a fried pastry popular in the Southwest.\n\nThis is Meta’s second major SPV-backed data center financing in under a year. The first, “Project Beignet,” was a ~$30B package for the Hyperion campus in Louisiana, structured as an 80/20 JV with Blue Owl Capital, with ~$27B in A+-rated bonds anchored by PIMCO. Sopaipilla is different. There’s no external JV partner this time. Meta retains more direct ownership, and the financing is described as mostly debt with a smaller equity slice. When a company moves from shared-risk JVs to direct-ownership SPVs for the same asset class, it’s treating compute infrastructure as core, not as something to hedge.\n\nThe velocity of the El Paso buildout is worth noting. Meta committed $1.5B in October 2025. By March 2026, the investment had grown more than sixfold to $10B, targeting 1GW capacity by 2028. Now a $13B financing layer on top. Meanwhile, Meta issued $25B in investment-grade bonds on May 1 and raised its 2026 capex guidance to $125-145B (up from $115-135B). Combined hyperscaler capex is tracking $650-700B for the year.\n\nThe question worth sitting with: AI capex is currently ~0.8% of US GDP. The 1990s telecom buildout peaked above 1.5%. There may be room to run. But Meta’s CDS spreads are at record wides, and Barclays is modeling a ~90% drop in Meta’s free cash flow this year. The bond market is still buying the paper. How long that lasts depends on whether inference revenue scales faster than the coupon payments.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "long",
+          "guidance",
+          "capex",
+          "hyperscaler",
+          "inference"
+        ],
+        "score": 9
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051958473597096401",
+      "created_at": "Wed May 06 09:33:18 +0000 2026",
+      "text": "##  Earnings Wrap-Up\n\n### **AMD (Buy) | TP: $511**\n * **Guidance slightly beat expectations ($11.2bn vs. $10.5bn Bloomberg consensus, Buy side $10.96b).\n ***Server CPU TAM** now projected at >35% CAGR. AMD’s leadership will be further strengthened by Venice and a diversified CPU portfolio.\n***Progress on **MI455/Helios** remains on track.\n * **Outlook:** Some investors were a bit cautious before the print; additionally, the frequent demand upward revision misled analysts’ near-term estimates. That said, the pause before the print could further boost the share price outperformance. Overall, we remain bullish\n\n### **Lumentum (LITE - Buy) | TP: $1,168**\n * **Slightly below** FY3Q revenue ($808m) slightly missed buy-side targets, and F4Q’s $985m below buy sides $1bn, though gross margins expanded to **47.9%**.\n * **Key Drivers:** Laser supply remains structurally tight as demand outpaces capacity. OCS is gaining momentum via multi-year agreements.\n * **Outlook:** While the FY4Q guidance led to a brief after-hours pull-back, earnings power is expected to scale dramatically into CY2027.\n\n### **Supermicro (SMCI - Hold) | TP: $43**\n * **Shares jumped 18% after hours following a strong Gross Margin beat.\n * **Key Drivers:** Margin gains were driven by a better customer mix (enterprise) and fewer low-margin GB300s.\n * **Outlook:** While margins are expected to remain elevated, the rating remains **Hold** due to uncertain top-line growth and limited visibility on new GB300 bookings.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD",
+          "SMCI"
+        ],
+        "actions": [
+          "buy",
+          "earnings",
+          "guidance",
+          "beat"
+        ],
+        "score": 9
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051682753939493037",
+      "created_at": "Tue May 05 15:17:41 +0000 2026",
+      "text": "A few weeks ago we discussed how Agentic AI is fundamentally reshaping CPU demand in data centers. The ratio of CPU to GPU is moving from 1:4 toward 1:1, and in some configurations even 4:1. Orchestration workloads are turning CPU from a peripheral scheduler into a first-class compute bottleneck. Today UBS published a full report that puts hard numbers behind exactly this thesis.\n\nTheir expert calls quantify what I've been describing from hands-on experience. In traditional AI inference, 70-80% of compute sits on the GPU. In agentic workflows, that ratio inverts. 70-80% of the work lands on the CPU, across orchestration loops, tool calling, sandbox execution, and context handling. Each agent and its subagents consume 1-4 cores, with a single task spawning 10-100 parallel subagents. UBS estimates this drives a 3-8x increase in CPU demand per user.\n\nThe TAM math is striking. UBS projects the server CPU market growing roughly 5x from ~$30B today to ~$170B by C2030, validated through both bottom-up accelerator attach modeling and top-down analysis using NVIDIA's $3-4T AI TAM target. By 2030, they estimate ~40MM XPUs will require ~33MM AI CPUs, with the CPU-per-GPU attach ratio approaching 0.8x from 0.3x today.\n\nThe competitive split is where it gets most interesting. ARM takes ~42% unit share but ~52% revenue share by 2030E, driven by head node dominance (78% of AI head node CPUs) and meaningfully higher ASPs. NVIDIA Grace at 144 cores prices at $3,000-4,000, AWS Graviton 5 at 192 cores trends higher. AMD ranks second on multithreading and core density. Intel benefits least but still rides the rising tide on the traditional server and PC side.\n\nOne thing UBS flags but doesn't fully model: agentic workloads are increasingly shifting execution to edge devices and PCs, which could compress the cloud CPU multiplier from 5-8x down to ~4x. The eventual cloud-to-edge balance is the biggest open variable in this entire framework. Worth watching closely.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD",
+          "ARM"
+        ],
+        "actions": [
+          "calls",
+          "puts",
+          "node",
+          "bottleneck",
+          "inference"
+        ],
+        "score": 8
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052494142765441301",
+      "created_at": "Thu May 07 21:01:51 +0000 2026",
+      "text": "I still am bearish on $IREN.\n\nAlgorithms/retail probably read $NVDA + $IREN partnership and bought it up. \n\nHowever, if you look at the realtity, it's just looks like brand agreement giving $NVDA risk-free convertible notes. \n\nSo $IREN can continue selling their $6,000,000,000 ATM into retail investors.  \n\nIt's the equivalent of a startup using AWS and saying they have an Amazon partnership so give them $6B.  \n\nThis wasn't Nvidia directly funding $IREN yet, just a risk free option to. \n\nThere's a \"5 GW deployment\" but I'd rather not be the one buying into the dilution to fund it.",
+      "signal": {
+        "cashtags": [
+          "IREN",
+          "NVDA"
+        ],
+        "naked_tickers": [
+          "NVDA"
+        ],
+        "actions": [
+          "bought"
+        ],
+        "score": 8
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2051863264624353314",
+      "created_at": "Wed May 06 03:14:58 +0000 2026",
+      "text": "Just for the visual learners about CPO:\n\nThis is what the CPO market growth looks like from GS + $LITE transcript confirmations. \n\nThere's certain names that are very high-beta correlated to CPO.\n\nMaybe... not the best idea to copy firms named after Orange Peels on $AAOI to $SNDK to short names.\n\nAt the very beginning or middle of supercycles?\n\nEspecially if you're retail, live in Europe, and only look at last 12 months revenue instead of forward growth.",
+      "signal": {
+        "cashtags": [
+          "AAOI",
+          "LITE",
+          "SNDK"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "short"
+        ],
+        "score": 8
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052529725927756104",
+      "created_at": "Thu May 07 23:23:15 +0000 2026",
+      "text": "▶ SK Hynix flooded with unprecedented offers from Big Tech to secure chip supplies\n\n- SK Hynix is reportedly receiving aggressive proposals from global Big Tech firms to fund new production line investments and the purchase of expensive semiconductor manufacturing equipment.\n\n- These offers are highly unusual in the global memory industry, coming as demand for memory chips — essential for AI data centers, smartphones, and PCs — has surged beyond what chipmakers can supply.\n\n- According to multiple sources, SK Hynix's customers have proposed directly investing in dedicated memory production lines.\n\n- Other proposals involve customers funding the purchase of ASML's EUV (extreme ultraviolet) lithography equipment. EUV tools, which etch circuit patterns onto silicon wafers, cost several hundred million dollars per unit.\n\n- However, with ample cash on hand, SK Hynix is taking a cautious stance toward accepting customer financing.\n\n- The concern is that such arrangements could lock the company into specific customers and potentially require it to supply memory at lower prices in exchange for guaranteed long-term supply.\n\n- An SK Hynix official said, \"Regardless of the form of the proposal, our currently available production capacity is essentially 'zero,'\" adding that \"we don't even have small volumes that could be allocated to specific customers.\"\n\n- The official also noted that investment proposals have been made targeting the Phase 1 production line of the large-scale fab currently under construction at the Yongin cluster.\n\n- This pattern departs from the memory industry's traditional boom-bust cycle, with the industry increasingly viewing the current AI-driven demand growth as long-term structural growth rather than a short-term cycle.\n\n- The development underscores the intensifying competition to secure memory chips amid the AI boom.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "ASML"
+        ],
+        "actions": [
+          "long",
+          "short",
+          "fab"
+        ],
+        "score": 7
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052285000394129409",
+      "created_at": "Thu May 07 07:10:48 +0000 2026",
+      "text": "JPM: To what extent could the Samsung Electronics union strike affect Samsung’s earnings?\n\n• Operating profit risk: If Samsung accepts the union’s demands, higher labor costs could create a risk of a 7–12% decline in 2026 operating profit versus current estimates.\n\n• Revenue loss: An 18-day strike could result in an opportunity loss of more than KRW 4 trillion / USD 2.76 billion, equivalent to roughly 1% of the DS division’s annual revenue.\n\n• Production disruption: If daily wafer starts decline or lines are shut down, the impact could amount to around 0.9% of annual DRAM output, 0.5% of NAND output, and 2.4% of foundry output.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "earnings",
+          "foundry",
+          "wafer",
+          "dram",
+          "nand"
+        ],
+        "score": 7
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052308880961810532",
+      "created_at": "Thu May 07 08:45:41 +0000 2026",
+      "text": "$LPK up 80% in the last two weeks. Not too shabby at ~$687M MC?\n\nIt's probably one of the cleaner ways to play the next Glass Substrate supercycle. \n\n50-100 machines per customer at scale, with \"start of 2027 as mass production\" across likely $INTC, $GLW, SKC, and others (since they captured ~80% of the major players). \n\nMaybe ~€2M average per machine. \n\n€400M–€1B+ across just 5 players in 2027 (could be more)?  Since they basically supply to everyone as a chokepoint. Off ~67.6% blended gross margins. \n\nSeems promising for volume ramp wait time.",
+      "signal": {
+        "cashtags": [
+          "GLW",
+          "INTC",
+          "LPK"
+        ],
+        "naked_tickers": [
+          "INTC"
+        ],
+        "actions": [],
+        "score": 7
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051304480612954592",
+      "created_at": "Mon May 04 14:14:34 +0000 2026",
+      "text": "# Abstract of AMD Note- Key Area of Focus into the Earnings call\n\n * **Buy with Price Target raised to $465 based on 38x 2027E EPS). \n\n * **CPU Strength** Datacenter CPU biz expected to grow 55% in '26 / 48% in '27. Agentic AI is shifting the CPU-to-GPU ratio back in AMD's favor with N2 Venice leadership.\n\n * **Anthropic Partnership** News report suggests Anthropic may have partnered with AMD for MI450. We expect the partnership to be more flexible with larger GW scale in first year, vs prior deals.\n\n * **MI455 Readiness:** Following the well-known earlier push out, shipments are tracking for mid-3Q. ODMs are expected to start rack shipments in 4Q. For 2027, we raised CoWoS slightly to 150k driven by robust demand on three GW-scale customers. \n\n * **MI550** is positioning to challenge Rubin Ultra in 2H27. AMD's 2.5D/3D packaging expertise enables a 4-die/12 HBM4e design, vs Rubin Ultra 2-die package (and MCM for 2 sets of 2-die). \n\n#AMD #AI",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [
+          "buy",
+          "earnings",
+          "price target"
+        ],
+        "score": 7
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052171924319674486",
+      "created_at": "Wed May 06 23:41:28 +0000 2026",
+      "text": "Surge in Demand for Semiconductor Copper Foil — Lead Times Stretch to as Long as Six Weeks\n\nLead times for Copper Clad Laminate (CCL) — from order to delivery — have more than doubled as demand explodes for printed circuit boards (PCBs) carrying high-performance semiconductors. With CCL makers also concentrating capacity on higher-margin premium products, supply has tightened even for some commodity-grade substrate materials.\n\nAccording to industry sources on the 6th, lead times for substrate makers ordering CCL have stretched from roughly two weeks previously to as long as six weeks. CCL refers to a board consisting of an insulating layer clad with copper foil on both sides, and it is the core base material for fabricating substrates that house various semiconductor devices.\n\nThe CCL shortage stems from rising adoption of AI semiconductors. Substrates carrying these high-performance chips use low-CTE glass fiber (T-Glass) in the board. T-Glass is a glass fiber with a low coefficient of thermal expansion (CTE). It minimizes substrate deformation during high-temperature processes, making it advantageous for forming fine circuitry and enabling large-area substrates.\n\nUntil recently, T-Glass had been applied only on a limited basis in premium substrates. As circuit integration density on substrates has risen and thermal management has grown more critical, the scope of its application has expanded rapidly. Materials previously reserved for high-end substrates such as FC-BGA and FC-CSP are now spreading into server modules and memory substrates, driving a parallel rise in demand. CCL is manufactured by stacking prepreg — glass fiber impregnated with resin — and bonding copper foil on the top and bottom layers under heat and pressure. T-Glass is applied within the prepreg layer, where it determines mechanical strength and thermal stability.\n\nSupply, by contrast, remains constrained. At the high end, Japan's Nittobo is effectively the sole supplier, having secured quality qualifications from major hyperscalers. Some materials makers are attempting to diversify supply chains into Taiwan and China, but a near-term shift looks unlikely.\n\nThe strain is spilling over into general-purpose products based on E-Glass as well. E-Glass is a glass fiber with standard insulation properties and is used mainly in mid- and low-end product categories. As CCL makers concentrate capacity on higher-margin premium products, capacity available for commodity products has correspondingly shrunk. Major materials suppliers — including Doosan's Electro-Materials BG — are also focusing capacity additions on high-performance CCL.\n\nAn industry source said, \"As the range of substrates using T-Glass widens, competition to secure materials is intensifying,\" adding that \"demand is concentrating in premium products, and supply is tight even for some commodity materials.\"\n\nThere is also a view that the current situation should not be characterized as an outright supply shortage. Substrate makers are holding a reasonable level of safety stock, and materials suppliers are simultaneously expanding capacity, which should limit the likelihood of any actual production disruption.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "long",
+          "hyperscalers",
+          "lead times"
+        ],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052084166960001150",
+      "created_at": "Wed May 06 17:52:45 +0000 2026",
+      "text": "MicroLED still feels far away before any CPO related volume ramp per Goldman Sachs note. \n\nQuantum Dot like $ALMU / QD isn't even mentioned since it's way way out by years.\n\nIn a correction, \"premiums\" disappear, but valuation floors are backed by revenue. \n\n$SIVEF or $AAOI on the other hand are volume ramping soon <8M and directly in the CW space. \n\nWould prefer immediate upside after years of R&D/expansion... \n\nThan waiting years at the beginning for R&D into sampling into qualification... Then inflection point of volume ramp. \n\n\"Technology readiness\" is low for MicroLED.",
+      "signal": {
+        "cashtags": [
+          "AAOI",
+          "ALMU",
+          "SIVEF"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2051848666588303758",
+      "created_at": "Wed May 06 02:16:58 +0000 2026",
+      "text": "I think this is just $LITE corporate wording for:\n\n“We don’t have enough InP substrates”. \n\nRemember I sad last year that as photonics ramps up, $AXTI will just keep growing as a critical bottleneck? https://t.co/DfeQa3haIK",
+      "signal": {
+        "cashtags": [
+          "AXTI",
+          "LITE"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "bottleneck"
+        ],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052165747443659207",
+      "created_at": "Wed May 06 23:16:56 +0000 2026",
+      "text": "2) $SITM: \"On inference infrastructure built on newer XPU, it needs 2 to 4 times more timing content per system than in training infrastructure. GPU utilization in inference workloads is now 20% to 40% and is targeted to get to 50% to 60%. Here, time synchronization plays a critical role in achieving higher GPU utilization and SiTime benefits from its products being used in this application. This emphasis on synchronization is driving demand for high ASP and high-margin products.\"",
+      "signal": {
+        "cashtags": [
+          "SITM"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "utilization",
+          "inference",
+          "training",
+          "asp"
+        ],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2049864883450380768",
+      "created_at": "Thu Apr 30 14:54:07 +0000 2026",
+      "text": "Abstract of MediaTek (2454 TT) Earnings Note & Implications \n\nFollowing our report on March 25 (On Path to >NT$200 EPS) and April 27 (Two More Things!), MTK’s share price has risen by ~50%, and we expect it to react positively post today’s earnings. We raised TP to NT$3,528\n\nEarnings Call: Results were inline, and guidance appears better than feared. We view the earnings call as a relief (and positive). \n\nData Center ASIC Guidance in 2026 was up from $1bn to $2bn. Mgmt believes TPU-8t is tracking well\n\nASIC Addressable Market forecast was raised to $70bn to $80bn in 2027.\n\nReiterate our Bullish data center ASIC sales forecast of $2bn (2026), $13bn (2027), and $49bn (2028). \n\nMgmt sees several new datacenter CSP opportunities, and we cited the ongoing bidding process with Meta (Astrid, Apollo). \n\n🔥TPU Humufish - Mgmt believes the packaging (EMIB) yields are good, and we believe the yield has up to 90%！\n\n🌟 Mgmt sees Edge-AI a new revenue/value. This is consistent with our earlier report of MTK’s higher chance to win OpenAI’s edge-AI project which features high SoC spec. \n\n👌 Mgmt is NOT worried about COT. This is indeed an old subject for which Google always wants to do but keeps pushed out.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "earnings",
+          "guidance",
+          "yield",
+          "yields"
+        ],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052189463460401367",
+      "created_at": "Thu May 07 00:51:10 +0000 2026",
+      "text": "I did say $TOWA (6315) would be very boring...\n\nBut it just keeps creeping up slowly over time like Hammond.\n\nMaybe going directly with $EWY longs calls would have been more exciting? https://t.co/7L0p2oeUqQ",
+      "signal": {
+        "cashtags": [
+          "EWY",
+          "TOWA"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "calls"
+        ],
+        "score": 5
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052095835903852564",
+      "created_at": "Wed May 06 18:39:08 +0000 2026",
+      "text": "$ARM seems to be having a fun time.\n\nAlmost triple digit return in 1 1/2 months since I went long on their CPU projections.\n\nMarkets really like AI CPUs huh? https://t.co/hgWPOB6tIN",
+      "signal": {
+        "cashtags": [
+          "ARM"
+        ],
+        "naked_tickers": [
+          "ARM"
+        ],
+        "actions": [
+          "long"
+        ],
+        "score": 5
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2050210198590255390",
+      "created_at": "Fri May 01 13:46:17 +0000 2026",
+      "text": "# Abstract of Apple (AAPL) note - Margin Resilient, iPhone Pipeline\n\nMargin Resilience: Apple showed margin resilience with F3Q gross guidance of 47.5%-48.5%, a contrary to market perception of memory price hike. However, this is inline with our earlier view of a minimal impact on margin\n\nStrong iPhone Pipeline: \n* 2Q26: Robust iPhone 17 demand \n* 2H26: iPhone 18 cycle backed by competitive/same pricing of Pro+Max 256GB models and Fold. Meanwhile, it will likely scale down iPhone 17 base model. \n* 1Q27: 18e/18/Air 2, likely with a light weight AI Glasses\n* 20th Anniversary iPhone with 4-edge round display Pro+Max \n\nRetain BUY w TP $331\n\n#Apple #iPhone #Foldable #AAPL",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AAPL"
+        ],
+        "actions": [
+          "buy",
+          "guidance"
+        ],
+        "score": 5
+      }
+    },
+    {
+      "source": "x",
+      "handle": "CathieDWood",
+      "name": "Cathie Wood",
+      "category": "live_trading",
+      "url": "https://x.com/CathieDWood/status/2043355096306622730",
+      "created_at": "Sun Apr 12 15:46:33 +0000 2026",
+      "text": "Unfortunately, most equity investors are not willing to underwrite @demishassabis’s vision of turning “sickcare” into healthcare: prevention and cures. Indeed, the market caps of two of the most important patent holders, $CRSP and $NTLA, are only ~$5B and ~$1.5B, respectively.",
+      "signal": {
+        "cashtags": [
+          "CRSP",
+          "NTLA"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052343879266136184",
+      "created_at": "Thu May 07 11:04:46 +0000 2026",
+      "text": "RT @latent_value7: What if..... The most obvious big CPO winner was accessible to buy in the US all along? $HIMX",
+      "signal": {
+        "cashtags": [
+          "HIMX"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "buy"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052593835440771114",
+      "created_at": "Fri May 08 03:38:00 +0000 2026",
+      "text": "Unreal… I’m over halfway there to Elon in subscriber count.\n\n24K more and I’ll be #1 on the entire X platform!\n\nFeels surreal that a random person sharing their thoughts about niche AI ideas from $LPK to $SOI ….\n\nHas a chance to be the most popular one on the largest platform? https://t.co/MsuqG95Y3p",
+      "signal": {
+        "cashtags": [
+          "LPK",
+          "SOI"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052325056429384165",
+      "created_at": "Thu May 07 09:49:58 +0000 2026",
+      "text": "When I first went long on Soitec and the price rose 30%.\n\nI had European analysts saying that there was nothing new about it.\n\nNow $SOI up a few hundred percent. https://t.co/ElgiQPMNhP",
+      "signal": {
+        "cashtags": [
+          "SOI"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "long"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052105838396084622",
+      "created_at": "Wed May 06 19:18:52 +0000 2026",
+      "text": "And... $AXTI is now over $100, even on a -10% drop. \n\nCool to see this thesis play out so well. \n\nI think it's my proudest one... calling both the 2026 photonics supercycle as well as the most upstream bottleneck. https://t.co/eiYElTtWsE",
+      "signal": {
+        "cashtags": [
+          "AXTI"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "bottleneck"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052165744780333485",
+      "created_at": "Wed May 06 23:16:55 +0000 2026",
+      "text": "1) $SITM: \"Our long-term financial model was 25%-30% of annual revenue growth, we have significantly exceeded it. We also set targets of 65% gross margin and 30% operating margin, which we expect to achieve in second quarter Q2 2026.\"\n\n\"For the full year, we are increasing our revenue growth expectations to at least 80%, well above our prior expectations and our long-term target growth rate of 25%-30%.\" (later part of transcript)",
+      "signal": {
+        "cashtags": [
+          "SITM"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "long"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051799335101509954",
+      "created_at": "Tue May 05 23:00:56 +0000 2026",
+      "text": "$AMD: \"You know, it's very hard to call exactly, but, you know, we certainly see the movement towards, you know, where in the past the CPU to GPU ratio was primarily, you know, just as a host node, you know, in like a 1 to 4 or 1 to 8 configuration. You know, now changing and getting closer to a 1-to-1 configuration or, you know, even, you know, you can even imagine if you get lots and lots of agents that you could have more CPUs than GPUs.\"",
+      "signal": {
+        "cashtags": [
+          "AMD"
+        ],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [
+          "node"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2049868324264444020",
+      "created_at": "Thu Apr 30 15:07:47 +0000 2026",
+      "text": "Abstract of Elite Material (2383 TT) Earnings Note & PCB Upstream  including Copper Foil +++VE\n\nWe Raised EMC target price to NT$5,000 on 25x 2027E P/E\n\n1Q26 Results Better Than Feared on 29.4% gross margin, despite upstream cost increases.\n\nMargin Expansion On Track, guiding 2Q gross margin of 31% on 15-20% topline growth\n\n🔥CCL Supply Shortages worsened with M7+ lead time extended to 50 days and lower-end to >25 weeks\n\n📈 Price Hikes by 40% on low-end materials and 25% on M7+, providing room for COPPER FOIL price hike.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "earnings",
+          "lead time"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rickawsb",
+      "name": "Rick大大",
+      "category": "individual",
+      "url": "https://x.com/rickawsb/status/2052034332303479212",
+      "created_at": "Wed May 06 14:34:44 +0000 2026",
+      "text": "Veeco (VECO) 2026 Q1 财报深度解读：AI 基础设施从“电”到“光”\n\n* **核心数据**：Q1 营收 **1.58 亿美元**，非 GAAP 每股收益 **0.14 美元**，符合预期。\n* **指引重申**：全年营收目标维持在 **7.4 亿 - 8 亿美元**。尽管面临中国成熟制程业务（LSA 系统）受限的短期逆风，但 AI 驱动的订单增长已开始抵消这一缺口。\n* **关键趋势**：订单动能从 2025 下半年持续加速，可见度已延伸至 2027 年，预示着一个长周期的增长起点。\n\n本次财报最核心的“Alpha”信号源于一笔超过 **2.5 亿美元** 的多年度巨额订单。这不仅是数字的增长，更是技术范式的转移：\n\n* **Spector IBD 的技术护城河**：Veeco 的 **离子束沉积 (IBD)** 系统在激光腔面镀膜（Laser Facet Coating）领域几乎无可替代。相比传统的 PVD 或电子束蒸发，IBD 能提供极低的光损耗和更精准的折射率控制。\n* **产能爆发**：管理层确认将 Spector IBD 的产能提升 **10 倍**，计划在 2027 年初达产。\n\nVeeco 的业务正在经历从“传统半导体设备”向“AI 专用设备”的资产重组：\n\n* **半导体前道 (69%)**：激光退火 (LSA) 继续保持 Tier 1 客户的领先地位。同时，IBD 300 系统正在 DRAM 领域推进评估，目标直指 **HBM** 的薄膜沉积环节。\n* **先进封装**：受 AI 加速器（2.5D/3D 封装）需求驱动，湿法处理系统订单显著增加，增长动能已锁定至 2027 年。\n* **数据存储 (6%)**：虽然占比尚小，但 AI 数据中心对高容量硬盘（HAMR 技术）的冷存储需求回升，该板块 2026 年已处于满产状态。\n\n随着 10 倍产能的释放，Spector IBD 产品线有望从每季度数百万美元的规模，跃升为年贡献 **1.5 亿 - 2.5 亿美元** 的核心支柱。\n\nInP 相关业务占比将从2026年的约 12% 到2027年增加到约 25% - 30%** |\n\n* **监管阻力**：美国 BIS 政策对中国成熟制程业务的影响仍在持续（Q1 影响约 800 万美元营收）。\n* **并购审批**：与 [Axcelis (ACLS)]的合并已获股东批准，但仍需等待中国反垄断部门的审批。\n\nVeeco 的投资价值已不再单纯依赖于 WFE（晶圆厂设备）的周期波动，而是取决于 **AI 通信速率的物理上限**。当行业不得不抛弃铜线转向硅光子时，Veeco 在离子束工艺上的长期积淀，正将其从一家边缘设备供货商推向 AI 硬件供应链的咽喉位置。\n\n对于追求“Alpha”的投资者，2026 年是订单的沉淀期，而 2027 年将是产能释放带来的业绩爆发年。\n\n免责声明：本人持有文章中提及资产，观点充满偏见，非投资建议dyor",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "hbm",
+          "dram"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jimcramer",
+      "name": "Jim Cramer",
+      "category": "contrarian",
+      "url": "https://x.com/jimcramer/status/2052008343762296915",
+      "created_at": "Wed May 06 12:51:28 +0000 2026",
+      "text": "We bought Corning for the club because of the relationship with Apple, but this is the big one",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "bought"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051508997686267996",
+      "created_at": "Tue May 05 03:47:14 +0000 2026",
+      "text": "BBG：Apple explores using Intel, Samsung to build device processor\n\nThis is what the customer hierarchy looks like in practice. Apple is now in preliminary talks with Intel and Samsung Foundry as backup options for its main processors. Not because Intel or Samsung offer better technology. Because TSMC's 3nm is so gated by AI demand that Apple, historically TSMC's most important customer, is being forced to explore alternatives it would never have considered two years ago. The talks are preliminary and Apple has concerns about non-TSMC process quality, which is exactly the point. The gap between TSMC and everyone else is wide enough that even exploring alternatives signals how severe the constraint has become.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "options",
+          "foundry"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052430302400889027",
+      "created_at": "Thu May 07 16:48:11 +0000 2026",
+      "text": "Wait a sec… \n\nThis feels so weird I talk about Faker and Aespa and suddenly they’re doing $GOOGL ads together. https://t.co/U9TJ1XHUDj",
+      "signal": {
+        "cashtags": [
+          "GOOGL"
+        ],
+        "naked_tickers": [
+          "GOOGL"
+        ],
+        "actions": [],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2052184498620834237",
+      "created_at": "Thu May 07 00:31:26 +0000 2026",
+      "text": "For Glass Core Substrates, doesn't feel too bad going long on the SKC ecosystem? \n\nSKC (011790) - Is one of the Glass Core Substrate leaders with CHIPS ACT funding at ~$5.5B MC\n\nHB technologies (078150) - automated optical inspection / yields piggy backing off of SKC Absolics at ~$250M.\n\nSKC's copper foil / EV legacy drag seems to be bottoming. Their financials seem like a dumpster fire, but it's kinda priced into MC + better than US companies with $6B+ in dilution. \n\nHB seems lower risk, low p/e and yields for glass is going to be pretty important. \n\nI do have very small exposure to both. \n\nWas going to wait a bit longer but seems markets are pricing in Glass as the next possible memory/photonics trade.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "long",
+          "yields"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052165753697456545",
+      "created_at": "Wed May 06 23:16:57 +0000 2026",
+      "text": "4) \"It's just that there's a lot more inference work happening, and the workloads are expected to get up to significant utilizations of up to 50%-60%, driving the use case for synchronization. This is a story we've talked about in other areas before. It's just maybe that it didn't come through that this is something that we expect to keep on happening more and more. \n\nThe other part is that we are adding products like Elite 2 Super-TCXO that are higher priced, higher performance, higher throughput, and better synchronization than our previous generations of products. We're accelerating our performance as well as the need for more of these products in volume.\"",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "throughput",
+          "inference"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052165750228705590",
+      "created_at": "Wed May 06 23:16:56 +0000 2026",
+      "text": "3) $SITM: \"Basically, it's two things that I said are leading it. \n\nOne is the inference infrastructure, all the XPUs, the switches, the inference workloads. Those are growing as well as our content is growing in units, but also the ASPs are growing. \n\nThe second one is, of course, the networking bandwidth within the data center. In other words, optical modules and everything connectivity, including AEC, active cabling, especially with the growth of the 1.6 terabit optical modules, which is growing, as we said the last time, at a higher rate than we had anticipated last year.\"",
+      "signal": {
+        "cashtags": [
+          "SITM"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "inference"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051793194963370276",
+      "created_at": "Tue May 05 22:36:32 +0000 2026",
+      "text": "$AMD: \"At our Financial Analyst Day in November, we outlined a server CPU market growing at approximately 18% annually over the next 3 to 5 years. Based on the demand signals we are seeing today and the structural increase in CPU compute requirements driven by Agentic AI, we now expect the server CPU TAM to grow at greater than 35% annually, reaching over $120 billion by 2030.\"",
+      "signal": {
+        "cashtags": [
+          "AMD"
+        ],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2048966441169518876",
+      "created_at": "Tue Apr 28 03:24:02 +0000 2026",
+      "text": "# Abstract of PCB/Copper Foil \n\n(doing PCB tour in South East Asia now)\n(KB’s px hike notice out today)\n\nPrefer PCB upstream of Copper Foil & CCL\n\nCCL: Positive — AI-driven HVLP4 → strong volume + pricing tailwind\n\nCopper Foil: Positive — structural supply shortage (HVLP4 equivalent demand 1676 tons/m vs supply 1298 tons/m) + capacity constraints → price hikes likely in 2Q26 /4Q26.\n\nDemand driver: NVIDIA / AWS / Google platforms r shifting to HVLP4 \n\nSupply constraint by limited expansion (equipment bottleneck, yield loss, HTE→HVLP transition)",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "yield",
+          "bottleneck"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051503577906966992",
+      "created_at": "Tue May 05 03:25:42 +0000 2026",
+      "text": "# Reit View of 3D over CoPoS\n\nCoPoS won’t come by end-2028, and this is consistent with TSM’s comments. This is likely due to the readiness of equipment supply chain. \n\nInstead, major AI GPU/TPU/ASICs r expected to move to 3D in 2028. \n\nEquipment Beneficiaries: 1) Inspection; 2) CMP; 3) HB\n\n https://t.co/3fl95erFFl",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "TSM"
+        ],
+        "actions": [
+          "supply chain"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "CathieDWood",
+      "name": "Cathie Wood",
+      "category": "live_trading",
+      "url": "https://x.com/CathieDWood/status/2052429257133977951",
+      "created_at": "Thu May 07 16:44:01 +0000 2026",
+      "text": "RT @ARKInvest: This week's Brainstorm: Our comprehensive analysis of mega-cap tech companies ⬇️\n\n0:00 — $700 B in CapEx, $1.5T in cloud bac…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "capex"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "category": "analyst",
+      "url": "https://x.com/LizAnnSonders/status/2052419229236781144",
+      "created_at": "Thu May 07 16:04:11 +0000 2026",
+      "text": "Little change to bullish sentiment in latest @AAIISentiment…this week’s special question polls AAII members on last week’s Fed decision https://t.co/EBL8oKTl1U",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "fed"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "AnnaEconomist",
+      "name": "Anna Wong",
+      "category": "analyst",
+      "url": "https://x.com/AnnaEconomist/status/2052161778293826029",
+      "created_at": "Wed May 06 23:01:09 +0000 2026",
+      "text": "This is a copy of first iteration of St Louis’ FRED, by Research Director Homer Jones in 1961.  \n\nNow framed and hung on the wall at St Louis Fed. https://t.co/BSOnjDWCh6",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "fed"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "AnnaEconomist",
+      "name": "Anna Wong",
+      "category": "analyst",
+      "url": "https://x.com/AnnaEconomist/status/2051448477616390491",
+      "created_at": "Mon May 04 23:46:45 +0000 2026",
+      "text": "“For 2027, management expects CAPEX to increase significantly compared to 2026, without disclosing specific figure.”",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "capex"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rickawsb",
+      "name": "Rick大大",
+      "category": "individual",
+      "url": "https://x.com/rickawsb/status/2051371120071446948",
+      "created_at": "Mon May 04 18:39:22 +0000 2026",
+      "text": "财报前瞻VECO\n\n在2026年全球半导体资本设备（WFE）市场步入高度分化的背景下，Veeco Instruments Inc. (VECO) 的定位已从传统的设备供应商演变为支撑人工智能（AI）基础设施和先进制程逻辑芯片的关键技术节点。通过对过去五年企业发展轨迹的审视，可以发现Veeco成功地将其技术护城河从日益商品化的发光二极管（LED）和普通功率器件领域，转移到了极紫外光（EUV）掩模保护、2纳米全环绕栅极（GAA）晶体管退火以及高带宽存储器（HBM）先进封装等高门槛细分市场。这种战略转型不仅重塑了公司的营收结构，也使其在当前的AI投资狂潮中占据了独特的生态位。\n\n当前的半导体设备景观正经历一场由物理限制带来的技术变革。随着摩尔定律在3纳米及以下制程面临巨大的热预算和材料沉积挑战，Veeco持有的激光钉扎退火（LSA）和离子束沉积（IBD）技术成为了代工厂实现性能跃迁的“必选项”。这种行业地位的转变，为解读即将发布的2026年第一季度财报提供了必要的前瞻性视角。\n\n针对即将于2026年5月5日发布的财报，其实绩表现将受限于多种复杂因素的交织作用。首先是AI基础设施带动的先进封装与HBM需求。AI加速器对HBM的需求正处于爆发期，Veeco的湿法处理和光刻工具在HBM的垂直堆叠中具有极高的应用价值。AI相关收入占Veeco总收入的比例预计将从2024年的约10%提升至2026年的20%以上，这种营收结构的改善不仅提升了收入的确定性，也增强了市场对公司长期估值中枢上移的信心。\n\n同时，2纳米制程节点转向下的GAA技术红利也在释放。随着台积电和英特尔等领先代工厂加速向2纳米GAA架构转型，激光退火设备的需求进入了新的上行周期。LSA技术的独特之处在于其极短的脉冲时间和精确的热预算控制，这对于维持2纳米制程中超浅结的稳定性至关重要。这意味着即便在宏观经济波动期间，先进制程的资本支出也表现出更强的防御性。\n\n此外，数据存储业务正处于周期性底部回升阶段。在经历了2025年营收近乎腰斩的低谷后，数据存储业务在2026年显示出明显的复苏迹象。这不仅是营收的补充，更是产能利用率提升的关键。一旦该板块在第一季度确认的订单超出预期，将直接对Non-GAAP每股收益产生显著拉动。而Veeco与Axcelis价值44亿美元的合并案则是目前影响股价的重要变量，虽然短期会有费用体现，但协同效应的预期是市场的核心关注点。\n\n基于对上述因素的分析，Veeco在2026年第一季度实现“双重超预期”（营收与EPS均高于一致预期）的可能性较大。目前市场对Q1的营收预期约为1.6299亿美元，Non-GAAP EPS预期约为0.23美元，毛利率预期在37.5%左右。由于Veeco在2025年底积压了5.55亿美元的高质量订单，且很大一部分属于先进制程设备，只要供应链交付不出现重大中断，营收确认在指引上限附近的可能性较高。\n\n尽管财报超预期概率高，但股价反应取决于更复杂的博弈。看涨逻辑在于指引的上修潜力，目前7.4亿至8亿美元的年度指引被认为过于保守；同时合并进度的正面评论以及HBM与GAA叙事的强化，有望推动估值溢价向行业龙头靠拢。相反，利空风险则来自技术面超买（RSI指标显示超买）、中国市场份额的持续萎缩以及先进封装占比过高可能带来的毛利率压力。\n\n在财报表象之下，必须理解更深层的结构性观察。Veeco与Axcelis的合并本质上是一次“防御性”与“进攻性”并重的战略博弈。\nAxcelis在SiC和GaN离子注入领域的统治地位，与Veeco在激光退火和EUV掩模领域的地位结合，将创造出一个能与大市值巨头有效抗衡的实体。\n其次，Veeco在EUV掩模空白制造领域的独占性是其估值底座。随着High-NA EUV系统的部署，掩模更换频率提升为Veeco带来了具韧性的“耗材化”设备需求。\n最后，第一季度财报中关于“订单转化率”的描述将至关重要，5.55亿美元积压订单的转化速度将是衡量供应链瓶颈或客户需求信号的关键指标。\n因此，管理层对交付时间表的评论，其重要性不亚于财务数字本身。\n\n免责声明：本人持有文章中提及资产，观点充满偏见，非投资建议dyor",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "hbm"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2052340191877091662",
+      "created_at": "Thu May 07 10:50:07 +0000 2026",
+      "text": "RT @Mr_Derivatives: Gotta give credit where credit is due, Tom Lee said we will hit $SPX 7,300. And here we are at 7,300.\n\nNow will his nex…",
+      "signal": {
+        "cashtags": [
+          "SPX"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2052226561638908312",
+      "created_at": "Thu May 07 03:18:35 +0000 2026",
+      "text": "Very good inductive way to value $ETH by @RaoulGMI \n👇",
+      "signal": {
+        "cashtags": [
+          "ETH"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2052176118590177500",
+      "created_at": "Wed May 06 23:58:08 +0000 2026",
+      "text": "Please catch me at @consensus2026 on @Anchorage MainStage at 11:20 ET\n\n#miami \n\n$BMNR\n@BitMNR \n@FundstratDirect @FundstratCap",
+      "signal": {
+        "cashtags": [
+          "BMNR"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2052174227068113027",
+      "created_at": "Wed May 06 23:50:37 +0000 2026",
+      "text": "$1 milllion bitcoin $BTC https://t.co/OfImv0XAUl",
+      "signal": {
+        "cashtags": [
+          "BTC"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2052172144671682970",
+      "created_at": "Wed May 06 23:42:21 +0000 2026",
+      "text": "$BMNR",
+      "signal": {
+        "cashtags": [
+          "BMNR"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052403514425667720",
+      "created_at": "Thu May 07 15:01:44 +0000 2026",
+      "text": "TrendForce on April memory contract prices:\n\n- April DRAM prices rose 57% compared to 1Q26.\n\n- Compared to 1Q26, PC DRAM rose 40%, server DRAM rose 48%, mobile DRAM rose 80%, and consumer DRAM rose 60%.\n\n- April NAND prices rose 65–70% compared to 1Q26.\n\n- eMMC/UFS, mainly used in mobile devices and SSDs, rose around 75–80%.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "dram",
+          "nand"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051889060193644727",
+      "created_at": "Wed May 06 04:57:28 +0000 2026",
+      "text": "AMD的服务器CPU会因为agentic AI变得更重要，过去一个多月我们一直在讲。高盛昨天终于跟上来了，把AMD从Neutral直接升到Buy，目标价从$240调到$450。sell-side对CPU叙事的认知一直是滞后X上的讨论的。\n\n高盛的逻辑：agentic系统会大幅增加CPU的工作负载。它给出的数据是GPU和CPU的attach rate从8:1降到了2:1，行业在向CPU-only机架加GPU/ASIC机架的混合架构演进，x86在企业端的兼容性优势让AMD成为主要受益者。它预计到2030年agentic相关token将占总token量的90%，全球token消耗量将是当前产能的24倍。由此它预测AMD服务器CPU收入2027/28年到$211亿和$274亿，比街面高24%和38%。\n\nGPU端主要靠Meta的6GW部署撑量（含1.6亿股AMD股票的warrant），微软和OpenAI都给了保守假设，建模AMD GPU出货量2026/27年同比增长66%/98%，数据中心GPU收入2027/28年$425亿/$563亿，高于街面28%/26%。整体来看，高盛预计AMD数据中心收入占比将从2024年的49%提升到2027年的77%，传统业务（PC、Gaming、Embedded）合计不到25%，周期性下行已被市场消化。目标价$450对应30x P/E（从28x上调），标准化EPS从$8.50上调到$15。\n\n此外，高盛在这份报告里明确说，它仍然更看好Broadcom和Nvidia。理由是这两家估值相对不高，上行空间靠盈利上修和估值重估驱动，而AMD当前的估值倍数已经部分反映了CPU增长改善的预期。升级了AMD，但排序上还是把它放在NVDA和AVGO后面，这本身就说明问题。\n\n高盛2027/28年的EPS预测是$13.50/$18.00，比街面高约20%，这个差值会在未来几个季度的guidance里逐步验证。1Q26 AMD已经交出了不错的成绩单，收入$102.5亿同比增长38%，毛利率55.4%均超预期。2Q26指引更强，$112亿收入中位数比街面高6%，毛利率指引56%。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "sell"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2051889611216195909",
+      "created_at": "Wed May 06 04:59:40 +0000 2026",
+      "text": "I feel like institutions are just buying everything glass core substrate related today? \n\nStuff like:\n- Philoptics, limit up\n- HB technologies, limit up (SKC supplier)\n- YCCHEM +20%\n\nThen there's $LPK over in Europe. \n\nWonder if I missed any major news.",
+      "signal": {
+        "cashtags": [
+          "LPK"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052537223787282591",
+      "created_at": "Thu May 07 23:53:03 +0000 2026",
+      "text": "RT @hedgedworld: Samsung Electronics will begin construction of P5 Fab 2, the final production line at its Pyeongtaek plant, this coming Ju…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "fab"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052165757392589299",
+      "created_at": "Wed May 06 23:16:58 +0000 2026",
+      "text": "5) $SITM: \"New customer penetration has certainly helped. Expanding share within older customers, 'cause we were never fully penetrated, and we're still not fully penetrated in all our customers, particularly in the AI space. Expanding where we were has been important.\"\n\n\"Our oscillators are gaining traction at higher ASPs. Our clocks, even though, we have a relatively smaller portfolio of around 50 clocks, is finding greater traction.\"",
+      "signal": {
+        "cashtags": [
+          "SITM"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052145004479693166",
+      "created_at": "Wed May 06 21:54:30 +0000 2026",
+      "text": "RT @SemiAnalysis_: Earlier this year, Micron announced it would acquire PSMC’s P5 Tongluo fab in Miaoli, Taiwan—the process has officially…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "fab"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2052360523271098740",
+      "created_at": "Thu May 07 12:10:54 +0000 2026",
+      "text": "# In addition to 3DIC, EMIB is worth watching. \n\n** In addition to equipment makers highlighted in the linked news, Substrate and SiCap are key components to benefit, per our April 24 note. The key Taiwanese SiCap supplier is expected to increase its wafer volume by 250-300% YoY by end-2027. \n\n** Test run yield rate has reached 90% - per our April 30 report",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "yield",
+          "wafer"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2048555828001882493",
+      "created_at": "Mon Apr 27 00:12:24 +0000 2026",
+      "text": "# Abstract of HH (2317 TT) & FII (601138 CH) note\n\nHon Hai (2317 TT) \n\nRating: Buy, unchanged TP NT$300\n\nCatalyst # 1: Stronger-than-expected LPX rack volume. \n\nExpected ~1.5m–2.5m LP30/LP35 chips-out in 2026E/2027E, or ~6k racks by 1Q27 + ~10k more in 2027\n\nHon Hai & FII = sole supplier for compute tray + major rack-level share\n\nCatalyst # 2: rising market share in VR200 NVL72\n\n2025: estimated total of 12k racks shipped → 43% market share\n\n2026E: Expect 55-60% share in VR, driven by Google, AWS, Microsoft \n\nCatalyst #3: Google Exposure:\n◦Key supplier for CPU servers \n◦Meaningful TPU server share \n◦Potential to enter OCS\n\n# Financials (2026E / 2027E)\n◦EPS: NT$20.2 / NT$25.8\n◦P/E: 11.1x / 8.7x",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "buy"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051952558479176035",
+      "created_at": "Wed May 06 09:09:48 +0000 2026",
+      "text": "字节跳动今年GPU采购预算从1600亿上调至2300亿，CPU预算从700亿增至1000亿元。海外采购约1200亿（NVIDIA 65%、AMD 30%、Broadcom 5%），国内采购核心分三块：寒武纪250-300亿、华为昇腾220-230亿、自研芯片170-190亿。明年CAPEX可能再翻倍，GPU预算或达5000亿以上。\n\n字节通过按照1:4的比例搭配采购国产芯片，换取NVIDIA H200和5090的配额，额外带动200多亿英伟达预算。\n\n国产芯片全线满产满销，产能而非需求是瓶颈。自研卡走三星6nm代工，单卡成本3600-3700美元，芯原拿300-400美元设计服务利润。腾讯CAPEX激进到2800亿，给昆仑芯下了30万张卡的大单。2027年寒武纪订单至少500亿起。\n\n最受益标的排序\n第一梯队是寒武纪，确定性最高。690芯片今年量产全部被字节吃下，250-300亿保底预算，2027年翻倍至500亿以上，订单和收入完全不用担心，唯一变量是上游产能。\n\n第二梯队是芯原股份，隐藏赢家。字节自研卡每张给芯原300-400美元利润，30万张就是近1亿美元增量。腾讯自研芯片也要走芯原到三星的通道，昆仑芯同样选择三星代工。芯原作为\"通道公司\"在国产自研芯片浪潮中卡位独特。\n\n第三梯队是三星代工产业链受益方。字节、百度昆仑芯、腾讯自研全部押注三星，6nm产能成为稀缺资源。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052421818070520217",
+      "created_at": "Thu May 07 16:14:28 +0000 2026",
+      "text": "Nvidia got FAFOed multiple times with Rubin/Rubin Ultra design\n\n- They pushed for higher pin speed HBM4, but Micron's & Hynix's base die were subpar, so they had to change plans & face delays (lower pin speeds)\n\n- They pushed for a quad die Rubin Ultra design, yield and warpage issues forced them to switch to 2 die and 2+2 die MCM design\n\n- They pushed for 16 Hi HBM4E for Ultra, yield issues forced them to come back down to 12 Hi\n\n- They pushed for a dual profile 2.3kW/1.8kW Rubin, but indium-graphite TIM was unstable and now they are switching back to graphite TIM",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "yield"
+        ],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051540140577927339",
+      "created_at": "Tue May 05 05:50:59 +0000 2026",
+      "text": "Re #AAPL Apple’s chips at Intel\n\nWe’ve highlighted this Dec 2025\nhttps://t.co/lkAvu2Kudb\n\nAs said, we believe it is reasonable to assume that the testing run for AAPL old-gen chip which was N3B based has started.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AAPL"
+        ],
+        "actions": [],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051502052065333349",
+      "created_at": "Tue May 05 03:19:38 +0000 2026",
+      "text": "@TShirtnJeans2 It is not related. We highlighted AMD’s longer experience in 2.5D & 3D than most fabless. Nevertheless, I hope I know the recipe, while it is likely owing to design efforts on micro-space and MCCP for warpage/thermal. There are many difficulties, but we believe it’s on track and worth monitoring.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2050437046301589682",
+      "created_at": "Sat May 02 04:47:41 +0000 2026",
+      "text": "Abstract of SanDisk (SNDK) Note, Implications\n\nNear Term Pricing: we believe that Samsung/SK/SNDK expect  ~30% qoq for eSSD for CY3Q which suggests ~0.45, vs ~0.35 in CY2Q\n\nLTAs : We believe that Samsung’s floor price of LTA is above 0.5!\n\n#SNDK #SSD #NAND https://t.co/jphO19eYAZ",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "nand"
+        ],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2050230973867200744",
+      "created_at": "Fri May 01 15:08:50 +0000 2026",
+      "text": "#Intel\n\nThanks for referencing our research. We believe the company’s front end 18A yield is also doing well, which is consistent with mgmt’s comments.\n\nAs said in our earlier note, we expect the company to have started trial/testing for external customers based on 18A for a customer’s 2023’s chip which was on N3B.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "yield"
+        ],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2049289492843106656",
+      "created_at": "Wed Apr 29 00:47:43 +0000 2026",
+      "text": "Re the great article, many have spotted the ABF tightness — and the stocks are flying.\n\nAbstract of our earlier view: \n\nWe see a very similar setup in MCF (Micro Thin Film / ultra-thin copper foil), which at the same time drives the overall Copper Foil tightness 🔥🔥🔥\n\nMitsui Mining holds ~98% market share and is running at extremely high utilization.\n\nKey demand drivers: 1.  Optical modules — 800G silicon photonics and upcoming 1.6T solutions are shifting to mSAP processes. 2.  Memory BT substrates — driven by both rising bit shipments and increasing layer counts.\n\nOur analysis shows optical modules alone could represent 3% of global MCF demand in 2026 and 7% in 2027 — creating a notable supply gap.\n\nThis high-end tightness will cascade and tighten the mid-to-low end as well.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "utilization"
+        ],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052609306575642758",
+      "created_at": "Fri May 08 04:39:28 +0000 2026",
+      "text": "Lmao, Chinese A-shares in domestic compute corrected today after rumors circulated that NVIDIA is planning to launch China-specific versions of Rubin and Blackwell.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052604992155160915",
+      "created_at": "Fri May 08 04:22:20 +0000 2026",
+      "text": "Korean media reported that Samsung Electronics promised to pay employees in its memory division a performance bonus equal to 10% of operating profit.\n\nThe report says this matches SK Hynix’s 10% operating-profit-based bonus scheme, and that Samsung also proposed institutionalizing the bonus system three years later.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052604994680176830",
+      "created_at": "Fri May 08 04:22:20 +0000 2026",
+      "text": "https://t.co/ZpxQGfFRfT",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052593462349107324",
+      "created_at": "Fri May 08 03:36:31 +0000 2026",
+      "text": "Official: A company trading at 10,000x PER has finally appeared in the Korean stock market.\n\nIt is Rainbow Robotics, a company in which Samsung holds a 35% stake. https://t.co/SImBsDnfql",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052529728033357935",
+      "created_at": "Thu May 07 23:23:15 +0000 2026",
+      "text": "https://t.co/BmqD4w9b09",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052331076413210889",
+      "created_at": "Thu May 07 10:13:53 +0000 2026",
+      "text": "https://t.co/xL0N3uiJeU",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052324854750458233",
+      "created_at": "Thu May 07 09:49:10 +0000 2026",
+      "text": "https://t.co/wPQpb407Th",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052304089615340027",
+      "created_at": "Thu May 07 08:26:39 +0000 2026",
+      "text": "SKC Subsidiary Absolics Launches New Glass Substrate Project, Supplies Samples to U.S. Customer\n\nAbsolics, SKC's semiconductor glass substrate subsidiary, has entered a new project with a U.S. semiconductor company. Targeting next-generation networking chips, the company is moving to commercialize a new form of glass substrate distinct from what it had previously pursued.\n\nAccording to industry sources on the 7th, Absolics recently supplied \"Non-Embedding\" glass substrate prototypes to a U.S. communications semiconductor company. Reliability qualification is currently underway, and the project is reported to have made meaningful progress toward commercialization.\n\nA source familiar with the matter said, \"Following the sample supply, we have secured tangible results in the customer's reliability qualification,\" adding, \"If the qualification is passed, preparations for mass production could begin as early as this year.\"\n\nThe customer is a manufacturer of high-performance communications and next-generation networking semiconductors. As high-frequency and high-density environments expand, the company pursued the project to apply glass substrates to its next-generation chips—a move aimed at substantially elevating performance versus existing substrates.\n\nGlass substrates offer advantages over conventional plastic-based substrates in implementing fine-pitch circuitry. The low inherent warpage of glass has also drawn attention as a high-performance, high-quality substrate material for semiconductors. Absolics is targeting this market with the development and mass production of glass substrate products.\n\nWhat makes this project notable is that Absolics is commercializing a non-embedding glass substrate. Until now, Absolics had focused on embedding-type glass substrates, in which circuitry and passive components are embedded within the substrate. The company has now expanded its portfolio to include non-embedding glass substrates, which can accelerate time to commercialization.\n\nGenerally, non-embedding glass substrates are considered more favorable than embedding types in clearing technical hurdles. This is interpreted as a move both to accelerate the opening of the glass substrate market and to respond to diversifying market requirements.\n\nAbsolics is also strengthening its organizational structure to accelerate the glass substrate business. Late last year, it newly established a Chief Strategy Officer (CSO) role and carried out an organizational restructuring to bolster commercialization capabilities. The intent is to enhance execution across the full chain from development to mass production.\n\nLed by Absolics CEO Jiho Kang—a veteran of SK hynix and Intel—the organization is sharpening its expertise and accelerating the pace of business execution. CEO Kang is reported to inspect key issues on-site daily, personally overseeing matters that arise during the glass substrate ramp.\n\nAn industry source said, \"In high-frequency, high-density semiconductor environments, the importance of materials that can overcome the limitations of existing substrates is growing,\" adding, \"Within this trend, the strategy of accelerating commercialization through organizational restructuring while expanding the portfolio to non-embedding products is also meaningful in securing early-market response capabilities.\"",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052304092505264471",
+      "created_at": "Thu May 07 08:26:40 +0000 2026",
+      "text": "https://t.co/JfjE4aeVba",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052216940270325963",
+      "created_at": "Thu May 07 02:40:21 +0000 2026",
+      "text": "Korea has overtaken Canada by market capitalization, becoming the world’s seventh-largest stock market. 🇰🇷 https://t.co/ZJH4OoP10K",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052171926324564270",
+      "created_at": "Wed May 06 23:41:29 +0000 2026",
+      "text": "https://t.co/4j66fCisLe",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052159092085641420",
+      "created_at": "Wed May 06 22:50:29 +0000 2026",
+      "text": "SK Securities raised its target price for Samsung Electronics to KRW 500,000, implying 88% upside.\n\nSK Securities raised its target price for SK hynix to KRW 3,000,000, implying 87.5% upside.\n\nSK Securities’ OP forecasts for Samsung Electronics and SK hynix:\n\n2026E OP\nSamsung Electronics: KRW 338tn ($233.83bn)\nSK hynix: KRW 262tn ($181.25bn)\n\n2027E OP\nSamsung Electronics: KRW 494tn ($341.77bn)\nSK hynix: KRW 376tn ($260.12bn)",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2052021744341569714",
+      "created_at": "Wed May 06 13:44:43 +0000 2026",
+      "text": "Korea has robot monks now. https://t.co/NQbwSQrDZ8",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052445873670660605",
+      "created_at": "Thu May 07 17:50:03 +0000 2026",
+      "text": "成熟制程正在经历一轮结构性的供需反转。这一轮有三条线在同时收紧：AI对功率半导体的需求把8英寸利用率拉满，台湾代工厂在12英寸端把产能从DDIC/CIS转向利润更高的功率方向，台积电还在计划缩减成熟制程总产能。\n\n台积电和三星从2025年下半年开始缩减8英寸产能，但AI服务器、边缘AI对PMIC和功率器件的需求在同步增长。TrendForce最新数据，全球前十大代工厂8英寸平均利用率已经从2025年的80%逼近2026年的90%。代工厂已经开始成功向客户传导涨价。\n\n更关键的变化在12英寸成熟制程。台湾代工厂正在把90nm以上节点的产能从DDIC、CIS转向ASP更高的PMIC/BCD和功率分立器件。转产之后涨价，原来做高压制程和CIS的客户只能转向中国大陆代工厂寻找产能。这个订单迁移从去年下半年就开始了。\n\n台积电还计划在未来一到三年逐步缩减12英寸成熟制程产能。VSMC的产能尚未上线，联电已经在接增量订单。TrendForce认为2026年下半年二线代工厂释放涨价信号的概率不低。\n\n沿着这条逻辑链看中国大陆的三家代工厂，受益结构完全不同。中芯国际体量最大但产品结构偏杂，8000亿市值对应2026年卖方预期利润不到60亿，弹性有限。晶合集成靠DDIC订单回流吃到了利用率改善，但DDIC的ASP天花板低，利润质量一般。华虹半导体的产能结构最契合这轮周期，功率半导体占比高，全球一线功率IDM是它的客户，利用率已经超过100%，无锡二期对准的也是车规级功率器件。从周期位置看，它处在利润低点向上修复的起点。\n\n不过这轮供需收紧是渐进式的。台积电通知客户产能调整之后，客户需要在新代工厂重新走一遍从流片到量产验证的全流程，周期接近一年。所以订单大规模转移带来的产能紧张，大概率要到2027年下半年才会集中体现。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052413099849007325",
+      "created_at": "Thu May 07 15:39:49 +0000 2026",
+      "text": "两年前，转发过安克CEO阳萌的一期专访，他说GPU配仿生算法叫凑合，存算一体才是AI计算的终局。当时我还评论说HBM毕竟是DRAM，存算一体确实是大方向。\n\n上个月末，安克发布了首款CIM（Compute-in-Memory，存算一体）芯片Thus，基于NOR Flash的存算一体架构，4M参数模型跑在耳机端侧，AI峰值算力较传统蓝牙芯片提升150倍。\n\n安克聪明的地方在于选了IoT和低功耗场景作为他们CIM芯片的第一场景。\n\n冯诺依曼架构下70%以上的系统能量浪费在处理器和内存之间搬运数据，云端可以靠堆功耗扛过去，但耳机、传感器这类只有几十毫瓦功耗预算的设备，搬运开销就是死结。CIM把计算嵌入存储单元，权重不动，能量全部用在有效计算上，这个优势在功耗越紧的场景里越吃香。\n\n换句话说，CIM天然适合从端侧、从超低功耗的边缘场景生长出来。先在耳机上跑通降噪模型，再沿着IoT、安防、家庭机器人一路往上走，战略上每一步都有安克自己的产品承接。\n\n安克CEO阳萌，真的是说到做到了，肃然起敬。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052341126028206176",
+      "created_at": "Thu May 07 10:53:49 +0000 2026",
+      "text": "隆基也正式进储能了😇，管理层目标是2030年90GWh出货、700亿收入。\n\n去年比亚迪、宁德陆续把储能从副业升级成战略级业务，今年隆基也正式下场了。光伏组件那套渠道、品牌、交叉销售的逻辑，现在被整套搬到储能上来。\n\n这模式太熟悉了，中国制造业每次发现一个新增量，第一反应永远是产能扩张，通过毛利率往下打，互相抢份额。隆基作为储能的新晋玩家，玩法估计也是低价冲份额，这跟光伏组件行业毫无区别。\n\n一个好好的行业又被卷死了。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052281697417531742",
+      "created_at": "",
+      "text": "",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052246220362633546",
+      "created_at": "Thu May 07 04:36:42 +0000 2026",
+      "text": "高盛在昨天的《Decoding the Agentic Economy》里写:\n\n“预计Agentic AI将推动token消费量出现阶梯式跃升，到2030年全球需求将增长24倍，达到每月120千万亿（quadrillion）个token。与此同时，我们观察到超大规模云厂商和模型提供商的token经济模型正迎来拐点，即算力成本以每年60%至70%的速度下降，而token价格趋于稳定。我们认为，这种不断改善的单位经济性（unit economics）将在未来3至12个月内推动毛利率出现正向拐点，使当前高强度的AI基础设施投入更具可持续性。\n\n在整个产业链中，我们重点推荐：半导体领域的博通（Broadcom）、英伟达（Nvidia）和AMD；互联网领域的Alphabet、亚马逊和Meta；软件领域的微软、Cloudflare和埃森哲（Accenture）。”\n\n未来四年半，token需求增长24倍，是不是有点缺乏想象力？",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052059675684999292",
+      "created_at": "",
+      "text": "",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052031083005591976",
+      "created_at": "Wed May 06 14:21:49 +0000 2026",
+      "text": "高盛给寒武纪算的CY2030 EBITDA 到335亿CNY。 https://t.co/7Cx73BNIRH",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052019787925209556",
+      "created_at": "Wed May 06 13:36:56 +0000 2026",
+      "text": "LFG 🫡",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2052005130405573060",
+      "created_at": "Wed May 06 12:38:42 +0000 2026",
+      "text": "豆包5月4日上线付费订阅，四档定价：免费版、标准版68元/月、增强版200元/月、专业版500元/月。 豆包带头成为中国AI聊天产品第一个推出付费方案的。\n\n数据上，豆包3月DAU达到1.33亿，远超第二名通义千问的2900万。从DAU图表看，DeepSeek和千问在一个量级，元宝、Kimi、文心一言更小。\n\n第一，豆包带头收费会改变整个行业的竞争逻辑，从免费换增长转向关注ROI，其他家大概率先观望再跟进。\n\n第二，收费能缓解整个AI聊天赛道持续亏损的压力，尤其是去年Q4以来阿里重新发力千问后，各家营销费用也在飙升。\n\n第三，阿里可能调整Qwen策略，从开源基础模型转向更可商业化的agentic coding方向，对标Claude。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051897991368479207",
+      "created_at": "Wed May 06 05:32:58 +0000 2026",
+      "text": "上一条刚说完白酒，就看到了五粮液被Bernstein和高盛下调的报告。\n\n五粮液发完4月30号的业绩，并把九个月营收进行了重述，这手法有点点伤股价。。。\n\nBernstein话说得挺难听的，把这次重述叫“整容手术”。核心问题在于，五粮液不是从经销商手里把库存买回来，而是把货直接收回来，同时报表上还挂出了一笔260亿的“其他流动负债”，渠道的现金实际上很紧。普五批价纹丝不动，就是渠道没真恢复的最好证据。他们还直接把锅甩给了五钧、五浚那两个平台公司，认为接下来EBIT利润率会从55%附近掉到45%左右，长期利润增长也就中个位数。直接给了Underperform，目标价砍到65块\n\n高盛的观点稍微平和一点，但意思一样：库存还要时间消化，想抢份额还得继续砸钱，经销商现金流又在恶化，短期根本看不清。估值给到22-19倍不算便宜，风险收益比太差，索性降级卖出，目标价83。\n\n所以，白酒还有未来吗？",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051883006605050180",
+      "created_at": "Wed May 06 04:33:25 +0000 2026",
+      "text": "昨天晚上跟朋友吃饭喝了点茅台。好久不喝白酒，现在感觉实在难以下咽，换成麒麟一番榨，感觉好舒服。请问，白酒还有什么出路？还有，我为什么还持有茅台？😇",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2051494095869350107",
+      "created_at": "Tue May 05 02:48:02 +0000 2026",
+      "text": "SemiAnalysis最新报告，Anthropic截至2026年5月ARR突破440亿美元。\n\n2025年底这个数字还在90亿左右，五个月涨了350亿，日均新增ARR约9,600万美元。做个对比，AWS花了13年才到350亿年收入，Salesforce从创立到200亿营收用了22年。\n\n增长的核心驱动力来自两端。企业侧，Fortune 10里已有8家是Claude客户，年消费超百万美元的企业客户从两年前的十几家扩张到逾千家。产品侧，Claude Code上线不到一年ARR就到了25亿美元，目前GitHub上4%的公开代码提交由它完成。\n\n更值得关注的是利润结构的变化。Anthropic推理基础设施毛利率从一年前的38%升至70%以上，这意味着收入扩张和单位经济模型在同步改善，而非单纯烧钱换增长。公司预计2028年盈利，比OpenAI的2030年目标早了两年。\n\nMeritech的Alex Clayton说他研究过200多家上市软件公司的IPO轨迹，从未见过这种增速。市场传闻Anthropic正在推进500亿美元新一轮融资，估值指向万亿美元级别。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052530370059624577",
+      "created_at": "Thu May 07 23:25:49 +0000 2026",
+      "text": "RT @jukan05: ▶ SK Hynix flooded with unprecedented offers from Big Tech to secure chip supplies\n\n- SK Hynix is reportedly receiving aggress…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052527292187050101",
+      "created_at": "Thu May 07 23:13:35 +0000 2026",
+      "text": ";) https://t.co/NoESvHsT6a",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052502575266881553",
+      "created_at": "Thu May 07 21:35:22 +0000 2026",
+      "text": "Such a huge weakness",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052494565802996195",
+      "created_at": "Thu May 07 21:03:32 +0000 2026",
+      "text": "RT @SemiAnalysis_: Floating point math is not associative! And many of the highest performance kernels split the workload among SMs and acc…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052488828473180525",
+      "created_at": "Thu May 07 20:40:44 +0000 2026",
+      "text": "Makes me even more bullish about neoclouds",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052488740027998217",
+      "created_at": "Thu May 07 20:40:23 +0000 2026",
+      "text": "Bruh, even the shitco is getting the Jensen stamp",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052474957377212741",
+      "created_at": "Thu May 07 19:45:37 +0000 2026",
+      "text": "RT @alexalbert__: With the help of Claude Mythos Preview, the Firefox team fixed more security bugs in April than in the past 15 months com…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052467992869605437",
+      "created_at": "Thu May 07 19:17:57 +0000 2026",
+      "text": "\"almost no data industry\"\n\nTheir biggest weakness",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052462544116465971",
+      "created_at": "Thu May 07 18:56:18 +0000 2026",
+      "text": "RT @jwt0625: my prediction on the photonics/laser stuff is, there will be more and more SiPho as we add more lanes and need better mux/demu…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052460015567741325",
+      "created_at": "Thu May 07 18:46:15 +0000 2026",
+      "text": "Satya is twisting the knife",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052453912800870717",
+      "created_at": "Thu May 07 18:22:00 +0000 2026",
+      "text": "\"Ajinomoto acquires land for new semiconductor materials factory, set to start operations in 2032\"\nBRUH",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052415141397049679",
+      "created_at": "Thu May 07 15:47:56 +0000 2026",
+      "text": "RT @zephyr_z9: The second semis memo is finally here!!!\nLots of banger names from all over the world\nAnd a special company too ;)\nhttps://t…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052405670901858435",
+      "created_at": "Thu May 07 15:10:18 +0000 2026",
+      "text": "It was really special https://t.co/RWQnKTOta4",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052404499214709237",
+      "created_at": "Thu May 07 15:05:39 +0000 2026",
+      "text": "RT @citrini: Where are all the people who were writing threads about why HIMX wouldn’t work? They must have more to say, right?",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052392146477674688",
+      "created_at": "Thu May 07 14:16:33 +0000 2026",
+      "text": "RT @paurooteri: ガラス基板は当面来ないよ\nまずはキャリアからだ\n\nガラス基板が来ると言っている人は基板を知らない人\nビア、割れの対処、vカット出来ないし、ドリルもめちゃくちゃになる\n\n技術的課題が解決していないのに採用される訳がない",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052370471275090155",
+      "created_at": "Thu May 07 12:50:26 +0000 2026",
+      "text": "RT @IanCutress: Base GB200 NVL72 is 2 GPUs per CPU. \n\nMeta's custom Catalina NVL72, \n➡️shown almost than a year ago at a public event, \nis…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052347442742661512",
+      "created_at": "Thu May 07 11:18:55 +0000 2026",
+      "text": "Apple ✅, Nvidia ✅\nDid u listen to us, anon??\n\nWiseEye: Adopted by a leading brand for smart glasses, with mass production expected later this year\nCPO Gen 1: Small quantity shipments expected in 2H26 \nCPO Gen 2: Nearing completion of customer product validation for AI data center applications",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2052186666639761599",
+      "created_at": "Thu May 07 00:40:03 +0000 2026",
+      "text": "Hmmm....\nAre they going to launch agents and run simulations in Eve???",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "AleaBit",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2051894462696276330",
+      "created_at": "Wed May 06 05:18:56 +0000 2026",
+      "text": "I think this is one of only times in history.\n\nWhere a bunch of random sht ends up the most important in the world, if its used for AI. \n\nSo the entire market looks like a meme after random companies or commodities go up 2000-6000%. \n\nIs this the modern day digital gold rush?",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052536311102480438",
+      "created_at": "Thu May 07 23:49:25 +0000 2026",
+      "text": "SK Hynix. Important news. https://t.co/YDAUYxNvxX",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052536326059397439",
+      "created_at": "Thu May 07 23:49:29 +0000 2026",
+      "text": "https://t.co/O4cgNBbRqd",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052383961251451258",
+      "created_at": "Thu May 07 13:44:02 +0000 2026",
+      "text": "When I read this draft post in our slack, I was laughing so hard that think this gonna be a banger lol",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052157438783328298",
+      "created_at": "Wed May 06 22:43:55 +0000 2026",
+      "text": "SpaceXAI has signed an agreement with Anthropic to provide access to Colossus 1. https://t.co/0fsUTeu4ZO",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052157454612574655",
+      "created_at": "Wed May 06 22:43:59 +0000 2026",
+      "text": "https://t.co/Upksa43HR9",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052049360243003793",
+      "created_at": "Wed May 06 15:34:27 +0000 2026",
+      "text": "JT’s takes a lot of time are so good that I have to share it",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2052053709530825184",
+      "created_at": "Wed May 06 15:51:44 +0000 2026",
+      "text": "More ruthless ver but funny one :",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051792341770575992",
+      "created_at": "Tue May 05 22:33:09 +0000 2026",
+      "text": "The Information: \"But as part of the deal, which begins next year, Anthropic plans to spend about $200 billion with Google over five years, according to a person with knowledge of it. The commitment means\nAnthropic represents more than 40% of the “revenue backlog” Google disclosed to investors last\nweek, reflecting contractual commitments from its cloud customers\"",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051792357608370413",
+      "created_at": "Tue May 05 22:33:13 +0000 2026",
+      "text": "https://t.co/EZNSiZ3DQt",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051649176405237941",
+      "created_at": "Tue May 05 13:04:16 +0000 2026",
+      "text": "✍️",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2051586725751959553",
+      "created_at": "Tue May 05 08:56:06 +0000 2026",
+      "text": "RT @zephyr_z9: Less to do with derisking, more to do with Apple not getting enough capacity at TSMC\nBtw, they are outsourcing lower end SKUs",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2052009336189415594",
+      "created_at": "Wed May 06 12:55:24 +0000 2026",
+      "text": "# 3D Packaging &  **Onto Innovation (ONTO TP $397) Note\n\n * **Outlook:** 2026 revenue guided at **$1.3bn**; capacity supports **$2bn** by 2027.\n\n### **3D Packaging Trend** We expect the shift to 3D for Nvidia Feynman, AWS Trainium, and Google V9 (Broadcom).\n\n * **Capacity Surge:** We forecast TSMC SoIC capacity to be 15KPM and 35KPM by end of 2026 and 2027.\n\n * **Tools:** **G5/3Di** tool shipments expected to jump from ~30 units in 2026 to >100 units in 2027.\n\n#ONTO",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2051543655954141437",
+      "created_at": "Tue May 05 06:04:58 +0000 2026",
+      "text": "铜箔（Copper Foil) 变金箔😆 https://t.co/dZTFC0lV0g",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2049665742866616474",
+      "created_at": "Thu Apr 30 01:42:48 +0000 2026",
+      "text": "From our earlier note on expectations of Intel’s external customers https://t.co/4JaGdq0u0H",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2049002568366657892",
+      "created_at": "Tue Apr 28 05:47:35 +0000 2026",
+      "text": "Our South East PCB tour suggests the Copper Foil and Glass Fiber r the key constraint",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2048619498010533959",
+      "created_at": "Mon Apr 27 04:25:24 +0000 2026",
+      "text": "Abstract of MediaTek (2454 TT) note – Two More Things!\n↑ TP to NT$2,850 (from NT$2,750)\n\n# In Talks with OpenAI\n\nHigh chance MTK to win OpenAI’s edge-AI project, likely N3-based SoC and target Tape-out targeted 1H27\n\n•  Positive implication — it opens ASIC opportunities with OpenAI. MTK could provide capability proven via TPU 8t tape-out with strong in back-end offerings (CoWoS/EMIB/InFO)\n\n# Meta ASIC opportunities \n\n•  Growing visibility for next-gen AR Glass: 2x SRAM (by AP Memory) + MTK SoC (MTK replacing Qualcomm)\n\n•  Targeting volume production late-2027\n\n•  MTK mgmt earlier expected to highlight 2nd ASIC customer (we think Astrid & Apollo projects were in the bidding process)\n\n# Massive broker upgrades after our MTK report on March 25 on Raised CoWoS/EMIB.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2048634639414436041",
+      "created_at": "Mon Apr 27 05:25:34 +0000 2026",
+      "text": "https://t.co/VYmEYiCHw4",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    }
+  ]
+}

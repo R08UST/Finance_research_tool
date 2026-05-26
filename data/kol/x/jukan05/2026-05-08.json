@@ -1,0 +1,329 @@
+{
+  "handle": "jukan05",
+  "fetched_at": "2026-05-08T05:17:56+00:00",
+  "count": 20,
+  "tweets": [
+    {
+      "id": "2052609306575642758",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Lmao, Chinese A-shares in domestic compute corrected today after rumors circulated that NVIDIA is planning to launch China-specific versions of Rubin and Blackwell.",
+      "likes": 44,
+      "retweets": 3,
+      "replies": 9,
+      "views": 10468,
+      "is_retweet": false,
+      "created_at": "Fri May 08 04:39:28 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052609306575642758",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052604992155160915",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Korean media reported that Samsung Electronics promised to pay employees in its memory division a performance bonus equal to 10% of operating profit.\n\nThe report says this matches SK Hynix’s 10% operating-profit-based bonus scheme, and that Samsung also proposed institutionalizing the bonus system three years later.",
+      "likes": 120,
+      "retweets": 19,
+      "replies": 9,
+      "views": 11026,
+      "is_retweet": false,
+      "created_at": "Fri May 08 04:22:20 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052604992155160915",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHxRWYEb0AAvS5t.jpg"
+      ]
+    },
+    {
+      "id": "2052604994680176830",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/ZpxQGfFRfT",
+      "likes": 3,
+      "retweets": 1,
+      "replies": 0,
+      "views": 4001,
+      "is_retweet": false,
+      "created_at": "Fri May 08 04:22:20 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052604994680176830",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052593462349107324",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Official: A company trading at 10,000x PER has finally appeared in the Korean stock market.\n\nIt is Rainbow Robotics, a company in which Samsung holds a 35% stake. https://t.co/SImBsDnfql",
+      "likes": 230,
+      "retweets": 19,
+      "replies": 17,
+      "views": 19722,
+      "is_retweet": false,
+      "created_at": "Fri May 08 03:36:31 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052593462349107324",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHxGqKJa0AAbv2f.jpg"
+      ]
+    },
+    {
+      "id": "2052529725927756104",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "▶ SK Hynix flooded with unprecedented offers from Big Tech to secure chip supplies\n\n- SK Hynix is reportedly receiving aggressive proposals from global Big Tech firms to fund new production line investments and the purchase of expensive semiconductor manufacturing equipment.\n\n- These offers are highly unusual in the global memory industry, coming as demand for memory chips — essential for AI data centers, smartphones, and PCs — has surged beyond what chipmakers can supply.\n\n- According to multiple sources, SK Hynix's customers have proposed directly investing in dedicated memory production lines.\n\n- Other proposals involve customers funding the purchase of ASML's EUV (extreme ultraviolet) lithography equipment. EUV tools, which etch circuit patterns onto silicon wafers, cost several hundred million dollars per unit.\n\n- However, with ample cash on hand, SK Hynix is taking a cautious stance toward accepting customer financing.\n\n- The concern is that such arrangements could lock the company into specific customers and potentially require it to supply memory at lower prices in exchange for guaranteed long-term supply.\n\n- An SK Hynix official said, \"Regardless of the form of the proposal, our currently available production capacity is essentially 'zero,'\" adding that \"we don't even have small volumes that could be allocated to specific customers.\"\n\n- The official also noted that investment proposals have been made targeting the Phase 1 production line of the large-scale fab currently under construction at the Yongin cluster.\n\n- This pattern departs from the memory industry's traditional boom-bust cycle, with the industry increasingly viewing the current AI-driven demand growth as long-term structural growth rather than a short-term cycle.\n\n- The development underscores the intensifying competition to secure memory chips amid the AI boom.",
+      "likes": 632,
+      "retweets": 90,
+      "replies": 23,
+      "views": 87761,
+      "is_retweet": false,
+      "created_at": "Thu May 07 23:23:15 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052529725927756104",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHwM4x8bIAAwB0M.jpg"
+      ]
+    },
+    {
+      "id": "2052529728033357935",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/BmqD4w9b09",
+      "likes": 35,
+      "retweets": 3,
+      "replies": 2,
+      "views": 8956,
+      "is_retweet": false,
+      "created_at": "Thu May 07 23:23:15 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052529728033357935",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052403514425667720",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "TrendForce on April memory contract prices:\n\n- April DRAM prices rose 57% compared to 1Q26.\n\n- Compared to 1Q26, PC DRAM rose 40%, server DRAM rose 48%, mobile DRAM rose 80%, and consumer DRAM rose 60%.\n\n- April NAND prices rose 65–70% compared to 1Q26.\n\n- eMMC/UFS, mainly used in mobile devices and SSDs, rose around 75–80%.",
+      "likes": 431,
+      "retweets": 51,
+      "replies": 22,
+      "views": 86195,
+      "is_retweet": false,
+      "created_at": "Thu May 07 15:01:44 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052403514425667720",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052331073863122985",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "AMD to Entrust 2nm Production to Samsung Foundry\n\nSamsung Electronics has entered into substantive discussions with AMD on semiconductor contract manufacturing (foundry). As global Big Tech companies' orders for AI chips surge explosively, intensifying supply bottlenecks for CPUs and other semiconductors, Samsung Foundry is emerging as an alternative to incumbent TSMC.\n\nAccording to industry sources on the 7th, Samsung Electronics' Foundry Division has recently been advancing discussions with AMD regarding a 2nm (nanometer; 1nm = one-billionth of a meter) chip order. It is understood that following AMD CEO Lisa Su's visit to Korea this past March, during which she toured Samsung Electronics' Pyeongtaek foundry site, discussions on a 2nm order have been progressing, with concrete results expected to materialize in the near future.\n\nAs the AI era shifts away from simple chatbots that merely answer questions toward \"agentic AI\" capable of autonomously executing tasks, demand is rising not only for GPUs but also for CPUs. The importance of CPUs—which manage the entire workflow of increasingly complex operations—has grown accordingly. As a result, AMD, which holds the dominant position in the CPU market, is seeing its profitability expand rapidly. AMD's Q1 revenue reached $10.25 billion, up 38% year-over-year.\n\nWhile CPU demand is rising rapidly, supply remains constrained, and the resulting bottleneck has intensified. AMD outsources most of its CPU production to TSMC, the world's No. 1 foundry, but TSMC has been struggling to meet demand amid an order surge from Big Tech customers including NVIDIA, Tesla, and Apple. A significant portion of TSMC's 2nm and below advanced node capacity is reportedly already pre-booked through 2028 and beyond.\n\nAMD's decision to partner with Samsung Electronics is interpreted in this context as an effort to diversify its supply base. The strategy is to meet demand by entrusting production to Samsung Electronics, which has been steadily improving its 2nm process yields. As Samsung Electronics secures a portion of AMD's next-generation CPU production volume, opportunities for Samsung Foundry are expected to expand. The deal also carries symbolic weight as the addition of yet another Big Tech customer following Tesla.\n\nSamsung Electronics has officially confirmed an order for Tesla's next-generation AI chip \"AI6,\" and has also been awarded production of the \"AI5\" chip. Starting next year, Samsung plans to produce 2nm and below leading-edge chips for these Big Tech customers at its Taylor, Texas fab in the U.S., setting the stage for a return to profitability.\n\n$AMD $TSM",
+      "likes": 701,
+      "retweets": 94,
+      "replies": 22,
+      "views": 141096,
+      "is_retweet": false,
+      "created_at": "Thu May 07 10:13:53 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052331073863122985",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHtYMTfbEAAH5Km.png"
+      ]
+    },
+    {
+      "id": "2052331076413210889",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/xL0N3uiJeU",
+      "likes": 61,
+      "retweets": 11,
+      "replies": 0,
+      "views": 18238,
+      "is_retweet": false,
+      "created_at": "Thu May 07 10:13:53 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052331076413210889",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052324852703658138",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Samsung's Semiconductor Speed Race... Samsung Brings Forward P5 Fab 2 Groundbreaking\n\nSamsung Electronics will break ground in July on P5 Fab 2 (P6), the final production line at its Pyeongtaek semiconductor campus in Gyeonggi Province. The groundbreaking has been pulled forward by roughly six months from the originally scheduled early 2027 timeline. The move reflects a strategy to preemptively build out capacity in preparation for surging high-bandwidth memory (HBM) demand driven by the AI boom and a memory supercycle expected to extend beyond next year.\n\nAccording to industry sources on the 7th, Samsung Electronics has finalized the July groundbreaking for P5 Fab 2 and has begun preparatory work, including site grading. The target operational date is 2029.\n\nSamsung's all-out push to expand capacity stems from the fact that demand across memory — including HBM-led DRAM and NAND flash — is significantly outpacing expectations. Beyond merely responding to current demand, the move reflects an intent to cement market dominance throughout the multi-year AI semiconductor boom.\n\nP5 Fab 2 will be built on a footprint measuring 662 meters by 194 meters. It is expected to have annual production capacity of 200,000 to 300,000 wafers on a 12-inch (300mm) wafer basis. As a single semiconductor fab, it is projected to have the largest production capacity in the world.\n\nSamsung Goes All-In on Memory Capacity Expansion to Sustain the Supercycle — P5 Fab 2 Groundbreaking Pulled Forward by Six Months\n\nJust a year ago, the clock had stopped at Samsung Electronics' 2.98-million-square-meter Pyeongtaek campus. As an unprecedented memory downturn drove Samsung's Device Solutions (DS) division to a 15 trillion won loss in 2023, construction on the existing P5 Fab 1 was halted entirely roughly eight months after groundbreaking. The vast site — equivalent to 16 soccer fields — turned into an empty lot, with cold winds blowing through where steel framing should have stood. It was a stark visual representation of the \"semiconductor winter.\"\n\nThe dormant Pyeongtaek campus has been reignited by AI-driven tailwinds. Samsung Electronics, which announced a triumphant return with 57 trillion won in operating profit in Q1, has launched comprehensive capex investments in step with the HBM supply crunch and rising foundry demand.\n\n◇ Simultaneous Buildout of P5 Fab 1 and Fab 2\n\nSamsung Electronics will begin construction on P5 Fab 2, the final production line at its Pyeongtaek campus, in July. The schedule has been pulled forward by roughly six months from the originally planned early 2027 timeline. This construction will proceed in parallel with P5 Fab 1, which resumed late last year. Total investment across the two lines is estimated at 120 trillion won.\n\nSamsung's accelerated timeline reflects the explosive demand from AI infrastructure expansion overwhelming supply, deepening the memory shortage. According to market research firm DRAMeXchange, the contract price for legacy PC DDR4 DRAM surged from $1.65 in April last year to $16 in April this year — a nearly tenfold jump in a single year.\n\nP5 Fab 2, set to begin operations in 2029, will be built as a multi-fab capable of flexibly responding to market conditions. It will house everything from HBM and next-generation DRAM — Samsung's mainstay — to NAND flash and advanced-node foundry lines. Combined production capacity of P5 Fab 1 and Fab 2 will reach 600,000 wafers per month (on a 12-inch wafer basis). This is an overwhelming scale, comparable to Samsung's current total DRAM production (650,000 wafers per month).\n\nTectonic shifts in the foundry market are also seen as influencing Samsung's accelerated push. Big Tech firms such as Nvidia, Tesla, and Qualcomm — previously fully reliant on Taiwan's TSMC — have substantially strengthened their cooperation with Samsung Foundry to diversify their supply chains and disperse risk. Securing the production base to accommodate these customers has become a critical variable that will determine the outcome of future market share battles. An industry official said, \"Once Samsung Electronics begins pumping out volume in earnest, it will be able to overwhelm competitors on cost competitiveness through economies of scale.\"\n\n◇ Global Expansion Race in Full Swing\n\nCompetitors are mounting a fierce chase. SK Hynix plans to fill its new M15X fab in Cheongju, North Chungcheong Province, with 70,000 wafers/month of DRAM production equipment within this year. The opening of the Yongin cluster's first fab cleanroom has also been moved up by three months — from May to February next year. This site will become the core mass-production base for 6th-generation (1c) DRAM, which will form the foundation of next-generation 7th-generation HBM (HBM4E).\n\nSK Hynix CFO Kim Woo-hyun stated on last month's Q1 earnings conference call, \"This year's capex is expected to increase substantially year-on-year due to expanded future infrastructure investment.\"\n\nUS-based Micron has joined the race as well. Micron is building advanced memory fabs, including for HBM, in New York and Iowa. Including its Hiroshima, Japan fab expansion, Micron's production capacity is also expected to grow rapidly within two to three years. An industry official said, \"Whereas past expansion races were simply chicken games to grab market share, the current battle is over who can complete infrastructure faster and prove their AI chip supply capability.\"",
+      "likes": 311,
+      "retweets": 28,
+      "replies": 18,
+      "views": 66959,
+      "is_retweet": false,
+      "created_at": "Thu May 07 09:49:09 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052324852703658138",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHtSfhrboAAfecq.jpg"
+      ]
+    },
+    {
+      "id": "2052324854750458233",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/wPQpb407Th",
+      "likes": 19,
+      "retweets": 1,
+      "replies": 1,
+      "views": 9312,
+      "is_retweet": false,
+      "created_at": "Thu May 07 09:49:10 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052324854750458233",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052304089615340027",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "SKC Subsidiary Absolics Launches New Glass Substrate Project, Supplies Samples to U.S. Customer\n\nAbsolics, SKC's semiconductor glass substrate subsidiary, has entered a new project with a U.S. semiconductor company. Targeting next-generation networking chips, the company is moving to commercialize a new form of glass substrate distinct from what it had previously pursued.\n\nAccording to industry sources on the 7th, Absolics recently supplied \"Non-Embedding\" glass substrate prototypes to a U.S. communications semiconductor company. Reliability qualification is currently underway, and the project is reported to have made meaningful progress toward commercialization.\n\nA source familiar with the matter said, \"Following the sample supply, we have secured tangible results in the customer's reliability qualification,\" adding, \"If the qualification is passed, preparations for mass production could begin as early as this year.\"\n\nThe customer is a manufacturer of high-performance communications and next-generation networking semiconductors. As high-frequency and high-density environments expand, the company pursued the project to apply glass substrates to its next-generation chips—a move aimed at substantially elevating performance versus existing substrates.\n\nGlass substrates offer advantages over conventional plastic-based substrates in implementing fine-pitch circuitry. The low inherent warpage of glass has also drawn attention as a high-performance, high-quality substrate material for semiconductors. Absolics is targeting this market with the development and mass production of glass substrate products.\n\nWhat makes this project notable is that Absolics is commercializing a non-embedding glass substrate. Until now, Absolics had focused on embedding-type glass substrates, in which circuitry and passive components are embedded within the substrate. The company has now expanded its portfolio to include non-embedding glass substrates, which can accelerate time to commercialization.\n\nGenerally, non-embedding glass substrates are considered more favorable than embedding types in clearing technical hurdles. This is interpreted as a move both to accelerate the opening of the glass substrate market and to respond to diversifying market requirements.\n\nAbsolics is also strengthening its organizational structure to accelerate the glass substrate business. Late last year, it newly established a Chief Strategy Officer (CSO) role and carried out an organizational restructuring to bolster commercialization capabilities. The intent is to enhance execution across the full chain from development to mass production.\n\nLed by Absolics CEO Jiho Kang—a veteran of SK hynix and Intel—the organization is sharpening its expertise and accelerating the pace of business execution. CEO Kang is reported to inspect key issues on-site daily, personally overseeing matters that arise during the glass substrate ramp.\n\nAn industry source said, \"In high-frequency, high-density semiconductor environments, the importance of materials that can overcome the limitations of existing substrates is growing,\" adding, \"Within this trend, the strategy of accelerating commercialization through organizational restructuring while expanding the portfolio to non-embedding products is also meaningful in securing early-market response capabilities.\"",
+      "likes": 224,
+      "retweets": 31,
+      "replies": 9,
+      "views": 28897,
+      "is_retweet": false,
+      "created_at": "Thu May 07 08:26:39 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052304089615340027",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHs_q_7bQAA06yi.png"
+      ]
+    },
+    {
+      "id": "2052304092505264471",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/JfjE4aeVba",
+      "likes": 17,
+      "retweets": 3,
+      "replies": 0,
+      "views": 9514,
+      "is_retweet": false,
+      "created_at": "Thu May 07 08:26:40 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052304092505264471",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052285000394129409",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "JPM: To what extent could the Samsung Electronics union strike affect Samsung’s earnings?\n\n• Operating profit risk: If Samsung accepts the union’s demands, higher labor costs could create a risk of a 7–12% decline in 2026 operating profit versus current estimates.\n\n• Revenue loss: An 18-day strike could result in an opportunity loss of more than KRW 4 trillion / USD 2.76 billion, equivalent to roughly 1% of the DS division’s annual revenue.\n\n• Production disruption: If daily wafer starts decline or lines are shut down, the impact could amount to around 0.9% of annual DRAM output, 0.5% of NAND output, and 2.4% of foundry output.",
+      "likes": 218,
+      "retweets": 20,
+      "replies": 13,
+      "views": 55664,
+      "is_retweet": false,
+      "created_at": "Thu May 07 07:10:48 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052285000394129409",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052216940270325963",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Korea has overtaken Canada by market capitalization, becoming the world’s seventh-largest stock market. 🇰🇷 https://t.co/ZJH4OoP10K",
+      "likes": 1529,
+      "retweets": 203,
+      "replies": 54,
+      "views": 104287,
+      "is_retweet": false,
+      "created_at": "Thu May 07 02:40:21 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052216940270325963",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHrwbgBa8AAuy8m.jpg"
+      ]
+    },
+    {
+      "id": "2052171924319674486",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Surge in Demand for Semiconductor Copper Foil — Lead Times Stretch to as Long as Six Weeks\n\nLead times for Copper Clad Laminate (CCL) — from order to delivery — have more than doubled as demand explodes for printed circuit boards (PCBs) carrying high-performance semiconductors. With CCL makers also concentrating capacity on higher-margin premium products, supply has tightened even for some commodity-grade substrate materials.\n\nAccording to industry sources on the 6th, lead times for substrate makers ordering CCL have stretched from roughly two weeks previously to as long as six weeks. CCL refers to a board consisting of an insulating layer clad with copper foil on both sides, and it is the core base material for fabricating substrates that house various semiconductor devices.\n\nThe CCL shortage stems from rising adoption of AI semiconductors. Substrates carrying these high-performance chips use low-CTE glass fiber (T-Glass) in the board. T-Glass is a glass fiber with a low coefficient of thermal expansion (CTE). It minimizes substrate deformation during high-temperature processes, making it advantageous for forming fine circuitry and enabling large-area substrates.\n\nUntil recently, T-Glass had been applied only on a limited basis in premium substrates. As circuit integration density on substrates has risen and thermal management has grown more critical, the scope of its application has expanded rapidly. Materials previously reserved for high-end substrates such as FC-BGA and FC-CSP are now spreading into server modules and memory substrates, driving a parallel rise in demand. CCL is manufactured by stacking prepreg — glass fiber impregnated with resin — and bonding copper foil on the top and bottom layers under heat and pressure. T-Glass is applied within the prepreg layer, where it determines mechanical strength and thermal stability.\n\nSupply, by contrast, remains constrained. At the high end, Japan's Nittobo is effectively the sole supplier, having secured quality qualifications from major hyperscalers. Some materials makers are attempting to diversify supply chains into Taiwan and China, but a near-term shift looks unlikely.\n\nThe strain is spilling over into general-purpose products based on E-Glass as well. E-Glass is a glass fiber with standard insulation properties and is used mainly in mid- and low-end product categories. As CCL makers concentrate capacity on higher-margin premium products, capacity available for commodity products has correspondingly shrunk. Major materials suppliers — including Doosan's Electro-Materials BG — are also focusing capacity additions on high-performance CCL.\n\nAn industry source said, \"As the range of substrates using T-Glass widens, competition to secure materials is intensifying,\" adding that \"demand is concentrating in premium products, and supply is tight even for some commodity materials.\"\n\nThere is also a view that the current situation should not be characterized as an outright supply shortage. Substrate makers are holding a reasonable level of safety stock, and materials suppliers are simultaneously expanding capacity, which should limit the likelihood of any actual production disruption.",
+      "likes": 238,
+      "retweets": 30,
+      "replies": 13,
+      "views": 41101,
+      "is_retweet": false,
+      "created_at": "Wed May 06 23:41:28 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052171924319674486",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHrHeljbUAAh3Bu.png"
+      ]
+    },
+    {
+      "id": "2052171926324564270",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "https://t.co/4j66fCisLe",
+      "likes": 14,
+      "retweets": 0,
+      "replies": 1,
+      "views": 11109,
+      "is_retweet": false,
+      "created_at": "Wed May 06 23:41:29 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052171926324564270",
+      "has_media": false,
+      "media_urls": []
+    },
+    {
+      "id": "2052159092085641420",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "SK Securities raised its target price for Samsung Electronics to KRW 500,000, implying 88% upside.\n\nSK Securities raised its target price for SK hynix to KRW 3,000,000, implying 87.5% upside.\n\nSK Securities’ OP forecasts for Samsung Electronics and SK hynix:\n\n2026E OP\nSamsung Electronics: KRW 338tn ($233.83bn)\nSK hynix: KRW 262tn ($181.25bn)\n\n2027E OP\nSamsung Electronics: KRW 494tn ($341.77bn)\nSK hynix: KRW 376tn ($260.12bn)",
+      "likes": 697,
+      "retweets": 98,
+      "replies": 28,
+      "views": 182304,
+      "is_retweet": false,
+      "created_at": "Wed May 06 22:50:29 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052159092085641420",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHq671WagAEBaAf.jpg"
+      ]
+    },
+    {
+      "id": "2052021744341569714",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Korea has robot monks now. https://t.co/NQbwSQrDZ8",
+      "likes": 329,
+      "retweets": 32,
+      "replies": 28,
+      "views": 28318,
+      "is_retweet": false,
+      "created_at": "Wed May 06 13:44:43 +0000 2026",
+      "url": "https://x.com/jukan05/status/2052021744341569714",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHo-WHZaQAAGy4j.jpg"
+      ]
+    },
+    {
+      "id": "2051996115093033426",
+      "author": "jukan05",
+      "name": "Jukan",
+      "text": "Most-bought U.S. stocks by Koreans over the past month:\n\n1. $SOXL\n2. $INTC\n3. $DRAM\n4. $SNDK https://t.co/hqB8ioxMG5",
+      "likes": 1015,
+      "retweets": 60,
+      "replies": 53,
+      "views": 147618,
+      "is_retweet": false,
+      "created_at": "Wed May 06 12:02:52 +0000 2026",
+      "url": "https://x.com/jukan05/status/2051996115093033426",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHonlxMaoAAvmBa.jpg"
+      ]
+    }
+  ]
+}
