@@ -1,0 +1,122 @@
+{
+  "handle": "zephyr_z9",
+  "fetched_at": "2026-05-27T08:48:14+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059553358508425502",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "LMAO https://t.co/9B2MLSf9vn",
+      "likes": 28,
+      "retweets": 1,
+      "replies": 0,
+      "views": 2818,
+      "is_retweet": false,
+      "created_at": "Wed May 27 08:32:39 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059553358508425502",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJUApgJbIAAjJwF.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059552302332277165",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "RT @ContrarianCurse: This is an organizational issue imo. Like of course if you give unlimited tokens to SWEs they are going to get off on…",
+      "likes": 0,
+      "retweets": 3,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Wed May 27 08:28:28 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059552302332277165",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059543146602901673",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "\"2um wire resolution\"\nPanel level packaging is the next frontier\nWatch this space closely anon",
+      "likes": 43,
+      "retweets": 6,
+      "replies": 3,
+      "views": 9172,
+      "is_retweet": false,
+      "created_at": "Wed May 27 07:52:05 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059543146602901673",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059428128355725608",
+        "author": "lithos_graphein",
+        "name": "🌿 lithos",
+        "text": "ASE says this is the first fully automated 310x310mm panel-level packaging line. 2um wire resolution. https://t.co/9V1Wq05nLg",
+        "created_at": "Wed May 27 00:15:02 +0000 2026",
+        "url": "https://x.com/lithos_graphein/status/2059428128355725608",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJSO9-nWIAAEKdB.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059520834679767213",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "The returns are much higher than investing in a shady Anthropic/OpenAI SPV",
+      "likes": 111,
+      "retweets": 0,
+      "replies": 2,
+      "views": 13755,
+      "is_retweet": false,
+      "created_at": "Wed May 27 06:23:25 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059520834679767213",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059509719220588763",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "Finally it 10xed\nThank You Zhipu bros https://t.co/pM90tpKKI8",
+        "created_at": "Wed May 27 05:39:15 +0000 2026",
+        "url": "https://x.com/zephyr_z9/status/2059509719220588763",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJTYy1paEAA113c.png"
+        ]
+      }
+    },
+    {
+      "id": "2059509719220588763",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Finally it 10xed\nThank You Zhipu bros https://t.co/pM90tpKKI8",
+      "likes": 217,
+      "retweets": 2,
+      "replies": 10,
+      "views": 34400,
+      "is_retweet": false,
+      "created_at": "Wed May 27 05:39:15 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059509719220588763",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTYy1paEAA113c.png"
+      ],
+      "quoted_tweet": {
+        "id": "2006359939959431310",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "Big Endorsement for Zhipu\nI will, of course, buy the stock on Jan 8 to show support for my Zhipu friends",
+        "created_at": "Wed Dec 31 13:41:00 +0000 2025",
+        "url": "https://x.com/zephyr_z9/status/2006359939959431310",
+        "has_media": false,
+        "media_urls": []
+      }
+    }
+  ]
+}

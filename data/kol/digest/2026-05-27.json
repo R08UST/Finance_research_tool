@@ -1,0 +1,986 @@
+{
+  "date": "2026-05-27",
+  "count": 57,
+  "items": [
+    {
+      "source": "x",
+      "handle": "ArtofSpecuycky",
+      "name": "Art of Speculation",
+      "category": "individual",
+      "url": "https://x.com/ArtofSpecuycky/status/2059355139417534519",
+      "created_at": "Tue May 26 19:25:00 +0000 2026",
+      "text": "今天资金依然处于明显分化状态，大盘创新高高开低走受到消息面美军自卫式打击影响，但并没有出现真正的恐慌性抛压，更多还是结构性轮动。昨天提到的主要看7500能不能守住，守住多头还能延续。战争基本已经是过去了，打不起来，石油已经提前走位，跌破了wedge，下一个目标80，然后是gap 70。川子要为中期选举做准备了。\n\n强势板块继续强势，弱势板块依然处于盘整震荡阶段。今天资金核心还是集中在存储、半导体、光通信、航空航天。\n\n这些方向本质上还是AI基础设施和高景气成长线。\n\n现在真正需要观察的是弱势板块什么时候开始出现边际改善。因为只有低位、小盘、滞涨方向开始回暖，市场整体风险偏好和广度才会真正打开。\n\n所以接下来除了看指数，更重要的是观察小盘股能否止跌回升、市场 breadth 是否扩散。\n\n如果只有少数核心龙头上涨，那还是资金抱团，只有小盘和滞涨方向开始接力，才说明资金风险容忍度正在提升。\n\n$RKLB $MU $SNDK $NOK $MRVL $ALAB $BB $RDW $IREN $SNOW 这些今天涨的都不错，个股的技术分析会在下一篇讲一下。",
+      "signal": {
+        "cashtags": [
+          "ALAB",
+          "BB",
+          "IREN",
+          "MRVL",
+          "MU",
+          "NOK",
+          "RDW",
+          "RKLB",
+          "SNDK",
+          "SNOW"
+        ],
+        "naked_tickers": [
+          "MU"
+        ],
+        "actions": [],
+        "score": 21
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "Serenity",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2059537337324085541",
+      "created_at": "Wed May 27 07:29:00 +0000 2026",
+      "text": "$XFAB (photonics + power semis) is an interesting long idea at $1.28B MC, that I took positions in.\n\nGiven EU CHIPS act 2 is today as the catalyst for European photonics players.\n\n> 800 VDC power semi exposure to $NVDA push through $NVTS + $POWI\n\n> Silicon Photonics / CPO exposure with $NVDA as evaluation stage for high volume manufacturing (optical transceivers/switches)\n\n> The only high-volume SiC foundry in the US.\n\n> One of the critical MEMS foundries \n\n> ~1.29 P/B, which was around what $SOI was sitting at when I went long. Depressed valuations due to legacy drag\n\n> ~6.5-8.5 fwd p/e 2028 personal est.\n\n> backstopped by Government:\n\n- EU CHIPS act, $128M Euros \n- US CHIPS act $50M PMT (department of commerce).\n\nWith likely more coming (just signals critical importance to Western supply chains).\n\nSo at a certain point with all the grants, they’re just getting the capex funded by the Governments. \n\nEU CHIPS act 2 is coming out this week, and I’m gonna go ahead and guess $XFAB might get included given they were before, and this package is specifically targeting photonics.\n\n~$1.3B MC seems compelling to me if it can pull a Soitec reversal (low p/b, very high growth segments, auto legacy drag).\n\nAs for the $NVDA silicon photonics relationships it’s under “photonixFAB”.\n\nMarkets probably missed this silicon photonics relationship (like $TSEM when I went long) with Nvidia since XFab leads this…  Just under a different name. \n\nFor power semis, XFAB is named for SiC + $NVTS. In PCN-22181, $POWI explicitly names XFAB as its foundry. \n\nGiven its exposure to power semis and photonics as growth, low P/B, gov backstop (of course dyor, just sharing my personal thoughts) \n\nThought it personally seemed compelling.",
+      "signal": {
+        "cashtags": [
+          "NVDA",
+          "NVTS",
+          "POWI",
+          "SOI",
+          "TSEM",
+          "XFAB"
+        ],
+        "naked_tickers": [
+          "NVDA"
+        ],
+        "actions": [
+          "long",
+          "capex",
+          "foundry"
+        ],
+        "score": 19
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fi56622380",
+      "name": "fin",
+      "category": "individual",
+      "url": "https://x.com/fi56622380/status/2059335126052708424",
+      "created_at": "Tue May 26 18:05:29 +0000 2026",
+      "text": "After reading Huawei's paper, my takeaway: \n\nHuawei's innovation is fundamentally about using high design complexity + high manufacturing cost + bleeding-edge thermal solutions, to partially close the process gap\n\nHuawei's Tau Scaling Law marketing is just another way of saying More than Moore: the generalized Moore's Law that everyone already knows.\n\nWhat I'm actually interested in is whether Huawei's claimed density improvement brings real power efficiency gains. The 41% power efficiency number on their PPT , how is it actually achieved?\n\n---------------------\n1. Is Huawei's \"equivalent density improvement\" from chip stacking real or misleading? Is it a process breakthrough? Are there tangible benefits?\n\nThe source of the equivalent density improvement is two pieces of silicon bonded together using hybrid bonding technology. In theory, the projected footprint could be cut in half. But the first generation is not full-chip double-layer folding — it selectively folds critical logic paths. Only about 53% of the chip area is actually folded (density goes from 155 to 238 MTr/mm²). In subsequent generations, folding coverage will gradually increase, approaching full-chip folding by 2030 (density 155→292).\n\nThe 2026 first-generation equivalent density jumps from 155 MTr/mm² in 2025 to 238 MTr/mm² in 2026. Clock frequency also improves by 12.7%, and power efficiency improves by 41%. On the surface, this looks no different from a process node advancement. But there's one critical difference: Huawei never once mentions leakage power. As long as the process node doesn't change, I_off, gate leakage, and junction leakage won't improve from 3D stacking alone.\n\nThe density discontinuity from 2030 to 2031 most likely comes from moving from 2-layer to 3-layer stacking, just as the 2025-to-2026 density and clock frequency discontinuity comes from going from single-layer to 2-layer folding.\n\nSo clearly, the \"1.4nm equivalent by 2031\" claim has no connection to an actual process node breakthrough.\n\nWhat it really is: using high design complexity + high cost + bleeding-edge thermal management + early deployment of advanced packaging to partially compensate for the process gap.\n\n---------------------\nSo is this seemingly inflated equivalent density improvement actually useful? What are the real benefits?\n\nYes, there are real benefits. The topological folding means that signal paths that previously ran several millimeters horizontally now become tens of micrometers vertically. This shortens super buffers and buses, reduces clock tree depth (clock depth -42%, clock wire -28%), and improves clock skew (-25%). These translate into genuine dynamic power savings. The shortening of critical paths also makes clock frequency increases easier to achieve.\n\nSo the performance improvement shown on the PPT roadmap — the 12.7% gain from 2025 to 2026 — is almost entirely from clock frequency increase (12.7%).\n\nThe benefits are fundamentally from topology-driven circuit design improvements.\n\n---------------------\nSince there's no actual process improvement, what are the trade-off costs of Huawei's chip stacking?\n\nThree costs: thermal management gets harder, design complexity goes up, and manufacturing cost increases.\n\nThe biggest cost is the simultaneous increase in thermal density. In theory, logic-on-logic stacking means the hottest CPU execution areas have their power density effectively doubled. But factoring in the 41% power efficiency improvement, the actual power density is only about 40-50% higher than the non-stacked design. That's why the first generation can only fold the most critical portions — roughly 53% of the chip area.\n\nThis forces thermal technology to advance ahead of schedule. Huawei is deploying millimeter-scale MEMS fans as micro-cooling solutions.\n\nThe second cost is design complexity. Which logic blocks can be folded? Once folded, the entire flow from front-end to back-end design has to be reworked.\n\nNo existing EDA tools support 3D topology. The paper itself admits that full-scale LogicFolding requires an entirely new 3D-native EDA toolchain that treats multi-layer stacked dies as a single continuous design entity. Which logic can be folded, how to perform inter-die timing closure, and physical design (PD) are all significant challenges.\n\nManufacturing cost also goes up significantly, forced into early deployment of advanced packaging. 1.5-2μm hybrid bonding combined with logic-on-logic is extremely challenging and substantially more expensive. Previously, one wafer layer required one lithography pass. Now two wafer layers are lithographed separately and then bonded, with hybrid bonding overlay control (the paper requires <0.5μm), TSVs, KOZ keep-out zones, redundancy and repair, and multiplicative yield losses. Per-chip manufacturing and testing costs increase significantly.\n\n---------------------\n\n2. What is Tau Scaling actually scaling? Is this a one-time design topology dividend? What's the potential? Where does continued improvement come from?\n\nThe core claim of τ Scaling is: replace geometric linewidth with the time constant τ as the full-stack optimization target, compressing characteristic delay across four levels — device, circuit, chip, and system.\n\nThe formula itself contains no new physics. \"Focus on the bottleneck delay\" is what every architect already does. The entire industry knows that interconnect RC is the delay bottleneck. TSMC has been using low-k dielectrics, semi-damascene, and other techniques to reduce RC with every process generation. Packaging a universally known optimization direction as a \"law\" is clearly a marketing move. It's essentially just another way of saying More than Moore — the generalized Moore's Law.\n\nSetting the marketing aside, Huawei's claimed RC delay improvement is fundamentally about topology distances shrinking after chip stacking, which reduces the effective RC along those paths — not the RC process constants themselves.\n\nAs for what \"scaling\" means here, it refers to a sustainable roadmap of continued improvement. The path is: increasing the number of stacked layers across the full chip, from 2-layer stacking in 2025-2030, to 3-layer stacking starting around 2031, and potentially 4-layer stacking further out.\n\nThe first-generation folding technology isn't even full-chip double-layer folding. It selectively folds critical logic, with only about 53% of the chip area folded (density 155→238). In subsequent generations, folding coverage will gradually increase, approaching full-chip folding by 2030 (density 155→292). The reason the 2031 roadmap shows a density discontinuity is precisely because that's the transition point from 2-layer to 3-layer folding.\n\nBut note that the marginal returns of this scaling approach diminish with each layer. Folding from 1 to 2 layers yields up to 100% density gain. Going from 2 to 3 layers yields only 50%. If they go from 3 to 4 layers around 2035, the yield is only 33%.\n\nAnd as the number of stacked layers increases, all three challenges mentioned above — thermal, design complexity, and cost — get progressively worse.\n\n---------------------\n\n3. Is Huawei's chip stacking the same hybrid bonding technology that TSMC/AMD already have? Is it cache-on-logic, cache-on-cache, or logic-on-logic? How is the thermal problem of logic-on-logic solved?\n\nYes, it uses existing technology. But it's also true that Huawei has pushed certain metrics to industry-leading levels. 3D stacking itself is not new, but TSMC's production hybrid bonding is still at 6μm pitch. Huawei's paper states that Kirin 2026 uses a 1.5μm hybrid bonding pitch.\n\nWhen I first saw the stacking news, my initial reaction was to suspect it was similar to AMD's 3D V-Cache, which primarily stacks SRAM cache on top of the existing L3 cache area and typically avoids stacking directly above the hottest CPU execution logic — precisely to avoid thermal issues. SRAM has different power density and thermal characteristics than high-activity logic. If you stack the hottest logic-on-logic, thermal management becomes extremely difficult.\n\nBut after seeing more data — clock buffer -56%, clock depth -42%, clock wire -28% — these numbers are only possible if the core's internal clock distribution has been restructured. Pure SRAM stacking wouldn't touch the core's internal clock tree. Furthermore, cache-on-cache alone would likely not require a dedicated MEMS micro-fan for additional cooling. The evidence overwhelmingly points to a logic-on-logic approach.\n\nThe elegant aspect of Huawei's approach is that logic-on-logic folding doesn't actually double the thermal density, because the topological benefits reduce power consumption by about 30%. This means the thermal density only increases by about 40-50%.\n\nAnd the first generation doesn't fully stack 100% of the hottest execution logic. The paper explicitly says it's \"selectively applied along key critical paths.\" Only about 53% of selected critical paths are stacked, and the granularity may not even be that fine — it could be IP-block-on-IP-block stacking. In that case, the actual thermal density increase might stay within 20%.\n\nBut as this path continues forward, bleeding-edge thermal solutions become inevitable. Right now it's millimeter-scale MEMS fans placed directly against the processor for high thermal conductivity. Like Huawei's phones in general, the thermal engineering is aggressive and leads the industry.\n\nGoing forward, they may need to bring HBM7/8's microchannel cooling technology forward in time. After all, HBM7/8 will feature 24+ layer stacking, and Huawei may well need to deploy next-generation thermal solutions ahead of schedule.\n\n---------------------\n\n4. From an architecture perspective, the most important question: How is Huawei's 41% power efficiency improvement actually achieved? Why didn't AMD's 3D V-Cache produce a similar improvement?\n\nFirst, let's pin down what 41% means. The paper only says \"SoC performance-core power efficiency improved by 41%,\" without specifying the benchmark, voltage/frequency operating point, temperature conditions, or power boundary. But there's a key clue on the PPT roadmap: the ISO-Power Performance numbers are 2.75 for 2025 and 3.1 for 2026 — a 12.7% improvement.\n\nThis matches the clock frequency increase of 12.7% exactly. This can be interpreted as: the performance improvement at constant power is 12.7%, and it's almost entirely from clock frequency.\n\nMy hypothesis for how the power efficiency improvement works: LogicFolding shortens the critical path → at a fixed Vdd, Fmax increases from 2.75GHz to 3.1GHz → this means at the original 2.75GHz, there's approximately 12.7% timing headroom → this headroom can be traded for lower Vdd in iso-performance mode.\n\nAdditional power efficiency gains likely come from reduced cache hit latency after circuit folding. From industry experience, a 10% reduction in L2/L3 cache hit latency typically translates to at least a 5% overall CPU performance improvement.\n\nThe PPT shows SRAM latency reduced by 30%, and some portion of that likely translates into lower cache hit latency.\n\nAMD's 3D V-Cache didn't produce a comparable improvement mainly because AMD's underlying logic die wasn't redesigned. The 3D cache latency actually increased rather than decreased — it only added cache capacity. The benefit of increased capacity is less dramatic than the benefit of reduced latency.\n\nOn the other hand, the reduction in clock skew and shortening of critical paths improve circuit timing, meaning Huawei can use a lower Vdd (I estimate possibly 7-8% lower). Combined with the RC reduction from shorter paths (considering clock buffer -56%, wire -28%, SRAM pJ/bit -24%, a C_eff reduction of 10-15% seems reasonable), plus the overall shrinking of the clock tree, it's entirely possible to achieve a 30% power reduction at iso-performance on certain voltage/frequency operating points. And a 30% power reduction translates to exactly 41% power efficiency improvement.\n\nFor comparison, Apple and Qualcomm typically see iso-power single-core performance improvements of 10-20% per generation, and iso-performance power reductions of 30-40%. This is determined by the shape of the V/F curve. So empirically, the numbers check out.\n\nThe power efficiency improvement, based on the available data, can be derived from topology changes and appears to be plausible — it may genuinely have little to do with the process node.\n\n---------------------\n\n5. Is this technology path replicable? Will others follow?\n\nIn the short term, no one will replicate this at scale, because the risk-reward ratio doesn't justify it. In the long term, everyone is heading in this direction — just under different names.\n\nHuawei's fundamental motivation for LogicFolding is the sanctions. With the process node capped at 7nm, the only option is to compensate through packaging and design. Huawei has paid a significant price for this: thermal engineering costs, design complexity, and higher manufacturing costs (including yield). This is a path born of necessity, not natural choice.\n\nOther players who can access TSMC can achieve normal economic iteration without taking on the risk of prematurely pushing thermal technology and design complexity forward.\n\nIn the long term, Intel's Foveros, TSMC's SoIC, and AMD's MI300 3D stacking are all heading in the same direction. If the economics of chasing the most advanced nodes continue to deteriorate, then \"fix a mature node + 3D topology optimization\" will become increasingly attractive.\n\nOn the thermal front, MEMS micro-fans and microchannels are likely to become mainstream for future HBM cooling as well.\n\n---------------------\n\nIn summary, Huawei's innovation here deserves genuine respect. Under sanctions, they've used extreme design complexity and cost to boldly redesign on a locked process node, extracting a significant one-time topology dividend — though it has a ceiling. The marginal returns diminish with each additional layer (1→2, 2→3, 3→4 layers yield progressively smaller percentage gains). Leakage remains unsolved. Thermal management gets harder. The 3D EDA toolchain is an entirely new challenge.\n\nTau Scaling is not a path that sustains exponential growth for a decade. Each step up the staircase is harder to climb, and each step is shorter than the last. If Huawei wants to continue closing the gap, they'll need to find other routes beyond this one.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD"
+        ],
+        "actions": [
+          "added",
+          "long",
+          "short",
+          "support",
+          "yield",
+          "wafer",
+          "node",
+          "hbm",
+          "bottleneck",
+          "yields",
+          "scaling law"
+        ],
+        "score": 18
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fi56622380",
+      "name": "fin",
+      "category": "individual",
+      "url": "https://x.com/fi56622380/status/2055153970277228574",
+      "created_at": "Fri May 15 05:11:04 +0000 2026",
+      "text": "People always ask: where's the next structural opportunity in AI chips?\n\nOne of the structural shifts driven by the paradigm change over the past few months is heterogeneous AI inference — and SRAM-route startups led by Cerebras is right at the frontier of this new trend.\n\nEvery year, Nvidia's GTC conference introduces paradigm-shifting concepts in technology, setting the benchmark for the entire industry.\nEveryone scrambles to rewrite their roadmaps and copy the homework after GTC.\n \n------------------------\n \nTo understand where SRAM-route companies fit in the ecosystem, you first need to look at the workload characteristics of different stages of genAI inference.\n \nIt breaks down into three parts:\n \nPrefill: extremely high compute intensity, low demand on memory bandwidth, moderate-to-high demand on memory size.\n \nDecode-stage attention: moderate compute intensity, extremely high demand on memory bandwidth (repeated reads/writes to KV cache), extremely high demand on memory size, because KV cache grows linearly as batch size increases.\n \nDecode-stage FFN: moderate compute intensity, extremely high demand on memory bandwidth (repeated reads of model weights), moderate-to-high demand on memory size (model weights).\n \nThe characteristics of SRAM-route chips are equally clear:\nThey push memory bandwidth to the absolute extreme, but everything else is a severe weakness. They fundamentally trade off compute intensity and the inability to scale memory size for the ultimate in memory bandwidth speed.\n \n---------------------\n \nNow let's look at SRAM's suitability across the three stages of AI inference:\n \nPrefill: SRAM can't achieve high compute intensity because SRAM takes up too much die area, leaving limited space for compute units. So prefill is a weak point.\n \nDecode-stage attention: SRAM can meet the high memory bandwidth requirement, but its memory size is too small to handle the batch size demands. So SRAM only satisfies half the requirements for attention.\n \nDecode-stage FFN: SRAM can meet the high memory bandwidth requirement, and the memory size requirement is moderate. Through optimized interconnect communication, SRAM chips can barely solve the memory size problem — the cost is steep, but the ROI can still pencil out in certain scenarios.\n \n----------\n \nSo the applicable scope of SRAM-route accelerators in heterogeneous AI inference is crystal clear:\n \nPrefill — forget about it. Garbage performance, garbage economics.\n \nDecode-stage FFN — with enough effort and added cost, it's within reach.\n \nDecode-stage attention — KV cache demands on memory size are too extreme, and the cost of batch processing is prohibitively high. Letting Cerebras's $2.3 million-per-chip, 45-chip, $100-million luxury system serve as an exclusive ultra-VIP service — sure, that technically works.\n \nImagine this: one or two users running agent flow on a coding task with 1–2M context length, and it takes the entire 44GB of SRAM on a single $2.3M Cerebras chip just for KV cache, otherwise the speed tanks. What kind of extravagant service is that?\n \n-------------\n \nSo the conclusion couldn't be more obvious: if Cerebras tries to do full-stack AI inference on its own (prefill + decode ATTN + decode FFN), the economics simply don't work. There's no future in it.\n \nBecause the cost of Cerebras is staggering. Even with their gross margins squeezed razor-thin, the implied rental rate of each CS-3 system is still $41.96/hour — roughly ten times the rental of a B200. And that's for a single CS-3. You need to chain many of them together for LLM inference, so multiply that rental by a lot more.\n \nThis is precisely why the economics of the SRAM route are so poor — Nvidia already made this point crystal clear at GTC (see chart).\n \nPeople hyping up SRAM as the future replacement for HBM? That's a pipe dream. With SRAM scaling already hitting a wall, SRAM density per generation of chips is already nearly impossible to improve. On the memory size dimension, HBM's exponential growth will only widen the gap with SRAM further. Even on the memory bandwidth dimension, HBM is growing exponentially too, narrowing the gap with SRAM.\n \nSo Nvidia's solution is elegant and clean: hand off the decode-stage FFN to the SRAM route, keep everything else on traditional HBM GPUs, and push the entire Pareto frontier significantly toward the upper right.\n \nRubin + LPX breaks through 1000 tokens/s at peak speed while still maintaining enough overall throughput to generate real commercial value (this is critically important). Remember — on Blackwell, if you wanted to hit 400–500 tokens/s at high speed, you could only process a tiny handful of concurrent requests. That's a massive waste of GPU resources.\n \nBut now, even at 1000 tokens/s, you can still maintain a meaningful batch size (throughput), and it can finally generate commercial value. The chart shows that at 400 tokens/s, Rubin + LPX delivers a 35x improvement in throughput — classic token economics. At that token speed, it represents a 35x improvement in commercial value over Blackwell.\n \n---------------------\n \nAfter GTC revealed this standard answer — and even earlier, after the Groq LPU acquisition — everyone has already started copying this homework on the heterogeneous inference front.\n \nGoogle's TPU tapped Marvell for the SRAM component.\nAmazon AWS's Trainium tapped Cerebras for the SRAM component.\nByteDance's AI ASIC tapped Qualcomm for the SRAM component.\n \nWe will absolutely see more announcements like these in the future.\n \nAnd this is the best path to economic sustainability for Cerebras: stop trying to muscle through full-stack AI inference, focus on what you're good at, partner with mainstream AI ASICs on inference, and fight to embed your SRAM chips into other companies' decode FFN pipelines.\n \nThis is also why the key to Cerebras's long-term trajectory hinges on how deeply it can integrate with AWS Trainium's disaggregated inference.\n \nIf it's just what's been reported so far — Trainium handles prefill and Cerebras handles decode as a simple split — the technical implementation difficulty is much lower, but the economics still don't pencil out. It can only be a strategic positioning play — enough for a slice of the market, but not enough to generate real scaled competitive advantage.\n \nTo follow the Nvidia playbook, they need deep integration of both companies' strengths — and that will take real time and technical effort, with non-trivial difficulty, but the payoff would be worth it. Solution one: Trainium handles prefill and decode attention, Cerebras handles decode FFN. Solution two: Cerebras runs the draft model, Trainium runs verification. Either solution delivers dramatically more market competitiveness.\n \n--------------------\n \nDoes this kind of partnership with mainstream AI ASICs shrink the TAM for SRAM-route companies?\n \nNo. This is the only long-term sustainable path for SRAM-route companies to grow their market. Heterogeneous AI inference is unequivocally the future. Finding your piece of the puzzle early in this growing blueprint is the only way to grow alongside the market.\n \nThe moment an SRAM-route company embeds itself into any mainstream AI ASIC's heterogeneous inference pipeline, its valuation will skyrocket — because the TAM in terms of unit shipments isn't even in the same order of magnitude.\n \nOtherwise, heterogeneous AI inference will relentlessly erode the speed advantage of the SRAM route on the token speed dimension (not throughput). Full-stack inference on the SRAM route degenerating into an expensive toy is an inevitable outcome.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "added",
+          "long",
+          "hbm",
+          "throughput",
+          "inference"
+        ],
+        "score": 9
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2059538225811907066",
+      "created_at": "Wed May 27 07:32:32 +0000 2026",
+      "text": "[Exclusive] NVIDIA's \"Rubin CPX\" Launch in Doubt… No Memory or Substrate Orders\n\nThe launch of NVIDIA's inference GPU \"Rubin CPX\" has become uncertain. Although the company had initially announced plans to release it in the second half of this year, it has been confirmed that there are no moves to order or develop the associated memory and substrates. This has led to speculation that NVIDIA may have withdrawn or substantially revised its original plans.\n\nAccording to multiple industry sources on the 27th, NVIDIA is currently not placing orders for memory or substrates related to Rubin CPX. In particular, no activity has been confirmed around GDDR7 graphics DRAM, the memory it was reported to use. Nor have there been any related development requests.\n\nA memory industry source said, \"NVIDIA stated that it would use GDDR7 in Rubin CPX, but at the moment there are no discussions about it whatsoever,\" adding, \"There was also a possibility that HBM adoption was being considered, but with no progress made, the actual development direction is unclear.\"\n\nA substrate industry source said, \"With no movement around Rubin CPX, the industry effectively regards the project as cancelled,\" adding, \"We had expected GDDR7's range of applications to expand, but it's disappointing that the market never opened up.\"\n\nNVIDIA announced at the AI Infra Summit last September that it would release Rubin CPX in the second half of this year. It specifically stated that Rubin CPX would carry a total of 128GB of GDDR7 memory — a configuration of eight 16GB GDDR7 chips. Unlike high-bandwidth memory (HBM), which is mounted inside the GPU package, it was planned to use an onboard approach, with the memory placed around the GPU substrate.\n\nBecause inference AI servers do not require the extreme memory bandwidth that training GPUs do, GDDR memory was adopted. HBM offers fast data processing but carries heavy cost and power burdens, and is also more difficult to package. GDDR, by comparison, has a relatively lower cost burden and is easier to scale in supply.\n\nThe memory industry had expected that Rubin CPX would trigger a full-scale expansion in GDDR7 supply. Currently, GDDR7 is used mainly in a handful of high-performance graphics cards such as NVIDIA's GeForce RTX 5090 and 5080, leaving its applications limited. The substrate industry likewise anticipated benefiting from expanded supply of memory substrates for GDDR7.\n\nHowever, NVIDIA removed Rubin CPX from its roadmap at GTC 2026, held this past March — a change in direction roughly six months after it was unveiled with a second-half launch target. Some foreign media outlets asked about the reasons behind this, but NVIDIA offered no answer.\n\nInstead, the company put front and center the LPU (Language Processing Unit) from Groq, with which it signed a licensing agreement late last year. The \"Groq 3 LPX\" abruptly became the core inference product of the Vera Rubin platform. Last year, NVIDIA struck a deal worth $20 billion with Groq and absorbed its core inference technology and engineering talent. The industry views this as NVIDIA having effectively acquired Groq.\n\nRubin CPX was a product NVIDIA had been preparing in response to the expanding inference market. Whereas NVIDIA's existing GPUs focused on large-scale data training, Rubin CPX was specialized for inference — the execution stage of AI services. It was a strategy aimed at a market shift in which inference computing is taking up a growing share amid the spread of AI agents.\n\nAs NVIDIA strengthens its Groq-centered inference strategy, observers suggest that the very direction of Rubin CPX may have changed. Some also raise the possibility that NVIDIA could redesign Rubin CPX in a new form down the line.\n\n$NVDA",
+      "signal": {
+        "cashtags": [
+          "NVDA"
+        ],
+        "naked_tickers": [
+          "NVDA"
+        ],
+        "actions": [
+          "hbm",
+          "dram",
+          "inference",
+          "training"
+        ],
+        "score": 8
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2059259025921835115",
+      "created_at": "Tue May 26 13:03:05 +0000 2026",
+      "text": "Congrats $BMNR @BitMNR on meeting eligibility to be added to the Russell 1000\n\n- and for adding 111,942 $ETH in the past week",
+      "signal": {
+        "cashtags": [
+          "BMNR",
+          "ETH"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "added"
+        ],
+        "score": 6
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2058490186539860453",
+      "created_at": "Sun May 24 10:08:00 +0000 2026",
+      "text": "RT @FroehlichThors1: $SBET is joining the Russell 2000. \n$BMNR is joining the Russell 1000.\n\nPreliminary list dropped last night. Effective…",
+      "signal": {
+        "cashtags": [
+          "BMNR",
+          "SBET"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2059540606142337101",
+      "created_at": "Wed May 27 07:41:59 +0000 2026",
+      "text": "Taiwan’s UMC: Selective price hikes planned for 2H; comprehensive price renegotiations expected in 2027\n\n- Semiconductor foundry UMC held its shareholders’ meeting today. CFO Liu Chi-tung said the company is facing significant challenges as the expansion of its Singapore fab has sharply increased its cost burden.\n\n- As a result, UMC plans to pursue selective price increases starting in the second half of this year. The company also plans to enter into broader price adjustment negotiations with customers in 2027.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "fab",
+          "foundry"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "Serenity",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2059527061207937490",
+      "created_at": "Wed May 27 06:48:10 +0000 2026",
+      "text": "I was wondering why there was an irrational amount of disinformation about $SIVE.\n\nTurns out short sellers have been running bot farm campaigns to spread disinformation.\n\nAnd likely through local news media too.\n\nHope they get blown apart on their short positions now. https://t.co/U3Euy391l8",
+      "signal": {
+        "cashtags": [
+          "SIVE"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "short"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "Serenity",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2059479203746296219",
+      "created_at": "Wed May 27 03:38:00 +0000 2026",
+      "text": "Wow, 400,000 followers! Thank you everyone.\n\nI find it fun to share ideas with everyone for free from $TSEM to $AAOI.\n\nAnd especially if they end up directionally right + help others build their own conviction. https://t.co/DeEnV6SAkq",
+      "signal": {
+        "cashtags": [
+          "AAOI",
+          "TSEM"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2059455739387953647",
+      "created_at": "Wed May 27 02:04:45 +0000 2026",
+      "text": "Abstract of MediaTek (2454 TT) - Note - New ASIC likely SpaceX 🚀\n\n•Target Price raised to NT$5,520 \n\n•Massive ASIC revenue ramp projected: $2.2bn (2026) → $18bn (2027) → $48bn (2028)\n\n•Likely SpaceX Win for new datacenter ASIC. We expect MTK to be the design service provider for xAI’s datacenter ASIC based on Intel 14A + EMIB-T. Volume production late-2028, ramp in 2029 with robust volume.\n\n•Zebrafish CoWoS upgraded: Capacity raised to 180k (from 160k) in 2027. ASP hiked to $5.5k (from $4.5k) → implies $17.8bn datacenter ASIC revenue in 2027E (well above guidance & consensus)\n\n•Strong TPU momentum: Competitor’s PumaFish cancelled → MTK first mover to 2nm (Humufish). High confidence in successor chip (Helios Next) with strong EMIB yields (in out note, we highlighted EMIB has started trials for testing for major current AI chips. \n\n#Mediatek #TPU #SpaceX #Intel",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "guidance",
+          "yields",
+          "asp"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "Remzztrades",
+      "name": "Remz",
+      "category": "live_trading",
+      "url": "https://x.com/Remzztrades/status/2059418182029345213",
+      "created_at": "Tue May 26 23:35:31 +0000 2026",
+      "text": "$P \n\nWatch this tomorrow as I think this can run toward $100 before tomorrow’s earnings report after the market close.\n\nMassive call flow all day.\n\nIf earnings get a strong reaction, this can quickly push toward $130 next. https://t.co/QnJMeebAY0",
+      "signal": {
+        "cashtags": [
+          "P"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "earnings"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LucyBuilding",
+      "name": "Lucy L.",
+      "category": "individual",
+      "url": "https://x.com/LucyBuilding/status/2058925012518858879",
+      "created_at": "Mon May 25 14:55:50 +0000 2026",
+      "text": "很多人以为我是从低位就拿住了存储，其实不是。我大概是从去年 10 月左右开始关注存储。\n\n那时候主要在 A 股看，买过江波龙，也买过澜起科技。但那个阶段，我对存储还没有形成很完整的理解，只是觉得这个方向可能有机会，也因此两个都没有拿住。\n\n后来我也一直关注美股的闪迪和希捷，但闪迪前面暴涨的时候我没有买。\n\n我看着它涨，看着市场开始讨论 NAND、AI 服务器、企业级 SSD、存储周期反转。越涨越犹豫，总觉得已经错过低点，现在买都是追高，风险太大。\n\n真正开始陆续建仓的时候，闪迪已经涨到三四百了。所以我不是一开始就买对了存储，而是看了很久，错过了一大段涨幅之后，才终于决定不能只把它放在关注列表里。大概在 2025 年 12 月，我在一个账户买入了闪迪正股。\n\n2026 年 1 月，我开始在给1岁女儿准备的投资账户上买入两倍做多闪迪。再之后，又陆续买入海力士和三星电子。这个账户才真正变成以存储为核心的仓位。\n\n如果问我为什么最后选择重仓存储？主要是因为我觉得它相对确定。\n\n和光模块、硅光、CPO、衬底、小市值材料公司相比，存储是我当时能做出的相对保守的选择。\n\n光模块涨幅更猛，硅光和 CPO 的故事也更有想象力。但对当时的我来说，这些方向信息更分散，标的更小，技术路线变化更快，很多公司到底能不能真正进入大客户供应链，我没有足够能力判断。\n\n看到别人喊单，我也不敢跟。我看到Serenity等博主推荐AXTI、AAOI、LITE等票的时候都还比较低，距离现在有几倍仍至10几倍的涨幅。后视镜看我确实错过了更大的机会。\n\n但当时的我，真正能理解能跟踪也敢下注的是存储。\n存储虽然也是强周期行业，但至少有几个东西可以持续观察：DRAM 和 NAND 报价，库存变化，毛利率修复，HBM 订单，资本开支，财报指引，AI 服务器需求。\n\n这些东西不代表一定能预测股价，但它们相对更容易验证。对我来说这很重要。因为我不是那种看到一个小票故事就敢直接重仓的人。我需要看到逻辑被反复验证，才敢一点点把仓位加上去。\n\n闪迪更偏 NAND 弹性。\n海力士是 HBM 这一轮最核心的受益者之一。\n三星有 HBM 追赶和周期修复逻辑。\n美光覆盖 DRAM、HBM 和 NAND，更容易被美股市场拿来交易 AI 内存整体预期。\n\n这些公司也会剧烈波动，尤其我还用了两倍做多工具，风险其实并不低。3 月份大幅回撤，我也经常陷入自我怀疑。账户回撤的时候，我并没有那么淡定，会焦虑，也会怀疑自己是不是看错了。\n\n所以这不是一个什么我很早看懂，然后一路坚定拿住的故事（X上有些博主是非常牛的，他们早早有预判，而且敢重仓），更像是我在不断试错里，刚好抓住了一个自己相对能理解的机会。\n\n底层逻辑上，我买的是一条已经有收入、有财报、有价格数据、有行业周期的主线。\n\n前几年存储低谷之后，行业经历了供给收缩、库存去化、价格修复；同时 AI 服务器又带来了 HBM、DRAM、NAND、企业级 SSD 的新增需求，AI 需求给了估值重估的机会。\n\n后面订单数据、财报数据、报价变化，还有市场情绪，都在不断强化这个逻辑。也正是这些东西，让我在回撤和波动里没有完全下车。\n\n但我也必须承认，这里面有运气。我刚好在这一轮 AI 半导体大周期里开始认真研究，刚好选择了存储，刚好这个方向后来被市场重新定价。换一个时间点，换一种市场环境，结果都可能完全不一样。\n\n这一点和我这两天的涨粉经历很像。\n\n周六还只有1.4万粉，今天已经2.4万了。但这近一万粉不是我计划出来的，刚好周末我妈帮忙带孩子让我有时间写内容，刚好去翻了Serenity的主页，刚好她又引用了我。少一个环节，这个节点就不会发生。\n\n当然前提是内容确实在那里。运气找得到你，是因为你一直在。\n\n所以总体上说存储是我在一轮大趋势里，通过不断试错，抓住了自己能理解、敢下仓位、也勉强能承受波动的一段机会。\n\n这一轮我赚到的是存储的钱，不代表存储是唯一正确答案。\n\n它只是当时我能力圈里，最清晰、最可验证、也最适合我表达仓位的方向。\n\n投资里很多时候不是说哪个方向最赚钱，你就一定能赚到。更现实的问题是你能不能理解它，持续跟踪它以及敢不敢下仓位，能不能拿住等。\n\n存储对我来说就是这一轮 AI 半导体里最接近这个答案的方向。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "hbm",
+          "dram",
+          "nand"
+        ],
+        "score": 4
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2058727991182860651",
+      "created_at": "Mon May 25 01:52:57 +0000 2026",
+      "text": "Abstract of UMC (2303 TT) Note Multiple Tailwinds Amid Supply Cuts 💪\n\n• Reiterate Buy, TP fine-tuned to NT$135 (from NT$132)\n• Bullish on UMC & tier-2 foundries despite recent share price strength\n• Utilization Ramp: Expect UTR to hit 90%+ by 4Q26, driven by strong demand in HV/BCD, DDIC, CIS, interposer etc.\n• Price Hikes Coming:\n•First round in 3Q26\n•Another ~10% hike across major nodes in 1H27\n• New Growth Driver: Optics (PIC & TFLN on 65/55nm & 8”) — high-margin business ramping with US & China optical customers\n• Industry Tailwinds:\n•TSMC & Samsung aggressively cutting 8” capacity → order overflow to tier-2 players like UMC\n•Potential Intel collaboration expansion from 12/14nm to 3/4nm\n\n#UMC",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "buy",
+          "utilization"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "octopusycc",
+      "name": "大老师",
+      "category": "macro",
+      "url": "https://x.com/octopusycc/status/2059370167034110292",
+      "created_at": "Tue May 26 20:24:43 +0000 2026",
+      "text": "hbm4将会把 $DRAM 带向100美金 \n\n三星将会是 $DRAM 成分股里表现最好的",
+      "signal": {
+        "cashtags": [
+          "DRAM"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "dram"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "xiaomustock",
+      "name": "川沐 Trumoo",
+      "category": "individual",
+      "url": "https://x.com/xiaomustock/status/2059477480398843942",
+      "created_at": "Wed May 27 03:31:09 +0000 2026",
+      "text": "今年的眼光再去看去年8月份的时候\n120块钱的美光 $MU \n现在AI推理已经超过训练需求成为主导。\n美光 $MU 已然900块钱 https://t.co/l933N59TUS",
+      "signal": {
+        "cashtags": [
+          "MU"
+        ],
+        "naked_tickers": [
+          "MU"
+        ],
+        "actions": [],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "Remzztrades",
+      "name": "Remz",
+      "category": "live_trading",
+      "url": "https://x.com/Remzztrades/status/2059419832320135533",
+      "created_at": "Tue May 26 23:42:04 +0000 2026",
+      "text": "$TE \n\nLikely going to double from here very quickly.\n\nOne of these trades you cannot miss. https://t.co/avdlNs1Qmz",
+      "signal": {
+        "cashtags": [
+          "TE"
+        ],
+        "naked_tickers": [],
+        "actions": [
+          "miss"
+        ],
+        "score": 3
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2059442590856905211",
+      "created_at": "Wed May 27 01:12:30 +0000 2026",
+      "text": "RT @TheShortBear: I have never seen so many people capitulating out of $ETH or crypto.\n\nSome are writing blogs and essays explaining why it…",
+      "signal": {
+        "cashtags": [
+          "ETH"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "fundstrat",
+      "name": "Tom Lee",
+      "category": "permabull",
+      "url": "https://x.com/fundstrat/status/2059333912350847290",
+      "created_at": "Tue May 26 18:00:39 +0000 2026",
+      "text": "RT @grassosteve: $ETH market cap $256B. \nThe stablecoins running on it = $322B up 10x in 5 years, headed to $2T by 2030. \n\nThe tokenized re…",
+      "signal": {
+        "cashtags": [
+          "ETH"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "Serenity",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2059475755277713611",
+      "created_at": "Wed May 27 03:24:17 +0000 2026",
+      "text": "FYI, EU Chips Act 2 is today, May 27th.\n\nThis one is expected to be targeted specially around photonics. \n\nThere happens to Europe’s leading photonics/laser company called $SIVE over in Sweden. \n\nThat also received US CHIPS act funding and is critical to Western supply chains. https://t.co/Ijhnp3wIoq",
+      "signal": {
+        "cashtags": [
+          "SIVE"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2058728085999243287",
+      "created_at": "Mon May 25 01:53:19 +0000 2026",
+      "text": "Abstracts of Zhen Ding Tech (4958 TT) Note - AI Upside Continues 🚀\n\n• Maintain Buy, TP to NT$633 \n• Stock +220% since Jan initiation — still bullish on AI PCB/substrate \n• AI Market Share Gains:\n•~20% share in Nvidia compute trays (to ramp from late June)\n•Started Google in 1Q26\n•Strong mSAP pricing (+~30% in 1Q26)\n• Forecasts:\n•AI revenue: ~RMB 6.3bn in 2026 → potentially RMB 20bn in 2027\n• ABF substrate pricing surging (20-30%), driving margin expansion\n• mSAP positioned as key tech for next-gen AI PCBs (800G/1.6T, CoWoP, CPO)\n•EPS: NT$16.41 (2026E) / NT$31.63 (2027E)\n\n#ABF #msap",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "buy"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2057640723030417819",
+      "created_at": "Fri May 22 01:52:32 +0000 2026",
+      "text": "CPU to be Computex 2026 Highlights 🚀\n\n•Nvidia Vera CPU focus: June 1 keynote to spotlight Agentic AI CPU with up to 1.5x faster, 2x perf & 4x density vs x86. \n\n•Rubin Pod layout: Early 1:1 GPU:CPU ratio (2 Vera racks + 16 Rubin racks). Potential to reach 1:4 with agentic workloads.\n\n•Intel Wildcat Lake: Entry-level 18A CPU (2P + 4LP-E cores, 15W) targeting MacBook Neo competitiveness. Nova Lake (52-core) ES started.\n\n•Server CPU TAM: Explosive 49% CAGR to $211bn by 2030E, driven by Agentic AI shifting power ratios toward higher CPU density.\n\n•Stock implications: INTC, AMD, Arm, Kinsus (3189 TT), IBIDEN (4062 JP), Unimicron (3037 TT), FIT (06088 HK)\n\n#Computex2026 #AI",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [
+          "AMD",
+          "INTC"
+        ],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "xiaomustock",
+      "name": "川沐 Trumoo",
+      "category": "individual",
+      "url": "https://x.com/xiaomustock/status/2059483639193166082",
+      "created_at": "Wed May 27 03:55:37 +0000 2026",
+      "text": "诺基亚 $NOK 的首席发展官CDO 这俩天在15.35和15.99美金加仓了自家股票 $NOK \n大a他娘的一涨一堆疯狂减持的。 https://t.co/uqpKtdYI1t",
+      "signal": {
+        "cashtags": [
+          "NOK"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "Remzztrades",
+      "name": "Remz",
+      "category": "live_trading",
+      "url": "https://x.com/Remzztrades/status/2059435252574015740",
+      "created_at": "Wed May 27 00:43:21 +0000 2026",
+      "text": "If you’re short\n\nDon’t worry I can save you\n\nIt’s not to late",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "short"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ArtofSpecuycky",
+      "name": "Art of Speculation",
+      "category": "individual",
+      "url": "https://x.com/ArtofSpecuycky/status/2059429371828637825",
+      "created_at": "Wed May 27 00:19:59 +0000 2026",
+      "text": "我是怎么分析一只股票和大盘的\n很多人问我选股和判断市场的逻辑是什么。\n今天把框架写出来。\n不复杂，就五个维度：基本面、技术面、消息面、情绪面、期权结构。\n单独看任何一个都容易出错。五个维度放在一起，信号才有说服力。\n\n第一层：基本面\n这是最底层的东西。\n一家公司值不值得关注，先看它在做什么、钱从哪里来、护城河在哪里。\n我不会去算DCF模型，但我会关注几个核心问题：这家公司的收入是真实的还是靠叙事支撑的？毛利率在扩张还是在收缩？有没有真实的大客户订单和长期合同？资产负债表健不健康，有没有被债务压着？\n基本面好的公司，在技术面出现买点的时候，才值得重仓。基本面差的公司，再好的技术形态也只是短线博弈，不适合拿。\n对于不同的行业还要有不同的判断和分析方式，研究透产业链里的每个环节，看sell side研报，专家演讲和访谈，投研机构发布的文章等等。\n\n平时我也会看一些大师的思考方式来加入自己的判断，比如说peter thiel，巴菲特，芒格，费雪，段永平。\n然后要看这家公司有没有定价权。\n彼得·蒂尔说过，商业世界只有两种公司——有定价权的垄断型公司，和没有定价权的完全竞争型公司。航空公司收入很大，但一百多年来累计利润几乎为零，因为票价完全由竞争决定。谷歌可以涨广告价，客户没有选择。定价权才是利润真正的来源。\n护城河决定定价权能不能持续。专有技术、网络效应、规模经济、品牌——能堆叠越多越好。\n段永平选股看三件事：Right Business、Right People、Right Price。好生意、好管理层、合理价格，三个条件同时满足才值得重仓。\n财报里最值得关注的几个数字：毛利率超过40%说明有定价权，净利率超过20%说明真实盈利能力强，现金大于负债说明财务健康，留存收益持续增长说明护城河真实存在，CapEx占净利润低于25%说明是轻资产好生意。\n芒格看财报不只看数字，他更在意护城河是在扩张还是在收缩，以及管理层分配资本的方式。他有一个反转思维：与其问这家公司为什么能成功，不如先问什么情况下它会失败。找不到失败的理由，才是真正的好公司。\n买股票买的是未来现金流的折现。蒂尔做PayPal估值时发现，公司约75%的价值来自未来10年以上的预期现金流。护城河决定现金流的持续性，定价权决定现金流的质量，管理层决定现金流怎么被分配等等。\n\n第二层：技术面\n基本面告诉你买什么，技术面告诉你什么时候买。\n我主要看几件事：\n1. 趋势方向。Higher high higher low是多头结构，反之是空头结构。趋势没有改变之前，不要逆势。\n2. 关键支撑和阻力。前高、前低、均线密集区，这些是主力筹码集中的地方，突破或者跌穿都有意义。\n3. 均线结构。5日、20日、50日、200日线的排列方式，反映短中长期的多空力量对比。多头排列是5日在20日上方，20日在50日上方，50日在200日上方，方向一致向上。\n4. 成交量。放量突破才有效，缩量突破要小心。真正的主力进场一定会留下成交量的痕迹。\n技术面是用来确认的。价格已经在说话，你只需要听懂它在说什么。\n\n第三层：消息面\n消息面是催化剂。\n同样的基本面和技术面，有催化剂的时候走得更快，没有催化剂的时候可能横很久。\n我关注几类消息：\n1. 财报和业绩指引。超预期的财报能打开新的估值空间，不及预期会直接摧毁技术面。财报前后是最容易出现大波动的时间窗口。\n2. 产业链的重要事件。大客户签约、行业政策转向、竞争格局变化，这些往往是股价重新定价的起点。\n3. 宏观层面的关键数据。PCE、CPI、非农、美联储会议，这些直接影响资金的风险偏好和估值的分母端。利率上升压缩高估值成长股，利率下降则相反。\n4. 地缘政治和突发事件。油价、美债收益率和地缘风险直接挂钩，消息面对这些资产的影响最快最直接。\n消息面是用来判断当前市场的主要矛盾是什么，以及市场是否已经提前定价。\n\n第四层：情绪面\n情绪面是最容易被忽视、但往往最有用的一层。\n我主要看两个指标：\n1. AAII散户情绪调查。看多和看空的比例告诉你市场的情绪结构。看空比例极高、看多比例极低的时候，往往是逼空行情的燃料在积累。真正危险的顶部通常是看多比例一边倒到44-45%以上，所有人都在追，没人觉得有风险。现在距离那个位置还很远。\n2. Fear & Greed指数。这个指标反映的是市场的整体贪婪和恐慌程度。极度恐慌区域是买点，极度贪婪区域需要谨慎。但单独看这个数字没有意义，要结合其他维度。\n情绪面的核心逻辑是：行情不在悲观中结束，也不在恐慌中结束。真正的风险是所有人都乐观的时候。\n散户越悲观，空头筹码越多，逼空力度越大。这个反直觉的逻辑，往往比任何技术形态都更有预测价值。\n\n第五层：期权结构\n这是很多人没有在看的一层，但它往往是最聪明的钱在说话。\n我主要关注几件事：\n1. Gamma敞口分布。主力筹码堆积在哪个行权价，那个位置就是价格磁铁。正Gamma区间里做市商会逢跌买逢高卖，自然压制波动顺势推高。负Gamma区间里做市商会追涨杀跌，波动会放大。\n2. 大单异动。期权市场里出现的大额单笔成交，尤其是远月的Call或Put，往往是机构在做方向性押注。花几百万买远月Call的人，通常知道一些别人不知道的事。这类信号不是100%准确，但值得关注。\n3. Put/Call比率。这个反映市场整体的对冲需求，极低的时候说明市场在裸奔没有保护，极高的时候说明恐慌情绪过度。\n期权结构是用来理解主力资金的意图和市场的潜在路径。\n\n五个维度怎么用\n这五层不是独立的，要放在一起看。\n最理想的买点是：基本面扎实、技术面出现突破或者回踩支撑、有催化剂、情绪面偏悲观、期权结构偏多。五个维度共振，信号最强。\n如果只有一两个维度支持，仓位要轻。如果多个维度同时发出警告，要么减仓要么出场。\n没有任何一个维度是万能的。基本面好的公司短期也可以大跌，技术面突破也可以假破，消息面也可以被市场提前定价。\n但五个维度放在一起，犯错的概率会小很多。\n\n总结\n分析市场和个股是在不确定性里找到概率更高的方向，然后用仓位管理控制风险。\n看得越全面，判断越立体，胜率才越高。\n\n大家还有什么好的分析方式，欢迎在评论区里讨论。我也还有太多需要学习的地方，虚心请教。\n\n#投资框架 #选股方法 #技术面 #基本面 #期权 #情绪面 #美股 #巴菲特 #芒格 #彼得蒂尔 #段永平",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "cpi"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "insane_analyst",
+      "name": "Irrational Analysis",
+      "category": "analyst",
+      "url": "https://x.com/insane_analyst/status/2059504592472453384",
+      "created_at": "Wed May 27 05:18:53 +0000 2026",
+      "text": "Bro do you even book value?\n\nHBM post in progress. To the retards who think I am bearish memory, do you think semis world want X GB of capacity at 80% gross margins or 3X GB of capacity at 60% GM?\n\nEveryone wins in second scenario. HBM is a mistake and you all too retarded. https://t.co/C4NkStImtw",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "hbm"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "labubu_trader",
+      "name": "3X Long Labubu",
+      "category": "individual",
+      "url": "https://x.com/labubu_trader/status/2059323261276782986",
+      "created_at": "Tue May 26 17:18:20 +0000 2026",
+      "text": "$CBRS ...",
+      "signal": {
+        "cashtags": [
+          "CBRS"
+        ],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "labubu_trader",
+      "name": "3X Long Labubu",
+      "category": "individual",
+      "url": "https://x.com/labubu_trader/status/2059314334543810972",
+      "created_at": "Tue May 26 16:42:52 +0000 2026",
+      "text": "This table from MS pumped so much PCB/MLCC all of a sudden since the last two weeks.\n\nMy MLCC picks prefers the lowest P/B names, as I think the ones that can win the MLCC shortage the most should be the ones with pretty decent capex already invested. https://t.co/QuHDdxfFSI",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "capex"
+        ],
+        "score": 2
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ShanghaoJin",
+      "name": "Herman Jin",
+      "category": "macro",
+      "url": "https://x.com/ShanghaoJin/status/2059496986538377691",
+      "created_at": "Wed May 27 04:48:39 +0000 2026",
+      "text": "NAND + MLC(40-50%)",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [
+          "nand"
+        ],
+        "score": 1
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2059540607971041735",
+      "created_at": "Wed May 27 07:42:00 +0000 2026",
+      "text": "https://t.co/V0Lpjiaamg",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2059538227825139871",
+      "created_at": "Wed May 27 07:32:32 +0000 2026",
+      "text": "https://t.co/KrizWgJymm",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "jukan05",
+      "name": "Jukan",
+      "category": "macro",
+      "url": "https://x.com/jukan05/status/2059498537914937493",
+      "created_at": "Wed May 27 04:54:49 +0000 2026",
+      "text": "https://t.co/gxf6c0rQgS",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2059487435797700794",
+      "created_at": "Wed May 27 04:10:42 +0000 2026",
+      "text": "Infineon just issued its second price-increase notice in three months (effective July 1, following the April 1 round), two consecutive hikes signal the power semi upcycle is real.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2059445545366888917",
+      "created_at": "Wed May 27 01:24:15 +0000 2026",
+      "text": "Let’s make it 10x. https://t.co/wAHXWeyqVZ",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2059273719873503647",
+      "created_at": "Tue May 26 14:01:28 +0000 2026",
+      "text": "Power semis. LFG.",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2058942164827251144",
+      "created_at": "Mon May 25 16:04:00 +0000 2026",
+      "text": "先进半导体往3D方向走已经是不可避免的大趋势，无论国内外；所以，国内外的先进封装设备商和耗材提供商都是超级受益的。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "LinQingV",
+      "name": "Lin Qing",
+      "category": "macro",
+      "url": "https://x.com/LinQingV/status/2058937992065261640",
+      "created_at": "Mon May 25 15:47:25 +0000 2026",
+      "text": "晚上回家仔细看了下华为何庭波的这篇论文，受益匪浅。个人觉得，华为可能只是提前走了所有Fab迟早都要走的路，反而可能会积累了一定的优势。\n\n原因是，High-NA EUV最早2029到2030年才可能被行业大规模采用，能不能上还取决于TSMC在A10节点的导入决策。景深变浅，视场宽度减半意味着必须stitching，金属氧化物光刻胶尚未成熟，单台设备4亿美元，经济性和工程成熟度都存在很大不确定性。从现在到2029年，中间三四年pitch缩不动，整个行业只能靠3D结构和先进封装来承接算力需求的增长。\n\n华为提出的逻辑折叠在麒麟2026上实测密度提升55%、能效提升41%，SRAM工作频率提升超过40%，意味着cache访问延迟大幅缩短，直接拉高CPU的有效IPC。秋季新麒麟芯片将完整采用这套架构。能效和SRAM频率的提升都来自同一个原因，折叠之后线长缩短，RC寄生降低，同样的drive current在更小的电容上建立信号更快，功耗也更低。六年时间量产381款芯片，积累了从EDA工具链定制、混合键合工艺参数到smart redundancy良率管理的全套工程经验。尤其是die boundary透明化这一块，华为把bonding pitch做到1.5μm，gear ratio接近1，让Place&Route工具把上下两层当作连续布局空间做全局优化，这套能力现有商业EDA根本不支持，大概率是华为内部深度定制的结果。等其他Fab被迫大规模转向3D封装集成路线的时候，华为已经积累了不小的优势。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2059553358508425502",
+      "created_at": "Wed May 27 08:32:39 +0000 2026",
+      "text": "LMAO https://t.co/9B2MLSf9vn",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2059552302332277165",
+      "created_at": "Wed May 27 08:28:28 +0000 2026",
+      "text": "RT @ContrarianCurse: This is an organizational issue imo. Like of course if you give unlimited tokens to SWEs they are going to get off on…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2059543146602901673",
+      "created_at": "Wed May 27 07:52:05 +0000 2026",
+      "text": "\"2um wire resolution\"\nPanel level packaging is the next frontier\nWatch this space closely anon",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2059520834679767213",
+      "created_at": "Wed May 27 06:23:25 +0000 2026",
+      "text": "The returns are much higher than investing in a shady Anthropic/OpenAI SPV",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "zephyr_z9",
+      "name": "Zephyr",
+      "category": "macro",
+      "url": "https://x.com/zephyr_z9/status/2059509719220588763",
+      "created_at": "Wed May 27 05:39:15 +0000 2026",
+      "text": "Finally it 10xed\nThank You Zhipu bros https://t.co/pM90tpKKI8",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "aleabitoreddit",
+      "name": "Serenity",
+      "category": "macro",
+      "url": "https://x.com/aleabitoreddit/status/2059532571839729902",
+      "created_at": "",
+      "text": "",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2059433093992513730",
+      "created_at": "Wed May 27 00:34:46 +0000 2026",
+      "text": "RT @ecommerceshares: One of the reasons for the current rally is that there are many non-tech-savvy fund and asset managers sitting on tril…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2059257557001339376",
+      "created_at": "Tue May 26 12:57:15 +0000 2026",
+      "text": "Had a dinner with the legend himself \n@TBU12345678\n\nNice chat, but I'm impressed by the fact that he just ate a salad for dinner meanwhile I am being like a fucking fatass lol  \n\nAnyways....always good to catch up with investor/industry friends in person lol...  \n\nFeel free to reach out - will be in Taiwan next week...(I am normally in Seoul lol",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2059062545860927985",
+      "created_at": "Tue May 26 00:02:21 +0000 2026",
+      "text": "https://t.co/vzzScFtZji https://t.co/YGQwNLOUMR",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2058571750137577798",
+      "created_at": "Sun May 24 15:32:06 +0000 2026",
+      "text": "RT @nvidia: It's not a trip to Taipei without a night market stop. 🍧📸🤳 https://t.co/Wl5cC3D16d",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "rwang07",
+      "name": "R. Wang",
+      "category": "macro",
+      "url": "https://x.com/rwang07/status/2058352442509799516",
+      "created_at": "Sun May 24 01:00:39 +0000 2026",
+      "text": "RT @SemiAnalysis_: FACT ALERT 🚨 : In modern agentic coding, 42% of the time is spent on CPU doing tool use such as editing files, running B…",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "sssjeffpu",
+      "name": "Jeff Pu",
+      "category": "macro",
+      "url": "https://x.com/sssjeffpu/status/2057825925153362103",
+      "created_at": "Fri May 22 14:08:27 +0000 2026",
+      "text": "https://t.co/R2NBGfoZbM",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "octopusycc",
+      "name": "大老师",
+      "category": "macro",
+      "url": "https://x.com/octopusycc/status/2059495575213736034",
+      "created_at": "Wed May 27 04:43:03 +0000 2026",
+      "text": "被好几个朋友痛说一顿，打算开收费群了 \n年费199刀（比人类智慧精华ChatGPT便宜1美金）\n\n支持未成年退款 你们怎么看？",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "octopusycc",
+      "name": "大老师",
+      "category": "macro",
+      "url": "https://x.com/octopusycc/status/2059488417952759980",
+      "created_at": "Wed May 27 04:14:36 +0000 2026",
+      "text": "anthropic正在开启新一轮融资（最新消息）\n估值9000亿美金\n\n市场目前挤破头的抢额度，竞争极其激烈\n顶级家族和老钱被挡在外面",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "octopusycc",
+      "name": "大老师",
+      "category": "macro",
+      "url": "https://x.com/octopusycc/status/2059342369238253616",
+      "created_at": "Tue May 26 18:34:16 +0000 2026",
+      "text": "好的传奇喊单王",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "octopusycc",
+      "name": "大老师",
+      "category": "macro",
+      "url": "https://x.com/octopusycc/status/2059335856746528815",
+      "created_at": "Tue May 26 18:08:23 +0000 2026",
+      "text": "还是很负责任的说一句，拉黑所有让你主做空美股的人，这些都是傻逼，大傻逼，老鼠人。\n\n都是阴暗潮湿角落里爬行的蛆虫。",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ShanghaoJin",
+      "name": "Herman Jin",
+      "category": "macro",
+      "url": "https://x.com/ShanghaoJin/status/2059534351172526209",
+      "created_at": "Wed May 27 07:17:08 +0000 2026",
+      "text": "是错觉吗？\n\n感觉中国模型实际用起来也没比失智的Opus差多少\n\n这轮其实FOMO的是Anthropic，此时OAI口碑营收必须迅速填补才行….\n\n不然我就去炒minmax了",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ShanghaoJin",
+      "name": "Herman Jin",
+      "category": "macro",
+      "url": "https://x.com/ShanghaoJin/status/2059533447576912374",
+      "created_at": "Wed May 27 07:13:32 +0000 2026",
+      "text": "RT @ShanghaoJin: 期待！牛啊～～～\n\n亦有能人！",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ShanghaoJin",
+      "name": "Herman Jin",
+      "category": "macro",
+      "url": "https://x.com/ShanghaoJin/status/2059483361857663336",
+      "created_at": "Wed May 27 03:54:31 +0000 2026",
+      "text": "华强北，你们想上天吗！\n\n牛逼～～～",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    },
+    {
+      "source": "x",
+      "handle": "ShanghaoJin",
+      "name": "Herman Jin",
+      "category": "macro",
+      "url": "https://x.com/ShanghaoJin/status/2059483630393823674",
+      "created_at": "Wed May 27 03:55:35 +0000 2026",
+      "text": "3-4.5 RMB? WTF",
+      "signal": {
+        "cashtags": [],
+        "naked_tickers": [],
+        "actions": [],
+        "score": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "handle": "AnnaEconomist",
+  "fetched_at": "2026-05-27T08:47:16+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2057485250918322564",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @SaraEisen: Pretty profound for an ipo filing: \n“For the entirety of its existence, human civilization has lived on a single celestial b…",
+      "likes": 0,
+      "retweets": 944,
+      "replies": 0,
+      "views": 3,
+      "is_retweet": true,
+      "created_at": "Thu May 21 15:34:44 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2057485250918322564",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2056980645667074162",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @ChHouseBooks: Here are 50 books every child should read before age 12.\n\nhttps://t.co/SnzWUfMeGm",
+      "likes": 0,
+      "retweets": 196,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Wed May 20 06:09:37 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2056980645667074162",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2055137217148841990",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Get all the major decision makers in one room, get things moving faster. This is one important US-China diplomacy event.",
+      "likes": 59,
+      "retweets": 5,
+      "replies": 6,
+      "views": 18207,
+      "is_retweet": false,
+      "created_at": "Fri May 15 04:04:29 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2055137217148841990",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2054886630461251736",
+        "author": "DinaPowellMcC",
+        "name": "Dina Powell McCormick",
+        "text": "Honored to join President Trump and the U.S. business delegation in China this week. Proud to represent @Meta and American technology leadership! https://t.co/cIVay6vbxq",
+        "created_at": "Thu May 14 11:28:45 +0000 2026",
+        "url": "https://x.com/DinaPowellMcC/status/2054886630461251736",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HIRsf6cWkAAOL7t.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2055110816270065946",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @PapiTrumpo: AN INTROVERT'S DREAM!!!🤣🤣🤣 https://t.co/L7lgjthSIt",
+      "likes": 0,
+      "retweets": 2423,
+      "replies": 0,
+      "views": 11,
+      "is_retweet": true,
+      "created_at": "Fri May 15 02:19:35 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2055110816270065946",
+      "has_media": true,
+      "media_urls": [
+        "https://video.twimg.com/amplify_video/2055098541480005632/vid/avc1/480x270/7QddUoJbh9Da_eml.mp4?tag=27"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2055099751163478484",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @DiaperDiplomacy: 🇺🇸🇨🇳 https://t.co/giEq8vaohg",
+      "likes": 0,
+      "retweets": 914,
+      "replies": 0,
+      "views": 8,
+      "is_retweet": true,
+      "created_at": "Fri May 15 01:35:37 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2055099751163478484",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HITejHCWkAACewE.jpg",
+        "https://pbs.twimg.com/media/HITejG_WIAABynn.jpg",
+        "https://pbs.twimg.com/media/HITejHBX0AAMfyc.jpg",
+        "https://pbs.twimg.com/media/HITejHaWEAEinKT.jpg"
+      ],
+      "quoted_tweet": null
+    }
+  ]
+}

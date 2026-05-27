@@ -1,0 +1,128 @@
+{
+  "handle": "LinQingV",
+  "fetched_at": "2026-05-27T08:48:06+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059487435797700794",
+      "author": "LinQingV",
+      "name": "Macro_Lin ｜ 市场观察员",
+      "text": "Infineon just issued its second price-increase notice in three months (effective July 1, following the April 1 round), two consecutive hikes signal the power semi upcycle is real.",
+      "likes": 46,
+      "retweets": 8,
+      "replies": 16,
+      "views": 16767,
+      "is_retweet": false,
+      "created_at": "Wed May 27 04:10:42 +0000 2026",
+      "url": "https://x.com/LinQingV/status/2059487435797700794",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059485287399727300",
+        "author": "dmjk001",
+        "name": "每日快讯",
+        "text": "【兴证电子】英飞凌开启第二轮调价，AI需求旺盛，建议关注功率板块\n\n#更新：英飞凌5月26号发布第二轮涨价函，上轮调价是二月发布涨价函，4.1落地，本轮5.26发布涨价函，7.1落地，两轮涨价表示功率行业需求旺盛，行业上行周期已至。 https://t.co/b3khL9uhPW",
+        "created_at": "Wed May 27 04:02:10 +0000 2026",
+        "url": "https://x.com/dmjk001/status/2059485287399727300",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJTC8mjbgAAJyvc.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059445545366888917",
+      "author": "LinQingV",
+      "name": "Macro_Lin ｜ 市场观察员",
+      "text": "Let’s make it 10x. https://t.co/wAHXWeyqVZ",
+      "likes": 72,
+      "retweets": 6,
+      "replies": 25,
+      "views": 22375,
+      "is_retweet": false,
+      "created_at": "Wed May 27 01:24:15 +0000 2026",
+      "url": "https://x.com/LinQingV/status/2059445545366888917",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJSey-_aMAA-o3o.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2058601827827143160",
+        "author": "LinQingV",
+        "name": "Macro_Lin ｜ 市场观察员",
+        "text": "NVIDIA从GB300开始把超级电容集成进供电架构。每个NVL72机柜的超级电容用量在300颗量级，配合5个BBU模组。储能元器件从\"可选件\"变成了\"系统级组件\"，在供电链里的权重正在接近HBM。\n\n全球能量产AI数据中心用混合超级电容（HSC）的厂商，目前只有日本Musashi一家。它的HSC方案是正极用活性炭（EDLC结构），负极用锂掺杂石墨（锂电池结构），通过专有的预掺锂工艺把两种储能机制融合在一颗电芯里。3.8V工作电压，秒级充放电，百万次循环寿命，正极没有金属氧化物所以不会热失控。Flex（伟创力）作为系统集成方把Musashi的HSC封装成CESS模组，从2025年上半年开始量产交付。整条链路的核心元器件只有一个来源。\n\n供需缺口非常明显。供应链预估GB300单柜用量300颗量级，郭明錤提示过这个数字可能下调，因为机柜内空间有限，NVIDIA仍在考虑不同规格的储能电容方案。但即使打个折，按GB300的机柜出货预期推算，2026年仅这一个平台的需求也在千万颗量级。Musashi 2024年产能20万颗，2025年Q1扩到150万颗，2026年Q3山梨县新工厂投产后到650万颗。产能和需求之间的缺口肉眼可见。\n\nRubin平台单柜用量预计进一步增加，全球需求还会继续放大。Skeleton莱比锡工厂2025年底刚启用，产能爬坡需要时间。国内江海股份在做LIC和EDLC，但直流内阻指标跟Musashi差了接近一个数量级（6.5mΩ vs 0.7mΩ），进入Hyperscaler供应链还需要通过UL认证和客户验证周期。短期内没有第二个Musashi。\n\n800V HVDC架构把整个数据中心供电从54V机柜内配电升级到800V高压直流。现有CESS模组是48V级别设计，新架构下的适配方案、绝缘设计、安全认证都需要重新验证。这个架构迁移窗口叠加Musashi的产能爬坡节奏，2026-2027年AI服务器供应链里，超级电容这个环节的供给弹性，可能会成为类似2023年CoWoS那样的结构性约束。\n\n$7220.T",
+        "created_at": "Sun May 24 17:31:37 +0000 2026",
+        "url": "https://x.com/LinQingV/status/2058601827827143160",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJGfT9laoAAItJJ.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059273719873503647",
+      "author": "LinQingV",
+      "name": "Macro_Lin ｜ 市场观察员",
+      "text": "Power semis. LFG.",
+      "likes": 74,
+      "retweets": 4,
+      "replies": 28,
+      "views": 31553,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:01:28 +0000 2026",
+      "url": "https://x.com/LinQingV/status/2059273719873503647",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059253624249696658",
+        "author": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "text": "Inside the 800VDC Revolution – Part 1\nFour-Phase 800VDC Transition,\nPower Rack Economics, SST,\nEquipment Content/MW Build,\nSupplier Implications\n\nhttps://t.co/zVsiXtNldk",
+        "created_at": "Tue May 26 12:41:37 +0000 2026",
+        "url": "https://x.com/SemiAnalysis_/status/2059253624249696658",
+        "has_media": false,
+        "media_urls": [],
+        "card": {
+          "name": "summary_large_image",
+          "title": "Inside the 800VDC Revolution – Part 1",
+          "description": "Four-Phase 800VDC Transition, Power Rack Economics, SST, Equipment Content/MW Build, Supplier Implications",
+          "image_url": "https://pbs.twimg.com/card_img/2059186470469115905/WRqkUFuU?format=jpg&name=600x600",
+          "url": "https://newsletter.semianalysis.com/p/inside-the-800vdc-revolution-part",
+          "domain": "newsletter.semianalysis.com"
+        }
+      }
+    },
+    {
+      "id": "2058942164827251144",
+      "author": "LinQingV",
+      "name": "Macro_Lin ｜ 市场观察员",
+      "text": "先进半导体往3D方向走已经是不可避免的大趋势，无论国内外；所以，国内外的先进封装设备商和耗材提供商都是超级受益的。",
+      "likes": 178,
+      "retweets": 13,
+      "replies": 66,
+      "views": 47074,
+      "is_retweet": false,
+      "created_at": "Mon May 25 16:04:00 +0000 2026",
+      "url": "https://x.com/LinQingV/status/2058942164827251144",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058937992065261640",
+      "author": "LinQingV",
+      "name": "Macro_Lin ｜ 市场观察员",
+      "text": "晚上回家仔细看了下华为何庭波的这篇论文，受益匪浅。个人觉得，华为可能只是提前走了所有Fab迟早都要走的路，反而可能会积累了一定的优势。\n\n原因是，High-NA EUV最早2029到2030年才可能被行业大规模采用，能不能上还取决于TSMC在A10节点的导入决策。景深变浅，视场宽度减半意味着必须stitching，金属氧化物光刻胶尚未成熟，单台设备4亿美元，经济性和工程成熟度都存在很大不确定性。从现在到2029年，中间三四年pitch缩不动，整个行业只能靠3D结构和先进封装来承接算力需求的增长。\n\n华为提出的逻辑折叠在麒麟2026上实测密度提升55%、能效提升41%，SRAM工作频率提升超过40%，意味着cache访问延迟大幅缩短，直接拉高CPU的有效IPC。秋季新麒麟芯片将完整采用这套架构。能效和SRAM频率的提升都来自同一个原因，折叠之后线长缩短，RC寄生降低，同样的drive current在更小的电容上建立信号更快，功耗也更低。六年时间量产381款芯片，积累了从EDA工具链定制、混合键合工艺参数到smart redundancy良率管理的全套工程经验。尤其是die boundary透明化这一块，华为把bonding pitch做到1.5μm，gear ratio接近1，让Place&Route工具把上下两层当作连续布局空间做全局优化，这套能力现有商业EDA根本不支持，大概率是华为内部深度定制的结果。等其他Fab被迫大规模转向3D封装集成路线的时候，华为已经积累了不小的优势。",
+      "likes": 331,
+      "retweets": 37,
+      "replies": 78,
+      "views": 67885,
+      "is_retweet": false,
+      "created_at": "Mon May 25 15:47:25 +0000 2026",
+      "url": "https://x.com/LinQingV/status/2058937992065261640",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    }
+  ]
+}

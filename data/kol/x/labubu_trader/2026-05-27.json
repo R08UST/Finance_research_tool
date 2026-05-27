@@ -1,0 +1,110 @@
+{
+  "handle": "labubu_trader",
+  "fetched_at": "2026-05-27T08:50:05+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059505331580067976",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @jukan05: - China's largest passive component maker, Fenghua Advanced Technology, has suspended order intake across all 0402/0603-size c…",
+      "likes": 0,
+      "retweets": 21,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Wed May 27 05:21:49 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059505331580067976",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059489952195596442",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @jukan05: Just in: Infineon announces price hikes for power semiconductors. https://t.co/ghwP0lV4TL",
+      "likes": 0,
+      "retweets": 60,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Wed May 27 04:20:42 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059489952195596442",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTDTLBaUAAIGAO.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059453828513341559",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @damnang2: NVIDIA’s 800V partner list is not just a supplier list.\n\nThis article breaks down:\nwhich companies control each stage of the…",
+      "likes": 0,
+      "retweets": 23,
+      "replies": 0,
+      "views": 2,
+      "is_retweet": true,
+      "created_at": "Wed May 27 01:57:10 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059453828513341559",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059323261276782986",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "$CBRS ...",
+      "likes": 38,
+      "retweets": 0,
+      "replies": 8,
+      "views": 23215,
+      "is_retweet": false,
+      "created_at": "Tue May 26 17:18:20 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059323261276782986",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059295225345126495",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "@nft_hu I will wait for straits to open first,\nTheir holders are mostly from UAE, and now they need money 😄",
+        "created_at": "Tue May 26 15:26:56 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2059295225345126495",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059314334543810972",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "This table from MS pumped so much PCB/MLCC all of a sudden since the last two weeks.\n\nMy MLCC picks prefers the lowest P/B names, as I think the ones that can win the MLCC shortage the most should be the ones with pretty decent capex already invested. https://t.co/QuHDdxfFSI",
+      "likes": 84,
+      "retweets": 6,
+      "replies": 2,
+      "views": 25811,
+      "is_retweet": false,
+      "created_at": "Tue May 26 16:42:52 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059314334543810972",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQneSQakAIsnSJ.jpg",
+        "https://pbs.twimg.com/media/HJQneSPakAIegsE.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059310607007125764",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "I was in VSH in Jan/Feb to play the MLCC shortage, but there was not much movement.\n\nAll MLCC names globally actually started to surge in late April/early May.\n\nA great lesson to me is that entering too early before the market moves won’t give much profit.\n\nPatiently monitoring and waiting for momentum in these names would be most capital efficient.",
+        "created_at": "Tue May 26 16:28:03 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2059310607007125764",
+        "has_media": false,
+        "media_urls": []
+      }
+    }
+  ]
+}

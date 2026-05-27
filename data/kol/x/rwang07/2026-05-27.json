@@ -1,0 +1,92 @@
+{
+  "handle": "rwang07",
+  "fetched_at": "2026-05-27T08:48:28+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059433093992513730",
+      "author": "rwang07",
+      "name": "Ray Wang",
+      "text": "RT @ecommerceshares: One of the reasons for the current rally is that there are many non-tech-savvy fund and asset managers sitting on tril…",
+      "likes": 0,
+      "retweets": 66,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Wed May 27 00:34:46 +0000 2026",
+      "url": "https://x.com/rwang07/status/2059433093992513730",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059257557001339376",
+      "author": "rwang07",
+      "name": "Ray Wang",
+      "text": "Had a dinner with the legend himself \n@TBU12345678\n\nNice chat, but I'm impressed by the fact that he just ate a salad for dinner meanwhile I am being like a fucking fatass lol  \n\nAnyways....always good to catch up with investor/industry friends in person lol...  \n\nFeel free to reach out - will be in Taiwan next week...(I am normally in Seoul lol",
+      "likes": 68,
+      "retweets": 2,
+      "replies": 1,
+      "views": 15741,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:57:15 +0000 2026",
+      "url": "https://x.com/rwang07/status/2059257557001339376",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059062545860927985",
+      "author": "rwang07",
+      "name": "Ray Wang",
+      "text": "https://t.co/vzzScFtZji https://t.co/YGQwNLOUMR",
+      "likes": 40,
+      "retweets": 3,
+      "replies": 3,
+      "views": 14649,
+      "is_retweet": false,
+      "created_at": "Tue May 26 00:02:21 +0000 2026",
+      "url": "https://x.com/rwang07/status/2059062545860927985",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJNCdcoa8AEDIhP.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058571750137577798",
+      "author": "rwang07",
+      "name": "Ray Wang",
+      "text": "RT @nvidia: It's not a trip to Taipei without a night market stop. 🍧📸🤳 https://t.co/Wl5cC3D16d",
+      "likes": 0,
+      "retweets": 2371,
+      "replies": 0,
+      "views": 14,
+      "is_retweet": true,
+      "created_at": "Sun May 24 15:32:06 +0000 2026",
+      "url": "https://x.com/rwang07/status/2058571750137577798",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJF9hRxa4AEGZyM.jpg",
+        "https://video.twimg.com/amplify_video/2058564515437129728/vid/avc1/320x568/RdECt5r3CugTcuCR.mp4?tag=27"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058352442509799516",
+      "author": "rwang07",
+      "name": "Ray Wang",
+      "text": "RT @SemiAnalysis_: FACT ALERT 🚨 : In modern agentic coding, 42% of the time is spent on CPU doing tool use such as editing files, running B…",
+      "likes": 0,
+      "retweets": 85,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Sun May 24 01:00:39 +0000 2026",
+      "url": "https://x.com/rwang07/status/2058352442509799516",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    }
+  ]
+}

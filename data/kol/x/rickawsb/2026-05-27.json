@@ -1,0 +1,107 @@
+{
+  "handle": "rickawsb",
+  "fetched_at": "2026-05-27T08:47:24+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059475562612117568",
+      "author": "rickawsb",
+      "name": "rick awsb ($people, $people)",
+      "text": "麦田老师能在暴涨30%的amd上做空赚钱，这种过人的能力岂是你们这些有一点点消息的专家能比的？ 🤣",
+      "likes": 11,
+      "retweets": 0,
+      "replies": 2,
+      "views": 7418,
+      "is_retweet": false,
+      "created_at": "Wed May 27 03:23:31 +0000 2026",
+      "url": "https://x.com/rickawsb/status/2059475562612117568",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059438921784893476",
+        "author": "ShanghaoJin",
+        "name": "Herman Jin",
+        "text": "麦田老师您还好么？估计您买了些其他option早就赚回来了\n\n不要无脑跟我作对手盘，我肯定知道点啥的\n\nAMD都check多少渠道花了多少时间了",
+        "created_at": "Wed May 27 00:57:56 +0000 2026",
+        "url": "https://x.com/ShanghaoJin/status/2059438921784893476",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059402137671791076",
+      "author": "rickawsb",
+      "name": "rick awsb ($people, $people)",
+      "text": "不光存储，还有芯片，pcb，电容。。。\n\n不光电脑，还有消费电子，电动车，家电。。。",
+      "likes": 17,
+      "retweets": 1,
+      "replies": 4,
+      "views": 8647,
+      "is_retweet": false,
+      "created_at": "Tue May 26 22:31:46 +0000 2026",
+      "url": "https://x.com/rickawsb/status/2059402137671791076",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059298893347860824",
+        "author": "python_xxt",
+        "name": "Robinson · 鲁棒逊",
+        "text": "基于美光这个走势，有换电脑需求的小伙伴，建议趁早行动，预计3年内都会是高价周期…\n\n摩尔定律的棺材板…… https://t.co/GJDomDrTgA",
+        "created_at": "Tue May 26 15:41:30 +0000 2026",
+        "url": "https://x.com/python_xxt/status/2059298893347860824",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJQZbhyaUAAan9i.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059386985245278267",
+      "author": "rickawsb",
+      "name": "rick awsb ($people, $people)",
+      "text": "RT @RYANHINGSHING: 往死里炒power semi &amp; MLCCs😁\n\n挑了一只P/B低，产能扩张快、电容、电压、ESL、可靠性高的MLCC股🤔\n\n谢谢大家",
+      "likes": 0,
+      "retweets": 11,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Tue May 26 21:31:33 +0000 2026",
+      "url": "https://x.com/rickawsb/status/2059386985245278267",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059207226586493080",
+      "author": "rickawsb",
+      "name": "rick awsb ($people, $people)",
+      "text": "RT @QihongF44102: 越来越觉得这轮 MLCC 周期，\n大概率会比 2017-2018 更大。\n因为需求逻辑已经彻底变了。\n\n上一轮，\n核心还是智能手机升级。\n\n而这一轮，\nMLCC 同时绑定了：\n• AI 服务器\n• 新能源汽车\n• AI 终端化\n\n本质上是整个…",
+      "likes": 0,
+      "retweets": 51,
+      "replies": 0,
+      "views": 2,
+      "is_retweet": true,
+      "created_at": "Tue May 26 09:37:15 +0000 2026",
+      "url": "https://x.com/rickawsb/status/2059207226586493080",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059178134696845760",
+      "author": "rickawsb",
+      "name": "rick awsb ($people, $people)",
+      "text": "RT @fi56622380: 华为τ scaling定律营销策略，无非是more than moore的广义摩尔定律的另一种说法而已\n\n作为芯片架构师，我更感兴趣的，还是芯片密度提升，ppt上41%能耗提升和12.7%性能提升，到底是怎么实现的\n\n看完了论文，感觉华为这次创新…",
+      "likes": 0,
+      "retweets": 473,
+      "replies": 0,
+      "views": 4,
+      "is_retweet": true,
+      "created_at": "Tue May 26 07:41:39 +0000 2026",
+      "url": "https://x.com/rickawsb/status/2059178134696845760",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    }
+  ]
+}

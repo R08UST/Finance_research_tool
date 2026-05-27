@@ -1,0 +1,103 @@
+{
+  "handle": "3ethtomoon",
+  "fetched_at": "2026-05-27T08:49:20+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2057270647907328001",
+      "author": "3ethtomoon",
+      "name": "0xLeaf🍃",
+      "text": "拿了三个月的仓位倒在黎明前了 再拉拉快卖飞3m了🫤都是命了",
+      "likes": 112,
+      "retweets": 0,
+      "replies": 51,
+      "views": 64898,
+      "is_retweet": false,
+      "created_at": "Thu May 21 01:21:59 +0000 2026",
+      "url": "https://x.com/3ethtomoon/status/2057270647907328001",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2053585151154884612",
+        "author": "3ethtomoon",
+        "name": "0xLeaf🍃",
+        "text": "清掉所有交易所币圈有关的资产了\n有够烂的市场\n最近一个月大概一直开着10m的合约仓位 玩的太恶心了 累了\n换个市场玩了 币圈还是适合小资金翻身 https://t.co/r7gNMYT8LW",
+        "created_at": "Sun May 10 21:17:08 +0000 2026",
+        "url": "https://x.com/3ethtomoon/status/2053585151154884612",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HH_Mzf7bkAAgfIB.jpg",
+          "https://pbs.twimg.com/media/HH_MzhaawAAnKdV.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2056763598324576316",
+      "author": "3ethtomoon",
+      "name": "0xLeaf🍃",
+      "text": "也不知道把我当指标的老师们赚的有没有我多 哎 https://t.co/P3wm2ef8Yi",
+      "likes": 175,
+      "retweets": 0,
+      "replies": 29,
+      "views": 43886,
+      "is_retweet": false,
+      "created_at": "Tue May 19 15:47:09 +0000 2026",
+      "url": "https://x.com/3ethtomoon/status/2056763598324576316",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HIsXeiZWgAE51w5.png"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2055291732775047322",
+      "author": "3ethtomoon",
+      "name": "0xLeaf🍃",
+      "text": "终于等到你~ https://t.co/kvquNyzg6r",
+      "likes": 72,
+      "retweets": 1,
+      "replies": 10,
+      "views": 53949,
+      "is_retweet": false,
+      "created_at": "Fri May 15 14:18:29 +0000 2026",
+      "url": "https://x.com/3ethtomoon/status/2055291732775047322",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HIXc6hjbQAAWjy6.png"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2055294392890798583",
+      "author": "3ethtomoon",
+      "name": "0xLeaf🍃",
+      "text": "会挂止损 不对劲就会跑",
+      "likes": 7,
+      "retweets": 0,
+      "replies": 2,
+      "views": 10656,
+      "is_retweet": false,
+      "created_at": "Fri May 15 14:29:03 +0000 2026",
+      "url": "https://x.com/3ethtomoon/status/2055294392890798583",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2054558887395934528",
+      "author": "3ethtomoon",
+      "name": "0xLeaf🍃",
+      "text": "清掉仓位了 准备看明天的cbrs\n补个觉 明天见",
+      "likes": 39,
+      "retweets": 0,
+      "replies": 8,
+      "views": 18044,
+      "is_retweet": false,
+      "created_at": "Wed May 13 13:46:25 +0000 2026",
+      "url": "https://x.com/3ethtomoon/status/2054558887395934528",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    }
+  ]
+}

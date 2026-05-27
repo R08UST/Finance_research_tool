@@ -1,0 +1,103 @@
+{
+  "handle": "insane_analyst",
+  "fetched_at": "2026-05-27T08:49:49+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059544229454729264",
+      "author": "insane_analyst",
+      "name": "Irrational Analysis",
+      "text": "RT @proceduralonion: I love search. https://t.co/swGKHrpiJ5",
+      "likes": 0,
+      "retweets": 1,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Wed May 27 07:56:23 +0000 2026",
+      "url": "https://x.com/insane_analyst/status/2059544229454729264",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJT1DAMbEAA4yUg.jpg",
+        "https://pbs.twimg.com/media/HJT1DALakAAbr6c.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059530212472508518",
+      "author": "insane_analyst",
+      "name": "Irrational Analysis",
+      "text": "RT @CostaV02: @insane_analyst I just want memory demand and supply to agree on non refundable LTAs and an end to the habit of shooting each…",
+      "likes": 0,
+      "retweets": 2,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Wed May 27 07:00:41 +0000 2026",
+      "url": "https://x.com/insane_analyst/status/2059530212472508518",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059504592472453384",
+      "author": "insane_analyst",
+      "name": "Irrational Analysis",
+      "text": "Bro do you even book value?\n\nHBM post in progress. To the retards who think I am bearish memory, do you think semis world want X GB of capacity at 80% gross margins or 3X GB of capacity at 60% GM?\n\nEveryone wins in second scenario. HBM is a mistake and you all too retarded. https://t.co/C4NkStImtw",
+      "likes": 80,
+      "retweets": 1,
+      "replies": 9,
+      "views": 7765,
+      "is_retweet": false,
+      "created_at": "Wed May 27 05:18:53 +0000 2026",
+      "url": "https://x.com/insane_analyst/status/2059504592472453384",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTUgxpbcAA5-SG.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059434545087119829",
+      "author": "insane_analyst",
+      "name": "Irrational Analysis",
+      "text": "https://t.co/zyldNzxz14",
+      "likes": 242,
+      "retweets": 5,
+      "replies": 7,
+      "views": 14371,
+      "is_retweet": false,
+      "created_at": "Wed May 27 00:40:32 +0000 2026",
+      "url": "https://x.com/insane_analyst/status/2059434545087119829",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJSUzjlXQAM-SMO.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059379519727751379",
+      "author": "insane_analyst",
+      "name": "Irrational Analysis",
+      "text": "Tapping the sign.",
+      "likes": 144,
+      "retweets": 3,
+      "replies": 9,
+      "views": 26236,
+      "is_retweet": false,
+      "created_at": "Tue May 26 21:01:53 +0000 2026",
+      "url": "https://x.com/insane_analyst/status/2059379519727751379",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2057578933030416474",
+        "author": "insane_analyst",
+        "name": "Irrational Analysis",
+        "text": "If MTK TPU succeeds, SMTC is a 2-4x from here.\n\nIf MTK TPU fails, SMTC is a 1.5-2x from here.\n\nSMTC CTLE can give 4-7 dB SNR gain. ~300G SerDes at PAM6 has 4-5 dB SNR penalty from theory. MTK would need 2-4 dB improvement in design + CPC + SMTC CTLE + good EMIB pkg to make it.",
+        "created_at": "Thu May 21 21:47:00 +0000 2026",
+        "url": "https://x.com/insane_analyst/status/2057578933030416474",
+        "has_media": false,
+        "media_urls": []
+      }
+    }
+  ]
+}

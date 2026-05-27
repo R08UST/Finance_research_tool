@@ -1,0 +1,139 @@
+{
+  "handle": "xiaomustock",
+  "fetched_at": "2026-05-27T08:48:55+00:00",
+  "count": 5,
+  "tweets": [
+    {
+      "id": "2059530763343675444",
+      "author": "xiaomustock",
+      "name": "川沐｜Trumoo🐮",
+      "text": "还在炒币的十有八九是个傻逼，\n\n剩下一个要么狗庄要么诈骗犯",
+      "likes": 277,
+      "retweets": 6,
+      "replies": 66,
+      "views": 34658,
+      "is_retweet": false,
+      "created_at": "Wed May 27 07:02:52 +0000 2026",
+      "url": "https://x.com/xiaomustock/status/2059530763343675444",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059514765160911351",
+      "author": "xiaomustock",
+      "name": "川沐｜Trumoo🐮",
+      "text": "这回没啥信息都在回调，可能这俩天都冲太猛了。\n焦煤血亏5万，割肉了。\n暴涨的过程中别上杠杆，每次回调跌了再对看好的股票搞2x做多etf。\n这样涨跌都很舒服。\n也能拿得住。 https://t.co/4UQJu0oBPh",
+      "likes": 81,
+      "retweets": 1,
+      "replies": 19,
+      "views": 37268,
+      "is_retweet": false,
+      "created_at": "Wed May 27 05:59:18 +0000 2026",
+      "url": "https://x.com/xiaomustock/status/2059514765160911351",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTdwfQWUAIX5qy.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2058920717127676313",
+        "author": "xiaomustock",
+        "name": "川沐｜Trumoo🐮",
+        "text": "山西煤炭爆炸，肯定要集体审查整顿整顿，刚开了几十万焦煤多单。成本1307 https://t.co/DbbuvslX9P",
+        "created_at": "Mon May 25 14:38:46 +0000 2026",
+        "url": "https://x.com/xiaomustock/status/2058920717127676313",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJLBd2zXUAABw11.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059486386781147453",
+      "author": "xiaomustock",
+      "name": "川沐｜Trumoo🐮",
+      "text": "根据这张图下半年英伟达量产的VR200需求的pcb物理成本涨了快三倍。\n今天朋友梭哈了pcb老大港股 #胜宏科技\n我在最后一分钟也梭进去了，本来对胜宏减仓了得，跟着英伟达供应链玩，港股的 #胜宏科技 都被老外买出溢价了，涨价幅度仅次于存储的需求。 https://t.co/pCybaRS0sr",
+      "likes": 177,
+      "retweets": 10,
+      "replies": 12,
+      "views": 88259,
+      "is_retweet": false,
+      "created_at": "Wed May 27 04:06:32 +0000 2026",
+      "url": "https://x.com/xiaomustock/status/2059486386781147453",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTD8eeWEAAQBUg.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2057638758015434891",
+        "author": "xiaomustock",
+        "name": "川沐｜Trumoo🐮",
+        "text": "昨天英伟达财报最重要的一张图，\n英伟达服务器成本增速最快的材料就是记忆体。\n其次是PCB。\n记忆体的成本占比是仅此于gpu。 https://t.co/5gogCtmw3I",
+        "created_at": "Fri May 22 01:44:43 +0000 2026",
+        "url": "https://x.com/xiaomustock/status/2057638758015434891",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HI4ziBqWAAA6LPw.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059483639193166082",
+      "author": "xiaomustock",
+      "name": "川沐｜Trumoo🐮",
+      "text": "诺基亚 $NOK 的首席发展官CDO 这俩天在15.35和15.99美金加仓了自家股票 $NOK \n大a他娘的一涨一堆疯狂减持的。 https://t.co/uqpKtdYI1t",
+      "likes": 188,
+      "retweets": 13,
+      "replies": 14,
+      "views": 63305,
+      "is_retweet": false,
+      "created_at": "Wed May 27 03:55:37 +0000 2026",
+      "url": "https://x.com/xiaomustock/status/2059483639193166082",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJTBctdXkAI68ME.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059359712655642884",
+        "author": "BourbonInsider",
+        "name": "Bourbon Insider Research",
+        "text": "$NOK Chief Development Officer bought 70,000 shares for $1.1M https://t.co/ZRoND7nKdF",
+        "created_at": "Tue May 26 19:43:11 +0000 2026",
+        "url": "https://x.com/BourbonInsider/status/2059359712655642884",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJRP0JKXEAAQsU1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059477480398843942",
+      "author": "xiaomustock",
+      "name": "川沐｜Trumoo🐮",
+      "text": "今年的眼光再去看去年8月份的时候\n120块钱的美光 $MU \n现在AI推理已经超过训练需求成为主导。\n美光 $MU 已然900块钱 https://t.co/l933N59TUS",
+      "likes": 145,
+      "retweets": 1,
+      "replies": 21,
+      "views": 43867,
+      "is_retweet": false,
+      "created_at": "Wed May 27 03:31:09 +0000 2026",
+      "url": "https://x.com/xiaomustock/status/2059477480398843942",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJS714dWgAMQjYE.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "1955998477059809371",
+        "author": "xiaomustock",
+        "name": "川沐｜Trumoo🐮",
+        "text": "$MU 美光极其被低估，ai的推理需求暴涨，美光的存储需求会不断暴增，现在市盈率已经降到20了.\n这是最后一段时间能买到150以下的美光的机会了. https://t.co/CiEewX2DZi",
+        "created_at": "Thu Aug 14 14:22:32 +0000 2025",
+        "url": "https://x.com/xiaomustock/status/1955998477059809371",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/GyUaO9KbcAAP6vt.jpg"
+        ]
+      }
+    }
+  ]
+}
