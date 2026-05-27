@@ -63,10 +63,21 @@ def _filter_by_days(items: List[Dict[str, Any]], days: int) -> List[Dict[str, An
     return out
 
 
-def _try_akshare_notice(symbol: str) -> Optional[Dict[str, Any]]:
-    """Try ``ak.stock_notice_report(symbol=...)`` style endpoints.
+def _try_akshare_notice(symbol: str, days: int = 90) -> Optional[Dict[str, Any]]:
+    """Try akshare per-stock disclosure endpoints with sensible date windows.
 
-    akshare's exact function name has rotated over the years; we try a few.
+    History / gotchas:
+    - ``stock_notice_report`` is NOT a per-stock endpoint despite the name —
+      its ``symbol`` argument is a category label ('全部' / '财务报告' / '资产
+      重组' / etc.), so passing a 6-digit stock code throws KeyError. Removed
+      from the candidate list.
+    - ``stock_zh_a_disclosure_report_cninfo`` accepts a code, but its default
+      ``start_date`` / ``end_date`` are hardcoded to 2023-06-18 → 2023-12-19
+      in akshare. Without explicit dates it silently returns stale/empty
+      data. We now derive the window from ``days``.
+    - ``stock_individual_notice_report`` (东财) takes ``security=<code>`` and
+      returns the richest schema (includes 公告类型). Make it the primary
+      source; fall back to cninfo only if eastmoney is down.
     """
     try:
         import akshare as ak  # type: ignore
@@ -74,10 +85,24 @@ def _try_akshare_notice(symbol: str) -> Optional[Dict[str, Any]]:
         logger.info("akshare unavailable: %s", exc)
         return None
 
+    end_date = datetime.now().strftime("%Y%m%d")
+    start_date = (datetime.now() - timedelta(days=max(days, 1))).strftime("%Y%m%d")
+
     candidates = [
-        ("stock_notice_report", {"symbol": symbol}),
-        ("stock_zh_a_disclosure_report_cninfo", {"symbol": symbol}),
-        ("stock_zh_a_disclosure_relation_cninfo", {"symbol": symbol}),
+        # Eastmoney per-stock notices — preferred (has 公告类型 column).
+        # akshare API: stock_individual_notice_report(security, symbol='全部',
+        # begin_date=None, end_date=None). 'symbol' here is the category filter.
+        (
+            "stock_individual_notice_report",
+            {"security": symbol, "symbol": "全部",
+             "begin_date": start_date, "end_date": end_date},
+        ),
+        # Cninfo fallback — schema lacks 公告类型 but coverage is broad.
+        (
+            "stock_zh_a_disclosure_report_cninfo",
+            {"symbol": symbol, "market": "沪深京",
+             "start_date": start_date, "end_date": end_date},
+        ),
     ]
 
     for fn_name, kwargs in candidates:
@@ -131,7 +156,7 @@ def _handle_get_disclosures(code: str, days: int = 90, limit: int = 30) -> Dict[
     if symbol.upper().startswith(("SH", "SZ")):
         symbol = symbol[2:]
 
-    result = _try_akshare_notice(symbol)
+    result = _try_akshare_notice(symbol, days=days)
     if result is None:
         return {
             "error": (
