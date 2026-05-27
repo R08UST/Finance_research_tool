@@ -1,7 +1,7 @@
 {
   "handle": "AnnaEconomist",
-  "fetched_at": "2026-05-27T08:47:16+00:00",
-  "count": 5,
+  "fetched_at": "2026-05-27T09:06:01+00:00",
+  "count": 20,
   "tweets": [
     {
       "id": "2057485250918322564",
@@ -43,7 +43,7 @@
       "likes": 59,
       "retweets": 5,
       "replies": 6,
-      "views": 18207,
+      "views": 18208,
       "is_retweet": false,
       "created_at": "Fri May 15 04:04:29 +0000 2026",
       "url": "https://x.com/AnnaEconomist/status/2055137217148841990",
@@ -99,6 +99,313 @@
         "https://pbs.twimg.com/media/HITejHBX0AAMfyc.jpg",
         "https://pbs.twimg.com/media/HITejHaWEAEinKT.jpg"
       ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2054788286741123128",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Wow https://t.co/9IaS5Y6FI0",
+      "likes": 230,
+      "retweets": 11,
+      "replies": 27,
+      "views": 41304,
+      "is_retweet": false,
+      "created_at": "Thu May 14 04:57:58 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2054788286741123128",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HIQTDoQWoAAVgVN.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2054787381748781551",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "This is big",
+      "likes": 72,
+      "retweets": 5,
+      "replies": 7,
+      "views": 20366,
+      "is_retweet": false,
+      "created_at": "Thu May 14 04:54:22 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2054787381748781551",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2054216905360019837",
+        "author": "PpollingNumbers",
+        "name": "Political Polls",
+        "text": "New - Senate poll - Michigan \n\n🔴 Rogers 45%\n🔵 El-Sayed 40%\n\n🔴 Rogers 43%\n🔵 Mcmorrow 41%\n\n🔴 Rogers 44%\n🔵 Stevens 42%\n\nGlengariff #C - LV - 5/1 https://t.co/1AblSKuuPP",
+        "created_at": "Tue May 12 15:07:30 +0000 2026",
+        "url": "https://x.com/PpollingNumbers/status/2054216905360019837",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HIILY9qXcAI6asJ.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2054757738379374837",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Mississippi a bright spot. Clearly they are doing something that the rest of America is not doing.",
+      "likes": 79,
+      "retweets": 8,
+      "replies": 17,
+      "views": 28697,
+      "is_retweet": false,
+      "created_at": "Thu May 14 02:56:35 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2054757738379374837",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2054671915009311044",
+        "author": "AFpost",
+        "name": "AF Post",
+        "text": "New Stanford University data indicates that reading scores have fallen sharply across nearly the entire United States over the past decade.\n\nResearchers have linked the decline in part to the rise of EdTech-driven curricula and the lingering effects of pandemic-era education policies.\n\nFollow: @AFpost",
+        "created_at": "Wed May 13 21:15:33 +0000 2026",
+        "url": "https://x.com/AFpost/status/2054671915009311044",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HIOpN47awAAE5pF.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2054744311523086799",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Everytime I read Arthur Burns' \"Anguish of Central Banking\" I find another terrifying new parallel to today/last few years.\n\nLet's hope AI will do its deflationary thing, otherwise it's already probably too late. https://t.co/luXy9D5k0o",
+      "likes": 195,
+      "retweets": 20,
+      "replies": 16,
+      "views": 20741,
+      "is_retweet": false,
+      "created_at": "Thu May 14 02:03:13 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2054744311523086799",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HIPq-yXXUAAgIkF.png"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2054595401810858326",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "One should also ask whether the Fed would have stopped raising rates in 2024 and then cut rates that year were this to pass.",
+      "likes": 48,
+      "retweets": 5,
+      "replies": 6,
+      "views": 19974,
+      "is_retweet": false,
+      "created_at": "Wed May 13 16:11:30 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2054595401810858326",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2054587605837082817",
+        "author": "NickTimiraos",
+        "name": "Nick Timiraos",
+        "text": "The House Financial Services Committee is taking up a bill that would amend the Federal Reserve Act to eliminate the dual mandate and focus only on price stability.\n\nIt's worth asking if the Fed would have cut interest rates last year if this had been the law.",
+        "created_at": "Wed May 13 15:40:32 +0000 2026",
+        "url": "https://x.com/NickTimiraos/status/2054587605837082817",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2053959469613322285",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Three things to watch for in April’s CPI tomorrow:\n\n1) a jump in rents inflation that is roughly 2x the typical monthly oer/primary rents pace. This is the primary cause of hthe hot core reading.\n\nThis June reflects the rectification of the zero-out rents inflation last October from the shutdown.\n\n2.) collateral impact on cpi from AI — storage and memory chips storage boosting computers related cpi items. Don’t see a clear end to this.\n\n3) tariff pass through has peaked. Audio equipment is the poster child for tariff pass-through throughout last year. Rolling over now.\n\n4) Airfares surge, but other travel related discretionary services deflating provide much offset.\n\n5) Food prices rising.\n\nFull preview @TheTerminal \n\nhttps://t.co/jada8vNwtj",
+      "likes": 283,
+      "retweets": 47,
+      "replies": 11,
+      "views": 34511,
+      "is_retweet": false,
+      "created_at": "Mon May 11 22:04:32 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2053959469613322285",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HIEhQExWAAEWZeV.jpg",
+        "https://pbs.twimg.com/media/HIEhQE1X0AALep5.jpg",
+        "https://pbs.twimg.com/media/HIEhQEzW8AAVhlk.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2052747296542978413",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "The most interesting detail in the jobs report: the logistics sector overtaking health care as the prime job growth driver.\n\nYou would probably see this coming if you read @FreightAlley https://t.co/WR1jCgTFvj",
+      "likes": 255,
+      "retweets": 46,
+      "replies": 13,
+      "views": 56773,
+      "is_retweet": false,
+      "created_at": "Fri May 08 13:47:48 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052747296542978413",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHzSyPdWQAArxjk.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2052611392054698276",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @DiaperDiplomacy: “You’re Not Ready for My DJ Name” — Rubio Takes Over the White House Briefing Room https://t.co/WYGvKqciVw",
+      "likes": 0,
+      "retweets": 1299,
+      "replies": 0,
+      "views": 8,
+      "is_retweet": true,
+      "created_at": "Fri May 08 04:47:46 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052611392054698276",
+      "has_media": true,
+      "media_urls": [
+        "https://video.twimg.com/amplify_video/2052412701649846275/vid/avc1/480x270/Pkhek4Qu3xC1Muet.mp4?tag=27"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2052608157742948714",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "AI adoption in farming?!!!",
+      "likes": 120,
+      "retweets": 9,
+      "replies": 6,
+      "views": 26381,
+      "is_retweet": false,
+      "created_at": "Fri May 08 04:34:55 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052608157742948714",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2052275149458600067",
+        "author": "sciencegirl",
+        "name": "Science girl",
+        "text": "An NVIDIA-powered farming machine uses AI and precision lasers to destroy weeds in milliseconds without herbicides, offering a potential step toward chemical-free agriculture. https://t.co/2gizbqVwRh",
+        "created_at": "Thu May 07 06:31:39 +0000 2026",
+        "url": "https://x.com/sciencegirl/status/2052275149458600067",
+        "has_media": true,
+        "media_urls": [
+          "https://video.twimg.com/amplify_video/2052275096786477059/vid/avc1/320x320/EpMDan7qPYMHlg-q.mp4?tag=27"
+        ]
+      }
+    },
+    {
+      "id": "2052531843828723854",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @SecretaryBurgum: .@USGS just confirmed what we’ve always known: we're sitting on ENORMOUS untapped energy potential.\n\nA new assessment…",
+      "likes": 0,
+      "retweets": 1164,
+      "replies": 0,
+      "views": 6,
+      "is_retweet": true,
+      "created_at": "Thu May 07 23:31:40 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052531843828723854",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2052427119813185942",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @YahooFinance: Whirlpool CFO  says appliance demand hasn't been this low since \"the great financial crisis.\" https://t.co/ym45GeR1gY",
+      "likes": 0,
+      "retweets": 492,
+      "replies": 0,
+      "views": 5,
+      "is_retweet": true,
+      "created_at": "Thu May 07 16:35:32 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052427119813185942",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHuL9QDXoAICuQ8.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2052243477061054623",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "This seems important",
+      "likes": 49,
+      "retweets": 3,
+      "replies": 8,
+      "views": 14932,
+      "is_retweet": false,
+      "created_at": "Thu May 07 04:25:48 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052243477061054623",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2052060691893227611",
+        "author": "claudeai",
+        "name": "Claude",
+        "text": "We’ve agreed to a partnership with @SpaceX that will substantially increase our compute capacity.\n\nThis, along with our other recent compute deals, means that we’ve been able to increase our usage limits for Claude Code and the Claude API.",
+        "created_at": "Wed May 06 16:19:29 +0000 2026",
+        "url": "https://x.com/claudeai/status/2052060691893227611",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2052161778293826029",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "This is a copy of first iteration of St Louis’ FRED, by Research Director Homer Jones in 1961.  \n\nNow framed and hung on the wall at St Louis Fed. https://t.co/BSOnjDWCh6",
+      "likes": 90,
+      "retweets": 10,
+      "replies": 2,
+      "views": 13145,
+      "is_retweet": false,
+      "created_at": "Wed May 06 23:01:09 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2052161778293826029",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HHq-Qa0XAAEXRUR.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2051779242313081171",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "Good interview with Citadel’s Ken Griffin | Global Conference 2026 https://t.co/nBdz85Cj3q via @YouTube",
+      "likes": 48,
+      "retweets": 9,
+      "replies": 0,
+      "views": 17969,
+      "is_retweet": false,
+      "created_at": "Tue May 05 21:41:06 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2051779242313081171",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2051771560004874679",
+      "author": "AnnaEconomist",
+      "name": "Anna Wong",
+      "text": "RT @MilkenInstitute: \"What's the single factor you look for when hiring someone new at Citadel out of school?\"\n\nOn Day 2 of #MIGlobal 2026…",
+      "likes": 0,
+      "retweets": 15,
+      "replies": 0,
+      "views": 3,
+      "is_retweet": true,
+      "created_at": "Tue May 05 21:10:34 +0000 2026",
+      "url": "https://x.com/AnnaEconomist/status/2051771560004874679",
+      "has_media": false,
+      "media_urls": [],
       "quoted_tweet": null
     }
   ]

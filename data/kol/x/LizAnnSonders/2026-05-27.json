@@ -1,7 +1,7 @@
 {
   "handle": "LizAnnSonders",
-  "fetched_at": "2026-05-27T08:47:09+00:00",
-  "count": 5,
+  "fetched_at": "2026-05-27T09:05:51+00:00",
+  "count": 20,
   "tweets": [
     {
       "id": "2059428251571765252",
@@ -11,7 +11,7 @@
       "likes": 62,
       "retweets": 3,
       "replies": 5,
-      "views": 12706,
+      "views": 12796,
       "is_retweet": false,
       "created_at": "Wed May 27 00:15:32 +0000 2026",
       "url": "https://x.com/LizAnnSonders/status/2059428251571765252",
@@ -31,7 +31,7 @@
       "likes": 82,
       "retweets": 4,
       "replies": 10,
-      "views": 12803,
+      "views": 12873,
       "is_retweet": false,
       "created_at": "Tue May 26 20:52:35 +0000 2026",
       "url": "https://x.com/LizAnnSonders/status/2059377178266275908",
@@ -47,7 +47,7 @@
       "likes": 52,
       "retweets": 8,
       "replies": 4,
-      "views": 10830,
+      "views": 10852,
       "is_retweet": false,
       "created_at": "Tue May 26 14:56:44 +0000 2026",
       "url": "https://x.com/LizAnnSonders/status/2059287626293686370",
@@ -65,7 +65,7 @@
       "likes": 103,
       "retweets": 29,
       "replies": 7,
-      "views": 12974,
+      "views": 12999,
       "is_retweet": false,
       "created_at": "Tue May 26 14:56:05 +0000 2026",
       "url": "https://x.com/LizAnnSonders/status/2059287463579746433",
@@ -86,7 +86,7 @@
       "likes": 74,
       "retweets": 17,
       "replies": 4,
-      "views": 10468,
+      "views": 10492,
       "is_retweet": false,
       "created_at": "Tue May 26 14:16:20 +0000 2026",
       "url": "https://x.com/LizAnnSonders/status/2059277461108433157",
@@ -94,6 +94,283 @@
       "media_urls": [
         "https://pbs.twimg.com/media/HJQF77QWsAA-XZG.jpg"
       ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059260983000834146",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "March S&amp;P Cotality Case-Shiller 20-City Home Price Index (blue) +0.83% y/y vs. +0.92% prior … National Home Price Index (orange) +0.67% y/y vs. +0.75% prior https://t.co/isgBepsOhB",
+      "likes": 49,
+      "retweets": 9,
+      "replies": 5,
+      "views": 10343,
+      "is_retweet": false,
+      "created_at": "Tue May 26 13:10:52 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059260983000834146",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJP28wDW8AAPva1.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059260744957354475",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "March @FHFA House Price Index back in positive territory…+0.1% m/m vs. +0.1% est. &amp; -0.1% prior https://t.co/hp9teIDABb",
+      "likes": 51,
+      "retweets": 8,
+      "replies": 3,
+      "views": 9878,
+      "is_retweet": false,
+      "created_at": "Tue May 26 13:09:55 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059260744957354475",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJP2u4MXYAAPTw5.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059255758416388466",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "May @philadelphiafed Services Index dropped to -23.6 vs. –16.5 prior … new orders up to -0.8 vs. -16.9 prior; prices paid fell to +36.5 vs. +43.9 prior; and employment up to -1.1 vs. -4.7 prior https://t.co/SooGAubYzt",
+      "likes": 45,
+      "retweets": 13,
+      "replies": 9,
+      "views": 10599,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:50:06 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059255758416388466",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPyMqZWoAA5Z91.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059247352691511649",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Baskets’ performance YTD, March (correction month), and QTD (quantum computing with sharpest turnaround since correction) https://t.co/7yu2xnfw2w",
+      "likes": 68,
+      "retweets": 8,
+      "replies": 4,
+      "views": 11750,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:16:42 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059247352691511649",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPqjTmW0AAVGVF.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059247036747096274",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Sectors’ percentage of stocks trading at various period highs https://t.co/gNUvUi6dbC",
+      "likes": 72,
+      "retweets": 12,
+      "replies": 2,
+      "views": 11673,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:15:27 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059247036747096274",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPqQ_bXAAApUSq.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059246965452399043",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Performance: sectors/indexes Friday and MTD/YTD https://t.co/XdS5xEz4do",
+      "likes": 40,
+      "retweets": 4,
+      "replies": 4,
+      "views": 9828,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:15:10 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059246965452399043",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPqMqFXMAAG6m_.jpg",
+        "https://pbs.twimg.com/media/HJPqMqQWQAAU_lq.jpg",
+        "https://pbs.twimg.com/media/HJPqMqFWcAA1hQR.jpg",
+        "https://pbs.twimg.com/media/HJPqMqJXgAAFw49.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059246837731631456",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Performance: index tables and Mag7 chart/table updated thru Friday’s close https://t.co/Y9mDzcIDBr",
+      "likes": 38,
+      "retweets": 6,
+      "replies": 0,
+      "views": 10339,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:14:39 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059246837731631456",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPqFZjWMAAhOaj.jpg",
+        "https://pbs.twimg.com/media/HJPqFZtXUAAdON_.jpg",
+        "https://pbs.twimg.com/media/HJPqFZjWYAAExJh.jpg",
+        "https://pbs.twimg.com/media/HJPqFZiXoAADosj.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059246631216619612",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "MA breadth charts updated thru Friday’s close https://t.co/qX7ehPv5jh",
+      "likes": 38,
+      "retweets": 4,
+      "replies": 3,
+      "views": 8812,
+      "is_retweet": false,
+      "created_at": "Tue May 26 12:13:50 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2059246631216619612",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPp5QTWYAASqiI.jpg",
+        "https://pbs.twimg.com/media/HJPp5QUW8AAPyfO.jpg",
+        "https://pbs.twimg.com/media/HJPp5QVXUAAUxwL.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057876038122697107",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "RT @KevRGordon: The Cleveland Fed’s nowcast currently has CPI coming in at 4.18% y/y for May https://t.co/UfCYfkN75O",
+      "likes": 0,
+      "retweets": 60,
+      "replies": 0,
+      "views": 3,
+      "is_retweet": true,
+      "created_at": "Fri May 22 17:27:35 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057876038122697107",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI7WW0uaoAApDp3.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057853682562056569",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "May Services Index from @KansasCityFed moved up to 10 vs. 3 prior…employment rose to 5 vs. -5 prior https://t.co/PtlwgPCPD1",
+      "likes": 59,
+      "retweets": 12,
+      "replies": 8,
+      "views": 12267,
+      "is_retweet": false,
+      "created_at": "Fri May 22 15:58:45 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057853682562056569",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI73BHjWkAEzeJd.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057853466408591522",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Per a recent @Gallup poll, share of Americans who think economic conditions are getting worse rose to 76% in May (highest reading since May 2023) while only 20% say they are getting better https://t.co/kBjUzsvNZk",
+      "likes": 114,
+      "retweets": 34,
+      "replies": 25,
+      "views": 16775,
+      "is_retweet": false,
+      "created_at": "Fri May 22 15:57:54 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057853466408591522",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI720kmWkAAtIvo.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057826361629159458",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "May UMich inflation expectations revisions: 1y up to 4.8% vs. 4.5% initial; 5-10y up to 3.9% vs. 3.4% initial https://t.co/i5XGOVAGGu",
+      "likes": 86,
+      "retweets": 23,
+      "replies": 12,
+      "views": 14208,
+      "is_retweet": false,
+      "created_at": "Fri May 22 14:10:11 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057826361629159458",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI7eK4oXkAAX5b8.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057826120427303172",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "May revision for @UMich Consumer Sentiment Index down to record low of 44.8 vs. 48.2 initial; current conditions down to 45.8 vs. 47.8 initial; expectations down to 44.1 vs. 48.5 initial https://t.co/kTNnNF5bVL",
+      "likes": 104,
+      "retweets": 36,
+      "replies": 10,
+      "views": 23245,
+      "is_retweet": false,
+      "created_at": "Fri May 22 14:09:14 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057826120427303172",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI7d82PXwAAVFCW.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057821616768270798",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Big moves in latest @AAIISentiment for week ending May 20 as bulls continued their descent and bears roared back … this week’s special question polls AAII members on earnings guidance https://t.co/iJEvWnAihV",
+      "likes": 53,
+      "retweets": 11,
+      "replies": 6,
+      "views": 10714,
+      "is_retweet": false,
+      "created_at": "Fri May 22 13:51:20 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057821616768270798",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HI7Z2r-XYAE55yV.jpg",
+        "https://pbs.twimg.com/media/HI7Z2sDWcAA1IVa.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2057818060917006537",
+      "author": "LizAnnSonders",
+      "name": "Liz Ann Sonders",
+      "text": "Our latest #OnInvesting podcast episode has dropped, on which @CollinMartinCS and I riff (yet again) on Fed policy and Kevin Warsh taking the helm, and Collin sits down with our brilliant colleague Cooper Howard to talk about muni things\nhttps://t.co/ZL0G8iKEV8",
+      "likes": 25,
+      "retweets": 6,
+      "replies": 7,
+      "views": 9217,
+      "is_retweet": false,
+      "created_at": "Fri May 22 13:37:12 +0000 2026",
+      "url": "https://x.com/LizAnnSonders/status/2057818060917006537",
+      "has_media": false,
+      "media_urls": [],
       "quoted_tweet": null
     }
   ]

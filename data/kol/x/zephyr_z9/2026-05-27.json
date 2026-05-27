@@ -1,17 +1,17 @@
 {
   "handle": "zephyr_z9",
-  "fetched_at": "2026-05-27T08:48:14+00:00",
-  "count": 5,
+  "fetched_at": "2026-05-27T09:07:04+00:00",
+  "count": 20,
   "tweets": [
     {
       "id": "2059553358508425502",
       "author": "zephyr_z9",
       "name": "Zephyr",
       "text": "LMAO https://t.co/9B2MLSf9vn",
-      "likes": 28,
+      "likes": 41,
       "retweets": 1,
-      "replies": 0,
-      "views": 2818,
+      "replies": 2,
+      "views": 5048,
       "is_retweet": false,
       "created_at": "Wed May 27 08:32:39 +0000 2026",
       "url": "https://x.com/zephyr_z9/status/2059553358508425502",
@@ -42,10 +42,10 @@
       "author": "zephyr_z9",
       "name": "Zephyr",
       "text": "\"2um wire resolution\"\nPanel level packaging is the next frontier\nWatch this space closely anon",
-      "likes": 43,
-      "retweets": 6,
+      "likes": 48,
+      "retweets": 7,
       "replies": 3,
-      "views": 9172,
+      "views": 10417,
       "is_retweet": false,
       "created_at": "Wed May 27 07:52:05 +0000 2026",
       "url": "https://x.com/zephyr_z9/status/2059543146602901673",
@@ -69,10 +69,10 @@
       "author": "zephyr_z9",
       "name": "Zephyr",
       "text": "The returns are much higher than investing in a shady Anthropic/OpenAI SPV",
-      "likes": 111,
+      "likes": 121,
       "retweets": 0,
       "replies": 2,
-      "views": 13755,
+      "views": 14592,
       "is_retweet": false,
       "created_at": "Wed May 27 06:23:25 +0000 2026",
       "url": "https://x.com/zephyr_z9/status/2059520834679767213",
@@ -96,10 +96,10 @@
       "author": "zephyr_z9",
       "name": "Zephyr",
       "text": "Finally it 10xed\nThank You Zhipu bros https://t.co/pM90tpKKI8",
-      "likes": 217,
+      "likes": 224,
       "retweets": 2,
       "replies": 10,
-      "views": 34400,
+      "views": 36111,
       "is_retweet": false,
       "created_at": "Wed May 27 05:39:15 +0000 2026",
       "url": "https://x.com/zephyr_z9/status/2059509719220588763",
@@ -117,6 +117,367 @@
         "has_media": false,
         "media_urls": []
       }
+    },
+    {
+      "id": "2059505237162164537",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Looks like I will have to publish the MLCC equipment and raw material supplier list",
+      "likes": 158,
+      "retweets": 5,
+      "replies": 4,
+      "views": 26403,
+      "is_retweet": false,
+      "created_at": "Wed May 27 05:21:26 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059505237162164537",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059498535918456961",
+        "author": "jukan05",
+        "name": "Jukan",
+        "text": "- China's largest passive component maker, Fenghua Advanced Technology, has suspended order intake across all 0402/0603-size chip resistors and MLCC product lines in response to surging orders.\n\n- The company said order volumes for its RC/RS series 0402/0603 resistors have spiked, with unfilled backlog now far exceeding current production capacity; utilization has already reached roughly 90%.\n\n- The supply chain attributes the order concentration to expanded preemptive (pull-in) ordering aimed at securing inventory, amplified by fears of supply shortages.\n\n- The industry reads the surge in forward orders as the product of shortage fears in high-spec passive components colliding with the need to rebuild inventory. An order suspension is typically interpreted as a signal of an oncoming price-hike cycle.\n\n- With inventory levels drawing down on recovering Chinese-market and automotive demand, and chip-resistor costs pressured by rising silver prices, the high-spec passive component shortage is expected to widen further.\n\n- Rising silver prices in particular are weighing on chip-resistor costs, and the high-spec MLCC shortage could intensify further in 2027.\n\n- Major Asian MLCC makers have likewise entered full-capacity production: Murata's and Samsung Electro-Mechanics' utilization rates have surpassed 90%, with Samsung Electro-Mechanics' Tianjin plant already running flat out.\n\n- Holy Stone and PDC are similarly seeing extended lead times and utilization approaching full capacity, led by high-voltage MLCCs for AI power.\n\n- Once the Vera Rubin platform launches in the second half, the supply squeeze on non-AI products is expected to intensify, positioning high-voltage MLCC makers as the biggest beneficiaries of the GPU platform generational transition.",
+        "created_at": "Wed May 27 04:54:49 +0000 2026",
+        "url": "https://x.com/jukan05/status/2059498535918456961",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059499276787728420",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "LFG!!!\nBig W for Macronix",
+      "likes": 70,
+      "retweets": 0,
+      "replies": 1,
+      "views": 20904,
+      "is_retweet": false,
+      "created_at": "Wed May 27 04:57:45 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059499276787728420",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059496986538377691",
+        "author": "ShanghaoJin",
+        "name": "Herman Jin",
+        "text": "NAND + MLC(40-50%)",
+        "created_at": "Wed May 27 04:48:39 +0000 2026",
+        "url": "https://x.com/ShanghaoJin/status/2059496986538377691",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059495976113734118",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Big W for Mediatek if true\nInitially, everyone believed that the xAI/SpaceX ASIC design would be done by Broadcom",
+      "likes": 72,
+      "retweets": 4,
+      "replies": 1,
+      "views": 15698,
+      "is_retweet": false,
+      "created_at": "Wed May 27 04:44:38 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059495976113734118",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059455739387953647",
+        "author": "sssjeffpu",
+        "name": "Jeff Pu",
+        "text": "Abstract of MediaTek (2454 TT) - Note - New ASIC likely SpaceX 🚀\n\n•Target Price raised to NT$5,520 \n\n•Massive ASIC revenue ramp projected: $2.2bn (2026) → $18bn (2027) → $48bn (2028)\n\n•Likely SpaceX Win for new datacenter ASIC. We expect MTK to be the design service provider for xAI’s datacenter ASIC based on Intel 14A + EMIB-T. Volume production late-2028, ramp in 2029 with robust volume.\n\n•Zebrafish CoWoS upgraded: Capacity raised to 180k (from 160k) in 2027. ASP hiked to $5.5k (from $4.5k) → implies $17.8bn datacenter ASIC revenue in 2027E (well above guidance & consensus)\n\n•Strong TPU momentum: Competitor’s PumaFish cancelled → MTK first mover to 2nm (Humufish). High confidence in successor chip (Helios Next) with strong EMIB yields (in out note, we highlighted EMIB has started trials for testing for major current AI chips. \n\n#Mediatek #TPU #SpaceX #Intel",
+        "created_at": "Wed May 27 02:04:45 +0000 2026",
+        "url": "https://x.com/sssjeffpu/status/2059455739387953647",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJSoFCEbgAA5_SC.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059494869052363234",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Moar legacy price hikes",
+      "likes": 60,
+      "retweets": 2,
+      "replies": 3,
+      "views": 13834,
+      "is_retweet": false,
+      "created_at": "Wed May 27 04:40:15 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059494869052363234",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059485669496693082",
+        "author": "jukan05",
+        "name": "Jukan",
+        "text": "Just in: Infineon announces price hikes for power semiconductors. https://t.co/ghwP0lV4TL",
+        "created_at": "Wed May 27 04:03:41 +0000 2026",
+        "url": "https://x.com/jukan05/status/2059485669496693082",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJTDTLBaUAAIGAO.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059368944008622219",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Out of this, bottleneck & supply crunch can be interchangeable sometimes\nIn CCL, we are seeing rapid innovation in copper foil and glass fiber (the high end market) and this has turned into a bottleneck\nBut at the lagging edge, there is a geniune supply crunch for T-glass FR4 foil \nThis also happened to lagging edge memory",
+      "likes": 148,
+      "retweets": 9,
+      "replies": 12,
+      "views": 36510,
+      "is_retweet": false,
+      "created_at": "Tue May 26 20:19:52 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059368944008622219",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059363160935850038",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "Example:\nCPO testing or HBM - bottleneck\nhuge future demand - power semis &amp; MLCCs\nSupply crunch - raw materials for CCL",
+        "created_at": "Tue May 26 19:56:53 +0000 2026",
+        "url": "https://x.com/zephyr_z9/status/2059363160935850038",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059363160935850038",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Example:\nCPO testing or HBM - bottleneck\nhuge future demand - power semis &amp; MLCCs\nSupply crunch - raw materials for CCL",
+      "likes": 368,
+      "retweets": 37,
+      "replies": 16,
+      "views": 206056,
+      "is_retweet": false,
+      "created_at": "Tue May 26 19:56:53 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059363160935850038",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059362419848409145",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "A lot of people confuse bottleneck, supply crunch and huge future demand with one another",
+        "created_at": "Tue May 26 19:53:56 +0000 2026",
+        "url": "https://x.com/zephyr_z9/status/2059362419848409145",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059362419848409145",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "A lot of people confuse bottleneck, supply crunch and huge future demand with one another",
+      "likes": 341,
+      "retweets": 17,
+      "replies": 12,
+      "views": 92926,
+      "is_retweet": false,
+      "created_at": "Tue May 26 19:53:56 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059362419848409145",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059161178144678324",
+        "author": "VKMacro",
+        "name": "VKMacro",
+        "text": "Nothing is cheap in semis and everything has run. Theres no undiscovered bottleneck",
+        "created_at": "Tue May 26 06:34:16 +0000 2026",
+        "url": "https://x.com/VKMacro/status/2059161178144678324",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059343560659623985",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Up another 80% in a month LOL https://t.co/a4mM1Gij34",
+      "likes": 279,
+      "retweets": 12,
+      "replies": 4,
+      "views": 67938,
+      "is_retweet": false,
+      "created_at": "Tue May 26 18:39:00 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059343560659623985",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJRB8dsa4AAQIyV.png"
+      ],
+      "quoted_tweet": {
+        "id": "2046362155973296254",
+        "author": "citrini",
+        "name": "Citrini",
+        "text": "$GFS &amp; $UMC have been on a bit of a tear for the past month, we outlined reasons why consensus was overlooking a right tail outcome for both of them in our recent semis memo. https://t.co/me8MLMsmMR",
+        "created_at": "Mon Apr 20 22:55:32 +0000 2026",
+        "url": "https://x.com/citrini/status/2046362155973296254",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HGYjh7qbUAAxJIT.jpg",
+          "https://pbs.twimg.com/media/HGYjh77asAAX0zS.jpg",
+          "https://pbs.twimg.com/media/HGYjh7ubIAA_iN-.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059342510070313219",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Personally, I want to see Jensen bully every ASIC designer, OEM & hyperscaler\nSign a $100B DRAM LTA with the memory bois ($10 per GB, 100 billion GBs) (they have the balance sheet for this)\nHypothetically, it will be enough for 180k Rubin NVL72 racks\nLocking up such a huge portion of DRAM will force everyone to buy SOCAMM integrated raks from Nvidia directly\nMS estimated that Rubin ASP is around $7.8M with the DRAM & $6.7M without it\nThey can generate around $180B in extra revenue by just reselling the DRAM\nIt's time to use the balance sheet and bully everyone",
+      "likes": 345,
+      "retweets": 11,
+      "replies": 20,
+      "views": 52029,
+      "is_retweet": false,
+      "created_at": "Tue May 26 18:34:49 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059342510070313219",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQ_mQKbYAAW-uw.png"
+      ],
+      "quoted_tweet": {
+        "id": "2059335798630056084",
+        "author": "PieterJanVHaute",
+        "name": "Pieter-Jan Van Haute",
+        "text": "@zephyr_z9 @zephyr_z9 What's your take on the UBS piece, you feel like the valuation rerating is warranted if they pull of the LTA's?",
+        "created_at": "Tue May 26 18:08:09 +0000 2026",
+        "url": "https://x.com/PieterJanVHaute/status/2059335798630056084",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059335683358261267",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "RT @fi56622380: After reading Huawei's paper, my takeaway: \n\nHuawei's innovation is fundamentally about using high design complexity + high…",
+      "likes": 0,
+      "retweets": 36,
+      "replies": 0,
+      "views": 5,
+      "is_retweet": true,
+      "created_at": "Tue May 26 18:07:42 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059335683358261267",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059335372786864156",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "ICEMAN https://t.co/nm0LsfQNWN",
+      "likes": 314,
+      "retweets": 4,
+      "replies": 11,
+      "views": 28192,
+      "is_retweet": false,
+      "created_at": "Tue May 26 18:06:28 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059335372786864156",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQ6eHqaIAARMvE.png"
+      ],
+      "quoted_tweet": {
+        "id": "2037226996284219652",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "Chill out https://t.co/5rWoX281jv",
+        "created_at": "Thu Mar 26 17:55:40 +0000 2026",
+        "url": "https://x.com/zephyr_z9/status/2037226996284219652",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HEWu9-JbIAATJ9h.png"
+        ]
+      }
+    },
+    {
+      "id": "2059323923825885582",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "RT @citrini: 2023-2025: the stocks going up the most can sell into the AI supply chain\n\n2026: the stocks going up the most can sell shares…",
+      "likes": 0,
+      "retweets": 39,
+      "replies": 0,
+      "views": 5,
+      "is_retweet": true,
+      "created_at": "Tue May 26 17:20:58 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059323923825885582",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059321616115573016",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "RT @teortaxesTex: pretty much what I've been talking about for 2+ years, China needs more data labeling https://t.co/B07xwvsyQE",
+      "likes": 0,
+      "retweets": 4,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Tue May 26 17:11:48 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059321616115573016",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQT8KYWMAEtp4k.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059291381949141414",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "Will go up a lot more (as long as CAPEX desctruction doesn't happen)",
+      "likes": 621,
+      "retweets": 19,
+      "replies": 28,
+      "views": 77400,
+      "is_retweet": false,
+      "created_at": "Tue May 26 15:11:39 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059291381949141414",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059285642949919166",
+        "author": "KobeissiLetter",
+        "name": "The Kobeissi Letter",
+        "text": "BREAKING: Micron stock, $MU, officially hits $1 trillion in market cap for the first time in history. \n\n12 months ago, this stock was worth just $70 billion. https://t.co/MDJxggjRKi",
+        "created_at": "Tue May 26 14:48:51 +0000 2026",
+        "url": "https://x.com/KobeissiLetter/status/2059285642949919166",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJQNTOcW4AAQtJe.png"
+        ]
+      }
+    },
+    {
+      "id": "2059289048251056200",
+      "author": "zephyr_z9",
+      "name": "Zephyr",
+      "text": "RT @SkylerMiao7: Something BIG is coming https://t.co/YYkogV8lq3",
+      "likes": 0,
+      "retweets": 282,
+      "replies": 0,
+      "views": 9,
+      "is_retweet": true,
+      "created_at": "Tue May 26 15:02:23 +0000 2026",
+      "url": "https://x.com/zephyr_z9/status/2059289048251056200",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQNbVPaQAA_KsJ.jpg"
+      ],
+      "quoted_tweet": null
     }
   ]
 }

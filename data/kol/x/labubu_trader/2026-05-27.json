@@ -1,7 +1,7 @@
 {
   "handle": "labubu_trader",
-  "fetched_at": "2026-05-27T08:50:05+00:00",
-  "count": 5,
+  "fetched_at": "2026-05-27T09:09:29+00:00",
+  "count": 20,
   "tweets": [
     {
       "id": "2059505331580067976",
@@ -11,7 +11,7 @@
       "likes": 0,
       "retweets": 21,
       "replies": 0,
-      "views": 0,
+      "views": 2,
       "is_retweet": true,
       "created_at": "Wed May 27 05:21:49 +0000 2026",
       "url": "https://x.com/labubu_trader/status/2059505331580067976",
@@ -61,7 +61,7 @@
       "likes": 38,
       "retweets": 0,
       "replies": 8,
-      "views": 23215,
+      "views": 23315,
       "is_retweet": false,
       "created_at": "Tue May 26 17:18:20 +0000 2026",
       "url": "https://x.com/labubu_trader/status/2059323261276782986",
@@ -86,7 +86,7 @@
       "likes": 84,
       "retweets": 6,
       "replies": 2,
-      "views": 25811,
+      "views": 26035,
       "is_retweet": false,
       "created_at": "Tue May 26 16:42:52 +0000 2026",
       "url": "https://x.com/labubu_trader/status/2059314334543810972",
@@ -105,6 +105,331 @@
         "has_media": false,
         "media_urls": []
       }
+    },
+    {
+      "id": "2059313565128102382",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "this table actually pumped the PCB/MLCC names the most https://t.co/kfhNJncric",
+      "likes": 20,
+      "retweets": 3,
+      "replies": 0,
+      "views": 6108,
+      "is_retweet": false,
+      "created_at": "Tue May 26 16:39:48 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059313565128102382",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQmxkWakAMmzFr.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059312973462802766",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @QihongF44102: 钽电容也是数据中心必备，当前涨价幅度甚至远超mlcc，被动元器件行业当前估值仍然非常低，对比村田8pb，vsh 当前pb仅有3.2",
+      "likes": 0,
+      "retweets": 13,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Tue May 26 16:37:27 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059312973462802766",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059312606868050249",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "I didn’t know the QCOM/ByteDance deal could pump this shit three times 😄\nA great lesson is that even the “rumors” or “insider info” can pump once, then when the rumor becomes news in the media, it can pump it twice or even more 😅\nI added lots of $QCOM 2X in last Thursday’s night market when I saw @jukan’s tweet at $214.5.",
+      "likes": 65,
+      "retweets": 1,
+      "replies": 5,
+      "views": 24073,
+      "is_retweet": false,
+      "created_at": "Tue May 26 16:36:00 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059312606868050249",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2048613707652174139",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "https://t.co/dgVOv9DOAn\nLOL, good news are coming along the way to pump this shit\nMy price target is $180 or sell immediately if Wednesday ER is horrible https://t.co/Tn0FvXZH6B",
+        "created_at": "Mon Apr 27 04:02:23 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2048613707652174139",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HG4jT3dbMAAO44o.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059310607007125764",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "I was in VSH in Jan/Feb to play the MLCC shortage, but there was not much movement.\n\nAll MLCC names globally actually started to surge in late April/early May.\n\nA great lesson to me is that entering too early before the market moves won’t give much profit.\n\nPatiently monitoring and waiting for momentum in these names would be most capital efficient.",
+      "likes": 105,
+      "retweets": 4,
+      "replies": 14,
+      "views": 83034,
+      "is_retweet": false,
+      "created_at": "Tue May 26 16:28:03 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059310607007125764",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2026801748581761469",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "@vikingeatmoon1 @diyas_1989 I was in $VSH before",
+        "created_at": "Wed Feb 25 23:29:27 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2026801748581761469",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059283871238410540",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "As I mentioned before, I was holding $AOSL post-ER waiting for a big catalyst. This INTC one is not the one I mentioned and should be considered as an appetizer. 😄",
+      "likes": 66,
+      "retweets": 4,
+      "replies": 5,
+      "views": 25681,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:41:49 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059283871238410540",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2059281805065290039",
+        "author": "pennycheck",
+        "name": "🐧",
+        "text": "No doubt the strength in AOSL recently is because of this article\n\nmkt figuring it out\n\nhttps://t.co/HTVnzVuKKW",
+        "created_at": "Tue May 26 14:33:36 +0000 2026",
+        "url": "https://x.com/pennycheck/status/2059281805065290039",
+        "has_media": false,
+        "media_urls": [],
+        "card": {
+          "name": "summary_large_image",
+          "title": "Intel tells PC makers to adopt 18A CPUs or lose their supply, report claims — Intel 7 supply dries...",
+          "description": "Older Intel 7-based processors are locked up for servers and industrial use, leaving OEMs with little choice.",
+          "image_url": "https://pbs.twimg.com/card_img/2059248006570856449/UB1OMKpi?format=jpg&name=800x320_1",
+          "url": "https://www.tomshardware.com/tech-industry/intel-tells-pc-makers-to-adopt-18a-cpus-or-lose-their-allocations",
+          "domain": "www.tomshardware.com"
+        }
+      }
+    },
+    {
+      "id": "2059284977267913150",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "There is a bigger one coming the way, still waiting",
+      "likes": 18,
+      "retweets": 0,
+      "replies": 1,
+      "views": 5461,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:46:12 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059284977267913150",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059264407553917274",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "What I actually bought:\nPositioning wise: Taiyo Yuden &gt; Yageo=Murata https://t.co/hViZa8EzFp",
+      "likes": 89,
+      "retweets": 4,
+      "replies": 8,
+      "views": 25520,
+      "is_retweet": false,
+      "created_at": "Tue May 26 13:24:28 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059264407553917274",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJP6EKWbsAAfPYT.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2057309369336021290",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "Let’s go MLCC! https://t.co/2m6izgjAI9",
+        "created_at": "Thu May 21 03:55:51 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2057309369336021290",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HI0H9-DbMAAReEV.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059263912076558659",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @QihongF44102: 越来越觉得这轮 MLCC 周期，\n大概率会比 2017-2018 更大。\n因为需求逻辑已经彻底变了。\n\n上一轮，\n核心还是智能手机升级。\n\n而这一轮，\nMLCC 同时绑定了：\n• AI 服务器\n• 新能源汽车\n• AI 终端化\n\n本质上是整个…",
+      "likes": 0,
+      "retweets": 51,
+      "replies": 0,
+      "views": 1,
+      "is_retweet": true,
+      "created_at": "Tue May 26 13:22:30 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2059263912076558659",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058961666717716592",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @bubbleboi: CXL is going to be the biggest change in AI serving since NVlink",
+      "likes": 0,
+      "retweets": 27,
+      "replies": 0,
+      "views": 0,
+      "is_retweet": true,
+      "created_at": "Mon May 25 17:21:29 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058961666717716592",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058924592408969296",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @crux_capital_: If you haven't read this, you should! $GLW\n\nCorning is one of my largest positions\n\nIt doesn't have the highest torque…",
+      "likes": 0,
+      "retweets": 15,
+      "replies": 0,
+      "views": 5,
+      "is_retweet": true,
+      "created_at": "Mon May 25 14:54:10 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058924592408969296",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058921952212119852",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @eliant_capital: Oil is down 6% not because the U.S. is suddenly close to a deal with Iran, but because over the last 2-months the admin…",
+      "likes": 0,
+      "retweets": 15,
+      "replies": 0,
+      "views": 5,
+      "is_retweet": true,
+      "created_at": "Mon May 25 14:43:40 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058921952212119852",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2058342724290629792",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "https://t.co/EdwqqxeY6q",
+      "likes": 52,
+      "retweets": 1,
+      "replies": 4,
+      "views": 21193,
+      "is_retweet": false,
+      "created_at": "Sun May 24 00:22:02 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058342724290629792",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJCzzGMa0AAOBfy.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2058127278878634134",
+        "author": "zephyr_z9",
+        "name": "Zephyr",
+        "text": "\"He said he hopes Super Micro Computer will strengthen its compliance framework.\"\n\nLmao https://t.co/CWGUgO18X1",
+        "created_at": "Sat May 23 10:05:56 +0000 2026",
+        "url": "https://x.com/zephyr_z9/status/2058127278878634134",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HI_vxQTbYAI0aFZ.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2058317844501454907",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "Yes as I mentioned one week ago, the pain in the ass leaves him no choices but to exhaust every possible options to force a deal to happen.\nThe bond market did a great job this time to “regulate” the administration and push the right thing to happen.",
+      "likes": 104,
+      "retweets": 1,
+      "replies": 5,
+      "views": 32520,
+      "is_retweet": false,
+      "created_at": "Sat May 23 22:43:10 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058317844501454907",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2055387677160251692",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "With US10Y almost at 4.6%, it’s already a pain in the ass for Mr Trump and Bessent. \nI think they will do something in the weekend.\nI bet called TLT and GLD today of next Friday for this “long end rate crash” play.",
+        "created_at": "Fri May 15 20:39:44 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2055387677160251692",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2058317551852257649",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "Will take profits on $tlt calls on Tuesday 😄",
+      "likes": 35,
+      "retweets": 1,
+      "replies": 2,
+      "views": 20552,
+      "is_retweet": false,
+      "created_at": "Sat May 23 22:42:00 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058317551852257649",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2057166472338903250",
+        "author": "labubu_trader",
+        "name": "3X Long Labubu",
+        "text": "rolled $TLT into June/Sep/Jan month calls with 1K contracts each month yesterday into 3 accounts,  finally we are seeing a reversal, not sure if this will continue for a long time\nWill consider taking profits when US10Y falls back to 4.5% https://t.co/RZu6dW6WMM",
+        "created_at": "Wed May 20 18:28:01 +0000 2026",
+        "url": "https://x.com/labubu_trader/status/2057166472338903250",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HIyGAQxaQAAdc6j.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2058310576850575501",
+      "author": "labubu_trader",
+      "name": "3X Long Labubu",
+      "text": "RT @labubu_trader: @thee_bad_guy8 Not too much, the reason is the current liquidity is pretty abundant, look at the SOFR rate vs IORB.\nSo I…",
+      "likes": 0,
+      "retweets": 3,
+      "replies": 0,
+      "views": 2,
+      "is_retweet": true,
+      "created_at": "Sat May 23 22:14:17 +0000 2026",
+      "url": "https://x.com/labubu_trader/status/2058310576850575501",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": null
     }
   ]
 }

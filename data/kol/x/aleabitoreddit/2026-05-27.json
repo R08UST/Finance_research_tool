@@ -1,17 +1,46 @@
 {
   "handle": "aleabitoreddit",
-  "fetched_at": "2026-05-27T08:48:20+00:00",
-  "count": 5,
+  "fetched_at": "2026-05-27T09:07:14+00:00",
+  "count": 20,
   "tweets": [
+    {
+      "id": "2059561586956837085",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "Yeah would not be surprised to see $SIVE, $SOI, and $XFAB funding with EU Chips Act 2. \n\nGlad to all my longs there (aside from $IQE) listed on the blueprint, I didn’t see that earlier in my research!\n\nLooks like formal announcement got pushed back to next week though. https://t.co/2SdG4Gocql",
+      "likes": 29,
+      "retweets": 1,
+      "replies": 15,
+      "views": 4221,
+      "is_retweet": false,
+      "created_at": "Wed May 27 09:05:21 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059561586956837085",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJUIF53agAANWPn.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059548913418359145",
+        "author": "lesantcho9306",
+        "name": "Vnz",
+        "text": "@aleabitoreddit It was included in the March 2026 blueprint. Let’s see the publication of today and the proposal for EU CHIPS ACT 2.0 https://t.co/pIqOJ0Fczi",
+        "created_at": "Wed May 27 08:15:00 +0000 2026",
+        "url": "https://x.com/lesantcho9306/status/2059548913418359145",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJT80V5XsAIsrhe.jpg"
+        ]
+      }
+    },
     {
       "id": "2059537337324085541",
       "author": "aleabitoreddit",
       "name": "Serenity",
       "text": "$XFAB (photonics + power semis) is an interesting long idea at $1.28B MC, that I took positions in.\n\nGiven EU CHIPS act 2 is today as the catalyst for European photonics players.\n\n> 800 VDC power semi exposure to $NVDA push through $NVTS + $POWI\n\n> Silicon Photonics / CPO exposure with $NVDA as evaluation stage for high volume manufacturing (optical transceivers/switches)\n\n> The only high-volume SiC foundry in the US.\n\n> One of the critical MEMS foundries \n\n> ~1.29 P/B, which was around what $SOI was sitting at when I went long. Depressed valuations due to legacy drag\n\n> ~6.5-8.5 fwd p/e 2028 personal est.\n\n> backstopped by Government:\n\n- EU CHIPS act, $128M Euros \n- US CHIPS act $50M PMT (department of commerce).\n\nWith likely more coming (just signals critical importance to Western supply chains).\n\nSo at a certain point with all the grants, they’re just getting the capex funded by the Governments. \n\nEU CHIPS act 2 is coming out this week, and I’m gonna go ahead and guess $XFAB might get included given they were before, and this package is specifically targeting photonics.\n\n~$1.3B MC seems compelling to me if it can pull a Soitec reversal (low p/b, very high growth segments, auto legacy drag).\n\nAs for the $NVDA silicon photonics relationships it’s under “photonixFAB”.\n\nMarkets probably missed this silicon photonics relationship (like $TSEM when I went long) with Nvidia since XFab leads this…  Just under a different name. \n\nFor power semis, XFAB is named for SiC + $NVTS. In PCN-22181, $POWI explicitly names XFAB as its foundry. \n\nGiven its exposure to power semis and photonics as growth, low P/B, gov backstop (of course dyor, just sharing my personal thoughts) \n\nThought it personally seemed compelling.",
-      "likes": 779,
-      "retweets": 55,
-      "replies": 174,
-      "views": 130714,
+      "likes": 890,
+      "retweets": 67,
+      "replies": 192,
+      "views": 160118,
       "is_retweet": false,
       "created_at": "Wed May 27 07:29:00 +0000 2026",
       "url": "https://x.com/aleabitoreddit/status/2059537337324085541",
@@ -45,10 +74,10 @@
       "author": "aleabitoreddit",
       "name": "Serenity",
       "text": "I was wondering why there was an irrational amount of disinformation about $SIVE.\n\nTurns out short sellers have been running bot farm campaigns to spread disinformation.\n\nAnd likely through local news media too.\n\nHope they get blown apart on their short positions now. https://t.co/U3Euy391l8",
-      "likes": 867,
-      "retweets": 44,
-      "replies": 138,
-      "views": 80763,
+      "likes": 912,
+      "retweets": 45,
+      "replies": 140,
+      "views": 87270,
       "is_retweet": false,
       "created_at": "Wed May 27 06:48:10 +0000 2026",
       "url": "https://x.com/aleabitoreddit/status/2059527061207937490",
@@ -63,10 +92,10 @@
       "author": "aleabitoreddit",
       "name": "Serenity",
       "text": "Wow, 400,000 followers! Thank you everyone.\n\nI find it fun to share ideas with everyone for free from $TSEM to $AAOI.\n\nAnd especially if they end up directionally right + help others build their own conviction. https://t.co/DeEnV6SAkq",
-      "likes": 1550,
+      "likes": 1576,
       "retweets": 27,
-      "replies": 168,
-      "views": 134779,
+      "replies": 169,
+      "views": 138571,
       "is_retweet": false,
       "created_at": "Wed May 27 03:38:00 +0000 2026",
       "url": "https://x.com/aleabitoreddit/status/2059479203746296219",
@@ -81,10 +110,10 @@
       "author": "aleabitoreddit",
       "name": "Serenity",
       "text": "FYI, EU Chips Act 2 is today, May 27th.\n\nThis one is expected to be targeted specially around photonics. \n\nThere happens to Europe’s leading photonics/laser company called $SIVE over in Sweden. \n\nThat also received US CHIPS act funding and is critical to Western supply chains. https://t.co/Ijhnp3wIoq",
-      "likes": 946,
+      "likes": 957,
       "retweets": 57,
       "replies": 107,
-      "views": 152985,
+      "views": 156584,
       "is_retweet": false,
       "created_at": "Wed May 27 03:24:17 +0000 2026",
       "url": "https://x.com/aleabitoreddit/status/2059475755277713611",
@@ -94,6 +123,364 @@
         "https://pbs.twimg.com/media/HJS6SA3asAAJ46n.jpg"
       ],
       "quoted_tweet": null
+    },
+    {
+      "id": "2059460622895751387",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "There’s one very compelling name someone called out.\n\nThat I ended up taking positions in for power semi exposure. \n\nHeavily tied to $NVDA but not directly mentioned like $NVTS.\n\nCan anyone guess?",
+      "likes": 973,
+      "retweets": 32,
+      "replies": 542,
+      "views": 579144,
+      "is_retweet": false,
+      "created_at": "Wed May 27 02:24:10 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059460622895751387",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2058577885754163382",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "All right chat, crowdsourcing your #1 highest conviction (10x only) stock long for the Power Semi trade.\n\nEspecially given $NVDA pushing shift to 800 VDC. \n\nStuff like $NVTS or $WOLF, but high-beta, 10x potential only.  Anywhere around the world. \n\nWhat's your pick? https://t.co/Y10KR6HLVC",
+        "created_at": "Sun May 24 15:56:29 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2058577885754163382",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJGJYjcbkAAJD9S.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059436642532991450",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "These titles keep getting more and more ridiculous lol https://t.co/f8t0ApHJPu",
+      "likes": 1330,
+      "retweets": 26,
+      "replies": 202,
+      "views": 137180,
+      "is_retweet": false,
+      "created_at": "Wed May 27 00:48:52 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059436642532991450",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJSWtYna8AAP8B-.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059321059812483077",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "And now… $MU finally hits a $1 Trillion marketcap.\n\nI did say this looks like the next $NVDA given how memory demand looks structural with AI.\n\nThis stock probably made a lot of millionaires going from $80 to $887. https://t.co/5VFdvcuu2c",
+      "likes": 1949,
+      "retweets": 99,
+      "replies": 176,
+      "views": 552301,
+      "is_retweet": false,
+      "created_at": "Tue May 26 17:09:35 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059321059812483077",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQtk-UaoAAHeVN.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2014278521741553793",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "$MU looks like the next Nvidia. \n\nWhen Nvidia was $400B (now $4.5T+), markets thought GPUs were a short-term cycle.\n\nSame with memory today. \n\nAI has broken that cycle.\n\nWith the same \"Made in America\" and White House backing like $INTC:\n\nDon't overthink things with Micron. https://t.co/LBhbVjoKGz",
+        "created_at": "Thu Jan 22 10:06:37 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2014278521741553793",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/G_QnbCGaoAER6R7.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059306154787062194",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "This timeline of getting banned on $RDDT WSB for posting about $AXTI.\n\nThat stock going up thousands of percent.\n\nThen becoming the #1 most subscribed to person on X feels kinda like a Naruto redemption arc to become hokage.\n\nOnly 12k more to go. https://t.co/J8DNEbYXpl",
+      "likes": 1899,
+      "retweets": 34,
+      "replies": 181,
+      "views": 219650,
+      "is_retweet": false,
+      "created_at": "Tue May 26 16:10:22 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059306154787062194",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQgCApagAAlhfc.jpg",
+        "https://pbs.twimg.com/media/HJQgCA3aMAAUZ5N.jpg",
+        "https://pbs.twimg.com/media/HJQgCAnbsAABkq4.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059292099728859430",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "YTD: 4502.45%. https://t.co/rF2ACQDu8w",
+      "likes": 3981,
+      "retweets": 79,
+      "replies": 391,
+      "views": 674286,
+      "is_retweet": false,
+      "created_at": "Tue May 26 15:14:31 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059292099728859430",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQTPvBbwAAdCou.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059280575203328398",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "Well $VPG ended up tripling since my thesis post.\n\nI got the ASP wrong in my original thesis, was $150 mass production rather than ~$750 midpoint quoted by management.\n\nAnd $TSLA design out risk made me cut concentration.\n\nBut 3x regardless not too shabby. https://t.co/ksB8ZrnnEg",
+      "likes": 645,
+      "retweets": 39,
+      "replies": 76,
+      "views": 302349,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:28:43 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059280575203328398",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQIxGsaMAAZr9-.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2014002413146173863",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "Looks like markets are starting to find out about $VPG.\n\nThis is my top robotics sector stock.\n\nAnd reminds me of $SNDK at $30 before current memory rally to $470.\n\nOr $SMCI at $1.3 before the AI buildout rally to $100.\n\nThis may be the inflection point for robotics humanoids. https://t.co/POgwnIJyu8",
+        "created_at": "Wed Jan 21 15:49:28 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2014002413146173863",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/G_MshL5bkAAsMp8.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059278507046514902",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "Swedens transferring control of $SIVE to the West + other countries… \n\nIs honestly fun to watch in the charts. https://t.co/zNfWatAm4S",
+      "likes": 1287,
+      "retweets": 64,
+      "replies": 171,
+      "views": 315225,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:20:30 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059278507046514902",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQG4wFaAAAHo8A.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059242587354169403",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "$SIVE is the most compelling CPO exposure stock to me. \n\nDespite the volatility.\n\nYou probably won’t find something like this again until the next architectural shift in photonics years later.\n\nOut of the core laser suppliers, they’re all tens of billions?\n\n$AAOI = $15B\nFurukawa = $26B\n$MTSI = $29B\nSumitomo = $59B\n$COHR = $73B\n$LITE = $74B\n\nThen there’s $SIVE as one of the core CPO laser chokepoints at $2.3B MC.\n\nEarnings are usually confirmation of all the little volume ramp hints like Jabil fireside transcripts for 1.6T LRO.\n\nAnd most returns are typically made before, not after official confirmation is just a rule of thumb.",
+        "created_at": "Tue May 26 11:57:46 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2059242587354169403",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJPmNvJbMAE1Ci1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059275538007835018",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "How did my $NVTS position double already lol?\n\nThat aside, I did see a very compelling long out of the list of crowdsourced recs earlier for 800 vdc. \n\nDoing more research now! https://t.co/Su65NuYjLW",
+      "likes": 1103,
+      "retweets": 48,
+      "replies": 177,
+      "views": 356439,
+      "is_retweet": false,
+      "created_at": "Tue May 26 14:08:42 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059275538007835018",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJQEL7WbwAAQycb.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2047019381637677061",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "$NVDA actively pushing to 800V, and today was a pretty big signal. \n\n\"On April 22, 2026, NVIDIA has initiated discussions with major South Korean power equipment companies to explore designing DC infra based on an approximately 800V direct current (DC) system\"\n\nPrevious named Nvidia partners include: Infineon, $TXN, $STM, $NVTS, Delta, Flex, $ETN, Schneider, and $VRT. \n\nIt's been known they're been pushing for this but... looks like Nvidia is really driving it. \n\nPersonally very small exposure to $NVTS since they're they have a high exposure for SiC/GaN ICs for 800V DCs. \n\nI know others really liked $VICR for exposure.",
+        "created_at": "Wed Apr 22 18:27:07 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2047019381637677061",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HGh5RsRbAAEyePz.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059242587354169403",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "$SIVE is the most compelling CPO exposure stock to me. \n\nDespite the volatility.\n\nYou probably won’t find something like this again until the next architectural shift in photonics years later.\n\nOut of the core laser suppliers, they’re all tens of billions?\n\n$AAOI = $15B\nFurukawa = $26B\n$MTSI = $29B\nSumitomo = $59B\n$COHR = $73B\n$LITE = $74B\n\nThen there’s $SIVE as one of the core CPO laser chokepoints at $2.3B MC.\n\nEarnings are usually confirmation of all the little volume ramp hints like Jabil fireside transcripts for 1.6T LRO.\n\nAnd most returns are typically made before, not after official confirmation is just a rule of thumb.",
+      "likes": 1678,
+      "retweets": 127,
+      "replies": 279,
+      "views": 780299,
+      "is_retweet": false,
+      "created_at": "Tue May 26 11:57:46 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059242587354169403",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPmNvJbMAE1Ci1.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059160943506883010",
+        "author": "Ecom_Venture2",
+        "name": "O",
+        "text": "@aleabitoreddit I wanna add to my $SIVE position, is it worth waiting till after earnings?",
+        "created_at": "Tue May 26 06:33:20 +0000 2026",
+        "url": "https://x.com/Ecom_Venture2/status/2059160943506883010",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059213869101588527",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "リサーチの90%はお風呂の中でやってるから、「シャワーソート（シャワー中のひらめき）」って言ってるんだよね。\n\n日本でのハーモニック・ドライブ（6324）のリサーチは順調に進んでるよ。\n\n結論として、温泉と大トロは10点満点中10点だね。 https://t.co/eSce82erlP",
+      "likes": 2265,
+      "retweets": 49,
+      "replies": 190,
+      "views": 521351,
+      "is_retweet": false,
+      "created_at": "Tue May 26 10:03:39 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059213869101588527",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJPMEjtbUAEdJPJ.jpg",
+        "https://pbs.twimg.com/media/HJPMEjqaMAAOSp5.jpg",
+        "https://pbs.twimg.com/media/HJPMEjqbsAAH781.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2059161353064169622",
+        "author": "dubidubabap",
+        "name": "ByungJun Ahn",
+        "text": "@aleabitoreddit Do more shower bro 🫡🫡🫡",
+        "created_at": "Tue May 26 06:34:58 +0000 2026",
+        "url": "https://x.com/dubidubabap/status/2059161353064169622",
+        "has_media": false,
+        "media_urls": []
+      }
+    },
+    {
+      "id": "2059160035117216106",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "$EWY calls are now up 300%+, over 4x return if you listened anon?\n\nNot only did IV increase and hold their implied volatility of the South Korean market.\n\nUnderlying memory longs in SK Hynix and Samsung keep printing. \n\nDuring that time, all your influencers kept bear posting “Oil + LNG” fears as well as “Kospi bubble” chants.",
+      "likes": 910,
+      "retweets": 43,
+      "replies": 90,
+      "views": 344393,
+      "is_retweet": false,
+      "created_at": "Tue May 26 06:29:44 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059160035117216106",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJObIhpa4AA5uIJ.jpg",
+        "https://pbs.twimg.com/media/HJObIhnbAAARdSW.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2022283819374854167",
+        "author": "aleabitoreddit",
+        "name": "Serenity",
+        "text": "Trade idea that I published to my shower thoughts channel: \n\nKorean Index volatility arbitrage and taking advantage of Black-Scholes models. \n\n$EWY long options seem mispriced.\n\nThis is Blackrock's Korea Index, which is majority memory (Samsung Electronics, Sk Hynix).\n\nThe stock swings 2-5+% a day, and is up 136.25% 1Y, despite priced like a normal index IV.\n\nSamsung is volatile. SK Hynix is volatile (eg. 65% - 80% est). \n\nBut the combination of the two through the index is priced way less than both low beta $GOOGL (37.33%) and $AMZN (39.12%) at ~32% IV. \n\nI've been watching $EWY for a bit and it does look volatile. \n\nAs for pricing my guess is MMs priced in IV based on historical averages (5-10 years), where the Korean index was completely flat. And were expecting calls 2 years out to revert to the mean. \n\nBut this volatility should be the new norm as markets price in the new memory supercycle (eg. $TSM went from 30% IV to 46.2% IV). \n\nLong calls should benefit from both Samsung + Sk Hynix carrying the index. \n\nAnd the main benefit is vega expansion that you won't get from $KORU. \n\nYou also can't get this option MM pinning like individual US stocks since this is Korea's national index and long term. \n\nTLDR: Individual components SK Hynix + Samsung are highly volatile.\n\nThey're basically half of the index, but options in index are priced with low volatility, perhaps due to historical 5-10 year data.  \n\nLong calls benefit from vega expansion that weren't priced in correctly as MM forward vol estimates are anchored too heavily on historical realized vol, which was low for $EWY over the past 5-10 years",
+        "created_at": "Fri Feb 13 12:16:49 +0000 2026",
+        "url": "https://x.com/aleabitoreddit/status/2022283819374854167",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HBCTZTiaUAAbbxr.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059079948980363774",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "Win Semi (3105) is almost never mentioned in photonics analyst reports. \n\nBut they’ll probably show up as an important bottleneck for scaling lasers next year.\n\nGlad to see Shunsin (6451) start picking up steam from my TW longs.\n\nFoci (3363), MSSCorp (6830) should start getting some attention too imo after Computex / $NVDA conference next month.\n\nNextronics (8147), I personally kinda expect to 3x down the road.. once disposition is over.\n\n5 of my favorite CPO exposure longs over in Taiwan, especially at current prices.",
+      "likes": 1339,
+      "retweets": 80,
+      "replies": 99,
+      "views": 284252,
+      "is_retweet": false,
+      "created_at": "Tue May 26 01:11:30 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059079948980363774",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJNSJm4aAAA9JL9.jpg",
+        "https://pbs.twimg.com/media/HJNSJm2aAAAcLML.jpg"
+      ],
+      "quoted_tweet": null
+    },
+    {
+      "id": "2059073941734662551",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "确实如此！如果你不能将整个光通信产业链脱口而出，从上游的InP（磷化铟）衬底，\n\n路向下游直到光模块成品制造商…\n\n那说明你读我写的东西还不够多。\n\n不过，很高兴看到我关于 $SOI 或 $AAOI 的许多观点，能帮助大家建立起属于自己的投资信念与逻辑。",
+      "likes": 1483,
+      "retweets": 74,
+      "replies": 107,
+      "views": 615701,
+      "is_retweet": false,
+      "created_at": "Tue May 26 00:47:38 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059073941734662551",
+      "has_media": false,
+      "media_urls": [],
+      "quoted_tweet": {
+        "id": "2058885150973612200",
+        "author": "tychozzz",
+        "name": "Nico投资有道",
+        "text": "三个月时间我的 IBKR 账户收益率快接近翻倍了。\n\n一个多月之前我关注了 @aleabitoreddit，顺着他的推文思路，我花了几十个小时时间，研究了整个光互连光通信产业链。\n\n整个过程收获实在是太多了：\n\n- 了解学习了光模块、外延、衬底、硅光芯片、CPO、激光器这些新知识，享受学习投研的乐趣。\n\n- 把学到的东西对外输出，做了一期光通信产业链拆解视频，Youtube 播放量接近 20k，一期视频给我的新频道涨了 1.5k 订阅。\n\n- 在研究做好功课之后，小资金建仓了 SIVE/TSEM/COHR/AAOI/LITE 这些光通信标的，作为高风险激进持仓，虽然赚的不多，但已经很满意了。\n\n感谢股神 Serenity！",
+        "created_at": "Mon May 25 12:17:26 +0000 2026",
+        "url": "https://x.com/tychozzz/status/2058885150973612200",
+        "has_media": true,
+        "media_urls": [
+          "https://pbs.twimg.com/media/HJKgl9eaoAAsLiO.jpg"
+        ]
+      }
+    },
+    {
+      "id": "2059057639238365336",
+      "author": "aleabitoreddit",
+      "name": "Serenity",
+      "text": "$JBL literally announced in their fireside chat… \n\nMass production of their 1.6T LRO with excessive demand in 3-10 months.\n\n$SIVE is likely sole source laser supplier for this specific optical transceiver. \n\nAyar raised $500M for volume ramp recently, and $SIVE is the primary / sole source laser supplier.\n\n2025 annual report, $SIVE signaled start of volume ramp with both (likely) $AEVA and $POET. \n\nThis is how you do supply chain mapping on qualification cycles. \n\nAnything they make, Sivers makes revenue off lasers. \n\nIf you ask AI they will keep confidently citing 2024 revenue numbers without knowing volume hints.\n\nWhich is why I keep seeing these false claims like this over and over, despite Sivers being on the precipice of mass production for 2027.",
+      "likes": 1037,
+      "retweets": 69,
+      "replies": 89,
+      "views": 325231,
+      "is_retweet": false,
+      "created_at": "Mon May 25 23:42:51 +0000 2026",
+      "url": "https://x.com/aleabitoreddit/status/2059057639238365336",
+      "has_media": true,
+      "media_urls": [
+        "https://pbs.twimg.com/media/HJM99gqbQAAC2zU.jpg"
+      ],
+      "quoted_tweet": {
+        "id": "2058874528449564708",
+        "author": "Nij318",
+        "name": "Nij",
+        "text": "@aleabitoreddit Why haven’t there been contract announcements or an update of expansion etc?\nHow are you certain that revenue is due imminently?",
+        "created_at": "Mon May 25 11:35:14 +0000 2026",
+        "url": "https://x.com/Nij318/status/2058874528449564708",
+        "has_media": false,
+        "media_urls": []
+      }
     }
   ]
 }
