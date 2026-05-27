@@ -109,10 +109,10 @@ X_KOLS: list[XKOL] = [
     },
     {
         "handle": "aleabitoreddit",
-        "name": "AleaBit",
+        "name": "Serenity",
         "category": "macro",
         "lang": "en",
-        "note": "Ex-WSB; AI/semi supply-chain bottlenecks (275k)",
+        "note": "Ex-WSB (formerly AleaBit); AI/semi supply-chain bottlenecks; 最近刷屏",
     },
     {
         "handle": "rwang07",
@@ -127,6 +127,95 @@ X_KOLS: list[XKOL] = [
         "category": "macro",
         "lang": "en",
         "note": "GF Securities tech research; 20-yr equity analyst (22k)",
+    },
+    # ── Semis / memory supply-chain specialists (Chinese) ──
+    # User-curated for DRAM / HBM / 存储 industry-chain depth.
+    {
+        "handle": "octopusycc",
+        "name": "大老师",
+        "category": "macro",
+        "lang": "zh",
+        "note": "DRAM 大使；存储周期 / HBM / 国产替代结构性视角",
+    },
+    {
+        "handle": "ShanghaoJin",
+        "name": "Herman Jin",
+        "category": "macro",
+        "lang": "zh",
+        "note": "半导体产业链 / 设计 + 制造 + 设备深度",
+    },
+    {
+        "handle": "xiaomustock",
+        "name": "川沐 Trumoo",
+        "category": "individual",
+        "lang": "zh",
+        "note": "梭哈存储；存储周期重仓信号 + 实盘观点",
+    },
+    # ── Trend / live-trading individuals ──
+    {
+        "handle": "qinbafrank",
+        "name": "qinbafrank",
+        "category": "individual",
+        "lang": "zh",
+        "note": "趋势投资；中长线趋势跟踪 + 资产配置视角",
+    },
+    {
+        "handle": "WallStreet0Name",
+        "name": "华尔街没有名字",
+        "category": "live_trading",
+        "lang": "zh",
+        "note": "实战系列；主做贵金属 + 原油 / 大宗商品",
+    },
+    {
+        "handle": "3ethtomoon",
+        "name": "0xLeaf",
+        "category": "live_trading",
+        "lang": "zh",
+        "note": "实盘交易员；高频交易记录 + 盘感分享",
+    },
+    {
+        "handle": "Remzztrades",
+        "name": "Remz",
+        "category": "live_trading",
+        "lang": "en",
+        "note": "杂货铺；多品类实盘 + 短线信号",
+    },
+    # ── AI / speculation thematic ──
+    {
+        "handle": "ArtofSpecuycky",
+        "name": "Art of Speculation",
+        "category": "individual",
+        "lang": "zh",
+        "note": "AI 题材 + 投机美学；趋势 + 题材轮动",
+    },
+    {
+        "handle": "fi56622380",
+        "name": "fin",
+        "category": "individual",
+        "lang": "en",
+        "note": "AI / semis 深度（HBM、Huawei papers、半导体产业链英文长文）",
+    },
+    # ── Analysts / commentary ──
+    {
+        "handle": "insane_analyst",
+        "name": "Irrational Analysis",
+        "category": "analyst",
+        "lang": "en",
+        "note": "投资分析；半导体 / 科技股深度拆解（Substack 同步）",
+    },
+    {
+        "handle": "LucyBuilding",
+        "name": "Lucy L.",
+        "category": "individual",
+        "lang": "zh",
+        "note": "普通人路径；中文个人理财 + 长期投资框架（与 Serenity 互动密切）",
+    },
+    {
+        "handle": "labubu_trader",
+        "name": "3X Long Labubu",
+        "category": "individual",
+        "lang": "en",
+        "note": "Meme / 高 beta 投机账号；情绪指标参考",
     },
 ]
 

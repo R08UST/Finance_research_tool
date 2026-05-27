@@ -33,14 +33,31 @@ def _is_wsl_with_windows_opencli() -> bool:
 
 
 def _resolve_command(args: list[str]) -> list[str]:
-    if _is_wsl_with_windows_opencli():
-        # cmd.exe is exposed in WSL via interop and resolves the .cmd shim
-        # against the Windows PATH, where node is installed.
-        return ["cmd.exe", "/c", "opencli", *args]
     bin_path = shutil.which("opencli")
     if not bin_path:
         raise OpenCLIError(
             "opencli binary not found on PATH. Install with `npm i -g @jackwener/opencli`."
+        )
+    if _is_wsl_with_windows_opencli():
+        # The npm-installed opencli shim is a portable `#!/bin/sh` script that
+        # invokes `node` against the CLI's JS entrypoint. Two ways to drive it
+        # from WSL when opencli lives under /mnt/c:
+        #   1. If `node` is on the WSL Linux PATH, run the shim directly — JS
+        #      is portable, and the daemon is a separate Windows process the
+        #      CLI just talks to over localhost:19825.
+        #   2. Otherwise fall back to `cmd.exe /c opencli` interop, which
+        #      resolves against Windows PATH where node is installed.
+        # Some WSL distros disable interop (`appendWindowsPath=false` plus no
+        # binfmt registration), so cmd.exe isn't always reachable — we have to
+        # prefer path (1) when possible.
+        if shutil.which("node"):
+            return [bin_path, *args]
+        if shutil.which("cmd.exe"):
+            return ["cmd.exe", "/c", "opencli", *args]
+        raise OpenCLIError(
+            "opencli is at a Windows path but neither `node` (to run the shim) "
+            "nor `cmd.exe` (for WSL interop) is reachable. Install nodejs in "
+            "WSL or enable WSL interop."
         )
     return [bin_path, *args]
 
