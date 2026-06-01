@@ -34,6 +34,26 @@ def _safe_call(fn, *args, **kwargs) -> Any:
         return {"error": f"{type(exc).__name__}: {exc}"}
 
 
+def _to_num(value: Any) -> Any:
+    """Coerce akshare numeric-ish values (e.g. '3640753.0') to int/float."""
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return value
+    return int(f) if f.is_integer() else f
+
+
+def _to_pct(value: Any) -> Any:
+    """Coerce a percentage cell like '68.4' or '68.4%' to a float."""
+    if value is None:
+        return None
+    s = str(value).strip().replace("%", "")
+    try:
+        return float(s)
+    except ValueError:
+        return value
+
+
 def _try_em_hot_rank(symbol: str) -> Dict[str, Any]:
     try:
         import akshare as ak  # type: ignore
@@ -75,10 +95,13 @@ def _try_xueqiu_followers(symbol: str) -> Dict[str, Any]:
     except Exception as exc:  # noqa: BLE001
         return {"error": f"akshare not installed: {exc}"}
 
-    fn = getattr(ak, "stock_xueqiu_hot_follow", None)
-    if fn is None:
-        # Older akshare names
-        fn = getattr(ak, "stock_xueqiu_follow_em", None)
+    # akshare renamed this endpoint over releases. Current (1.18.x) name is
+    # stock_hot_follow_xq; keep the legacy names as fallbacks.
+    fn = (
+        getattr(ak, "stock_hot_follow_xq", None)
+        or getattr(ak, "stock_xueqiu_hot_follow", None)
+        or getattr(ak, "stock_xueqiu_follow_em", None)
+    )
     if fn is None:
         return {"error": "no xueqiu follower endpoint in this akshare build"}
 
@@ -89,7 +112,11 @@ def _try_xueqiu_followers(symbol: str) -> Dict[str, Any]:
         return {"error": "empty xueqiu follower dataset"}
 
     code_col = next((c for c in df.columns if c in ("代码", "股票代码", "code", "symbol")), None)
-    follow_col = next((c for c in df.columns if "粉丝" in c or c in ("followers",)), None)
+    # stock_hot_follow_xq exposes the follower count under 关注; older builds use 粉丝.
+    follow_col = next(
+        (c for c in df.columns if c in ("关注", "粉丝", "followers") or "粉丝" in c or "关注" in c),
+        None,
+    )
 
     if code_col is None or follow_col is None:
         return {"error": "xueqiu dataset missing required columns"}
@@ -100,7 +127,7 @@ def _try_xueqiu_followers(symbol: str) -> Dict[str, Any]:
         return {"info": "not in xueqiu hot follow list"}
 
     return {
-        "followers": int(matched.iloc[0][follow_col]) if str(matched.iloc[0][follow_col]).isdigit() else matched.iloc[0][follow_col],
+        "followers": _to_num(matched.iloc[0][follow_col]),
         "snapshot_at": datetime.now().strftime("%Y-%m-%d"),
     }
 
@@ -116,15 +143,49 @@ def _try_baidu_vote(symbol: str) -> Dict[str, Any]:
         return {"error": "akshare.stock_zh_vote_baidu not available"}
 
     target = symbol[-6:] if len(symbol) >= 6 and symbol[-6:].isdigit() else symbol
-    df = _safe_call(fn, symbol=target, indicator="今日")
+    # akshare's valid indicators are {"指数", "股票"} (older "今日" is rejected
+    # with a KeyError). An A-share quote is "股票".
+    df = _safe_call(fn, symbol=target, indicator="股票")
     if isinstance(df, dict) and "error" in df:
-        # Try without indicator
+        # last-ditch: default signature (indicator="指数")
         df = _safe_call(fn, symbol=target)
     if isinstance(df, dict) and "error" in df:
         return df
     if df is None or getattr(df, "empty", True):
         return {"info": "no baidu vote data for this symbol"}
 
+    return _parse_baidu_vote(df)
+
+
+def _parse_baidu_vote(df) -> Dict[str, Any]:
+    """Parse the baidu gushitong vote frame into a sentiment dict.
+
+    Current akshare schema is one row per period with columns
+    ``周期 / 看涨 / 看跌 / 看涨比例 / 看跌比例``. We surface the weekly split as
+    the headline bullish/bearish percentages and keep every period under
+    ``by_period``. Falls back to a generic key/value flatten for older shapes.
+    """
+    cols = set(getattr(df, "columns", []))
+    if {"看涨", "看跌"}.issubset(cols):
+        periods: Dict[str, Any] = {}
+        headline: Dict[str, Any] = {}
+        for _, row in df.iterrows():
+            period = str(row.get("周期", "")).strip()
+            entry = {
+                "bullish": _to_num(row.get("看涨")),
+                "bearish": _to_num(row.get("看跌")),
+                "bullish_pct": _to_pct(row.get("看涨比例")),
+                "bearish_pct": _to_pct(row.get("看跌比例")),
+            }
+            if period:
+                periods[period] = entry
+            if period in ("week", "周", "本周") and not headline:
+                headline = entry
+        if not headline and periods:
+            headline = next(iter(periods.values()))
+        return {**headline, "by_period": periods} if headline else {"by_period": periods}
+
+    # Fallback: generic key/value flatten (older / unknown schema)
     out: Dict[str, Any] = {}
     for _, row in df.iterrows():
         key = str(row.iloc[0]).strip() if len(row) > 0 else ""

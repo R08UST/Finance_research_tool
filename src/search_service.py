@@ -2594,8 +2594,16 @@ class SearchService:
         search_days: int,
         max_results: int,
         log_scope: str,
+        keep_undated: bool = False,
     ) -> SearchResponse:
-        """Hard-filter results by published_date recency and normalize date strings."""
+        """Hard-filter results by published_date recency and normalize date strings.
+
+        When ``keep_undated`` is True, results without a parseable publish date
+        are retained instead of dropped. Chinese aggregator/news pages (雪球,
+        东方财富, 同花顺, broker sites) are frequently undated, so for Chinese
+        relevance-mode searches dropping them would zero out otherwise relevant
+        hits. Old *dated* results are still filtered out.
+        """
         if not response.success or not response.results:
             return response
 
@@ -2611,6 +2619,19 @@ class SearchService:
         for item in response.results:
             published = self._normalize_news_publish_date(item.published_date)
             if published is None:
+                if keep_undated:
+                    filtered.append(
+                        SearchResult(
+                            title=item.title,
+                            snippet=item.snippet,
+                            url=item.url,
+                            source=item.source,
+                            published_date=None,
+                        )
+                    )
+                    if len(filtered) >= max_results:
+                        break
+                    continue
                 dropped_unknown += 1
                 continue
             if published < earliest:
@@ -2803,7 +2824,12 @@ class SearchService:
 
                 search_kwargs: Dict[str, Any] = {}
                 if isinstance(provider, TavilySearchProvider):
-                    search_kwargs["topic"] = "news"
+                    # Tavily's "news" topic skews hard toward English/global
+                    # newswire and tanks relevance for Chinese A-share queries
+                    # (returns unrelated foreign tickers). Use the default
+                    # ("general") topic when we prefer Chinese results.
+                    if not prefer_chinese:
+                        search_kwargs["topic"] = "news"
                 elif isinstance(provider, BraveSearchProvider):
                     search_kwargs.update(
                         self._brave_search_locale(
@@ -2818,6 +2844,7 @@ class SearchService:
                     search_days=search_days,
                     max_results=provider_max_results,
                     log_scope=f"{stock_code}:{provider.name}:stock_news",
+                    keep_undated=prefer_chinese,
                 )
                 had_provider_success = had_provider_success or bool(response.success)
 
