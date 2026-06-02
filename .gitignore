@@ -42,6 +42,9 @@ plugins/
 *.db
 *.sqlite
 *.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
 
 # Logs
 *.log
@@ -52,3 +55,4 @@ logs/
 !.claude-plugin/
 
 data/pdfs/
+.gstack/

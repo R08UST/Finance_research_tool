@@ -23,26 +23,36 @@ The skills under `ai_cli/skills/` are **plugin-distributed assets**, not Claude 
 
 Match user intent to skill name by reading the inventory below; do **not** guess from directory names alone.
 
-## Runtime — venv quirk on Windows hosts
+## Runtime — current working environment (read before touching the venv)
 
-The repo's `.venv/` was created from inside WSL on the maintainer's Windows machine. `pyvenv.cfg` points to `/usr/bin/python3.12`. Practical consequences:
+**Status (verified 2026-05-29): the env works. Do NOT rebuild it, do NOT create your own venv, do NOT fall back to a bare `python3`.** Just call the interpreter below through WSL.
 
-- **From PowerShell / cmd.exe on Windows**: `.venv\Scripts\python.exe` does not exist. Plain `python -m ai_cli ...` will hit the Microsoft Store stub and fail with exit 49. You **must** shell through WSL:
+- **The live interpreter is `.venv/bin/python`** — a uv-managed CPython **3.11.15** with `pandas 3.0.3` and `akshare 1.18.64` (plus the rest of the `data-cn` stack) installed and importable. This is the one and only interpreter that works for this repo.
+- **Ignore `pyvenv.cfg`** — it still claims `/usr/bin/python3.12`, but the venv was rebuilt with uv and the real interpreter is a symlink into `~/.local/share/uv/python/...`. The cfg line is stale cosmetics, not a problem.
+
+### How to run (canonical)
+
+- **From PowerShell / cmd.exe on Windows**: `.venv\Scripts\python.exe` does **not** exist (WSL-built venv), and plain `python -m ai_cli ...` hits the Microsoft Store stub (exit 49). Always shell through WSL with the explicit venv interpreter — **do not** use a `$PY` fallback that can silently resolve to system `python3` (which has neither pandas nor akshare and exits 3):
 
   ```bash
   wsl -e bash -lc "cd '/mnt/c/Users/<...>/Finance_research_tool' && .venv/bin/python -m ai_cli stock-data --codes 600519"
   ```
 
-- **From WSL, macOS, Linux**: standard pattern works:
+- **From WSL / macOS / Linux directly**: `.venv/bin/python -m ai_cli stock-data --codes 600519`.
 
-  ```bash
-  PY=$( [ -x .venv/bin/python ] && echo .venv/bin/python || command -v python3 || echo python )
-  "$PY" -m ai_cli stock-data --codes 600519
-  ```
+### Only if it is *actually* broken (exit 3 / `ModuleNotFoundError`)
 
-- **If `.venv/` is missing or broken**: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt` (POSIX) or rebuild from WSL on Windows.
+First confirm it's real: `.venv/bin/python -c "import pandas, akshare"`. If that imports cleanly, the env is fine — your problem is elsewhere (wrong interpreter, network, or a flaky data source), so don't rebuild.
 
-Every skill CLI is a subcommand of `python -m ai_cli`. Output is single-line JSON to stdout. Exit codes: `0` = at least one success, `1` = all failed, `2` = bad args, `3` = missing deps (usually means you're not in the venv).
+If `.venv/bin/python` genuinely doesn't exist or imports fail, rebuild with **uv** (the lockfile is `uv.lock`):
+
+```bash
+uv sync --extra data-cn        # base deps + the CN data stack
+```
+
+⚠️ **akshare is an optional extra (`data-cn` / `data-all`), not a base dependency.** Plain `uv sync` installs the core deps but leaves out akshare — and without akshare the K-line `history` slot and `analyze-disclosure` all fail (only the realtime `quote`, which comes from Tencent, still works). Always include `--extra data-cn` (or `--extra data-all` for HK/US extras too). POSIX fallback without uv: `python -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+
+Every skill CLI is a subcommand of `python -m ai_cli`. Output is single-line JSON to stdout. Exit codes: `0` = at least one success, `1` = all failed, `2` = bad args, `3` = missing deps (almost always means a wrong/empty interpreter — see above before rebuilding).
 
 ## Skill inventory
 
