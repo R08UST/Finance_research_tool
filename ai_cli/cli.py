@@ -915,6 +915,78 @@ def cmd_valuation_data(args: argparse.Namespace) -> int:
 
 
 # --------------------------------------------------------------------------
+# verify-data — exact Decimal verification + Benford fabrication check
+# --------------------------------------------------------------------------
+
+
+def cmd_verify_data(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools import rigor_tools as R
+    except ImportError as exc:
+        _emit({
+            "ok": False, "command": "verify-data", "as_of": _now_iso(),
+            "errors": [{"code": "DEPENDENCY_MISSING", "message": f"{type(exc).__name__}: {exc}"}],
+        })
+        return 3
+
+    mode = args.mode
+    if mode == "market-cap":
+        result = _safe_call(R.verify_market_cap, args.price, args.shares, args.reported, args.currency)
+    elif mode == "valuation":
+        result = _safe_call(R.verify_valuation, args.price, args.eps, args.bvps,
+                            args.fcf_per_share, args.dividend, args.revenue_per_share)
+    elif mode == "cross-validate":
+        result = _safe_call(R.cross_validate, args.field, json.loads(args.values),
+                            args.unit, args.tolerance)
+    elif mode == "benford":
+        result = _safe_call(R.benford_check, json.loads(args.values))
+    elif mode == "three-scenario":
+        result = _safe_call(R.three_scenario, args.price, args.eps, args.growth,
+                            args.pe, args.years, args.currency)
+    else:  # argparse 'required=True' makes this unreachable, but keep the contract
+        result = {"error": f"unknown mode: {mode}"}
+
+    has_error = isinstance(result, dict) and "error" in result
+    _emit({
+        "ok": not has_error,
+        "command": "verify-data",
+        "as_of": _now_iso(),
+        "mode": mode,
+        "result": result if not has_error else None,
+        "errors": [{"code": "VERIFY_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
+# quality-screen — 7 hard de-risk metrics (宁可漏网不可误杀)
+# --------------------------------------------------------------------------
+
+
+def cmd_quality_screen(args: argparse.Namespace) -> int:
+    try:
+        from src.agent.tools.quality_tools import screen_quality
+    except ImportError as exc:
+        _emit({
+            "ok": False, "command": "quality-screen-data", "as_of": _now_iso(),
+            "errors": [{"code": "DEPENDENCY_MISSING", "message": f"{type(exc).__name__}: {exc}"}],
+        })
+        return 3
+
+    codes = [c.strip() for c in (args.codes or "").split(",") if c.strip()]
+    results = [_safe_call(screen_quality, c) for c in codes]
+    any_ok = any(isinstance(r, dict) and "error" not in r for r in results)
+    _emit({
+        "ok": any_ok,
+        "command": "quality-screen-data",
+        "as_of": _now_iso(),
+        "results": results,
+        "errors": [] if any_ok else [{"code": "ALL_FAILED", "message": "no code screened"}],
+    })
+    return 0 if any_ok else 1
+
+
+# --------------------------------------------------------------------------
 # notebook-research
 # --------------------------------------------------------------------------
 
@@ -1363,6 +1435,43 @@ def _build_parser() -> argparse.ArgumentParser:
         help="可选 peer ticker 列表（逗号分隔）；省略时用内置 SaaS 同业池",
     )
     p_saas.set_defaults(func=cmd_saas_valuation_data)
+
+    p_ver = sub.add_parser(
+        "verify-data",
+        help="精确十进制验算（市值 / 估值 / 多源交叉 / Benford 造假检测 / 三情景），零依赖",
+    )
+    p_ver.add_argument(
+        "--mode", required=True,
+        choices=["market-cap", "valuation", "cross-validate", "benford", "three-scenario"],
+        help="验证类型",
+    )
+    p_ver.add_argument("--price", type=float, help="股价（market-cap / valuation / three-scenario）")
+    p_ver.add_argument("--shares", type=float, help="总股本（market-cap）")
+    p_ver.add_argument("--reported", type=float, help="报告市值（market-cap）")
+    p_ver.add_argument("--currency", default="", help="币种")
+    p_ver.add_argument("--eps", type=float, default=None, help="EPS（valuation / three-scenario）")
+    p_ver.add_argument("--bvps", type=float, default=None, help="每股净资产")
+    p_ver.add_argument("--fcf-per-share", dest="fcf_per_share", type=float, default=None)
+    p_ver.add_argument("--dividend", type=float, default=None, help="每股股息")
+    p_ver.add_argument("--revenue-per-share", dest="revenue_per_share", type=float, default=None)
+    p_ver.add_argument("--field", default="", help="字段名（cross-validate）")
+    p_ver.add_argument("--values", default=None,
+                       help="cross-validate: JSON {来源:数值}；benford: JSON 数值数组")
+    p_ver.add_argument("--unit", default="", help="单位（cross-validate）")
+    p_ver.add_argument("--tolerance", type=float, default=2.0, help="容差百分比（cross-validate）")
+    p_ver.add_argument("--growth", nargs=3, type=float, default=None,
+                       help="三情景年增速 乐观 中性 悲观，如 0.15 0.08 0.0")
+    p_ver.add_argument("--pe", nargs=3, type=float, default=None,
+                       help="三情景目标PE，如 25 20 15")
+    p_ver.add_argument("--years", type=int, default=3, help="预测期年数（three-scenario）")
+    p_ver.set_defaults(func=cmd_verify_data)
+
+    p_qs = sub.add_parser(
+        "quality-screen-data",
+        help="7 条去劣硬指标筛选（ROE / FCF / 利息覆盖 / 毛利 / 现金流质量 / 净利率 / 股本膨胀），含 A/B/C 置信分级",
+    )
+    p_qs.add_argument("--codes", required=True, help="代码逗号分隔（A 股 6 位走 akshare，其余走 yfinance）")
+    p_qs.set_defaults(func=cmd_quality_screen)
 
     # notebook-research subcommands
     p_init = sub.add_parser(

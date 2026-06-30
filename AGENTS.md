@@ -6,7 +6,7 @@ Guidance for AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, OpenCode, 
 
 A **data-layer** agent toolkit for A-share / HK / US equities, ETFs, open-end funds, portfolios, and backtests. The Python CLI under `ai_cli/` returns raw market data as JSON; the calling agent does all reasoning. **No `LLM_API_KEY` is required on this side** — you, the agent, are the analyst.
 
-15 skills live at `ai_cli/skills/<name>/SKILL.md`. Each SKILL.md is a self-contained contract: when to invoke, what CLI to run, how to interpret the bundle.
+18 skills live at `ai_cli/skills/<name>/SKILL.md`. Each SKILL.md is a self-contained contract: when to invoke, what CLI to run, how to interpret the bundle.
 
 ## Skill discovery — important
 
@@ -73,6 +73,9 @@ Every skill CLI is a subcommand of `python -m ai_cli`. Output is single-line JSO
 | `strategy-analysis` | 用 11 个内置策略（缠论 / SEPA / 龙头股 等）评估单只标的 | `strategy-analyze --code ... --strategy ...` |
 | `backtest` | 只读已存回测摘要（整体 / 按策略 / 按个股）+ `--list-strategies` | `backtest-data ...` |
 | `notebook-research` | 把财报 PDF 推到 Google NotebookLM 做 RAG 深度研究（需 `notebook-init` 登录） | `notebook-sync --codes ...` |
+| `verify-data` | 精确十进制验算 + Benford 造假检测（市值 / 估值 / 多源交叉 / 三情景），零依赖 | `verify-data --mode ...` |
+| `quality-screen` | 7 条去劣硬指标筛掉「非一流」公司 + A/B/C 数据置信分级（宁可漏网不可误杀） | `quality-screen-data --codes ...` |
+| `bottleneck-hunter` | 供应链瓶颈猎手方法论（无 CLI）——从物理咽喉反向找 Layer 2/3 隐形冠军 | —（方法论 skill） |
 
 Authoritative description per skill is in its SKILL.md frontmatter — read that, not this table, when picking parameters.
 
@@ -115,3 +118,13 @@ Per-user, per-project memory is at `~/.claude/projects/<project-slug>/memory/MEM
 ## House style for analysis
 
 The maintainer prefers structural / supply-chain framing — "which layer of the industry chain gets repriced, which upstream node benefits" — over single-name K-line / price-action material. When a stock has a structural story (AI 语料, HBM, fab capex, hyperscaler orders, foundry yields, lead times, regulatory catalyst), lead with that; technicals are a short-term overlay, not the headline.
+
+### Information-confidence grading (A/B/C)
+
+When a conclusion rests on data of uneven reliability, grade and **state** the confidence — don't let a thin-data verdict read as a firm one:
+
+- **A — 数据充裕**: 上市多年、口径清晰。正常下结论，但警惕**共识陷阱**——所有指标都清晰不代表真的确定。
+- **B — 需推算**: 数据有限。给每个推算指标标置信度；判断按数据可靠性加权。
+- **C — 信息稀缺**: 不勉强填满表格。诚实标「数据不足无法判断 / 灰色地带，需补一手信息」。**「资料少」不等于「看不懂」，更不等于「否决」**——别因为填不满表格就判否。
+
+`quality-screen` (`confidence` 字段) 和 `verify-data` (Benford `sample_size` < 50 → `ok: null`) 已机器化输出这个分级；其余 skill 在散文里手动标注。`{"error": ...}` slot 同理——缺数据就说缺，不要绕着它编。
