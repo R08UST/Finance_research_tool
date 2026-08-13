@@ -30,6 +30,7 @@ dependencies = [
   "exchange-calendars>=4.5.0",
   "json-repair>=0.55.1",
   "pypinyin>=0.50.0",
+  "chinese-calendar>=1.10",  # 盯盘定时任务的交易日守卫(tools/is_trading_day.py)
 ]
 
 [project.optional-dependencies]

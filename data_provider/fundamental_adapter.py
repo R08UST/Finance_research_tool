@@ -413,6 +413,62 @@ class AkshareFundamentalAdapter:
         result["status"] = "partial" if has_content else "not_supported"
         return result
 
+    @staticmethod
+    def _parse_fflow_klines(klines: List[str]) -> Optional[Dict[str, Any]]:
+        """Parse eastmoney fflow daykline rows into main-force net inflow.
+
+        Each row is CSV: 日期,主力净流入净额,小单,中单,大单,超大单,...占比...,收盘价,涨跌幅.
+        col[1] is 主力净流入-净额 (= 大单 + 超大单). Returns the latest day plus
+        5d/10d cumulative sums (¥), or None if nothing parseable.
+        """
+        vals: List[float] = []
+        for row in klines:
+            parts = str(row).split(",")
+            try:
+                vals.append(float(parts[1]))
+            except (IndexError, ValueError):
+                continue
+        if not vals:
+            return None
+        return {
+            "main_net_inflow": vals[-1],
+            "inflow_5d": sum(vals[-5:]),
+            "inflow_10d": sum(vals[-10:]),
+        }
+
+    def _fetch_main_fund_flow(self, stock_code: str) -> Optional[Dict[str, Any]]:
+        """Fetch daily main-force fund flow directly from eastmoney over HTTP.
+
+        akshare's stock_individual_fund_flow hardcodes ``https://push2his.eastmoney.com``,
+        which some networks (incl. the WSL host this repo's watch tasks run on) drop at
+        the TLS layer with RemoteDisconnected; the same host over http answers fine.
+        ponytail: one direct http call beats akshare's drifted https wrapper + its
+        5 wrong-signature candidates (individual_fund_flow now requires a `market` arg).
+        """
+        code = _normalize_code(stock_code)
+        if len(code) != 6 or not code.isdigit():
+            return None
+        secid = f"{'1' if code[0] == '6' else '0'}.{code}"  # 6xx = SH(1); else SZ/BJ(0)
+        try:
+            import requests
+            resp = requests.get(
+                "http://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get",
+                params={
+                    "secid": secid,
+                    "klt": "101",
+                    "lmt": "20",
+                    "fields1": "f1,f2,f3,f7",
+                    "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65",
+                },
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=4,
+            )
+            klines = ((resp.json() or {}).get("data") or {}).get("klines") or []
+        except Exception as exc:  # fail-open, never raise to caller
+            logger.debug("main fund flow http fetch failed for %s: %s", stock_code, exc)
+            return None
+        return self._parse_fflow_klines(klines)
+
     def get_capital_flow(self, stock_code: str, top_n: int = 5) -> Dict[str, Any]:
         """
         Return stock + sector capital flow.
@@ -425,48 +481,19 @@ class AkshareFundamentalAdapter:
             "errors": [],
         }
 
-        stock_df, stock_source, stock_errors = self._call_df_candidates([
-            ("stock_individual_fund_flow", {"stock": stock_code}),
-            ("stock_individual_fund_flow", {"symbol": stock_code}),
-            ("stock_individual_fund_flow", {}),
-            ("stock_main_fund_flow", {"symbol": stock_code}),
-            ("stock_main_fund_flow", {}),
-        ])
-        result["errors"].extend(stock_errors)
-        if stock_df is not None:
-            row = _extract_latest_row(stock_df, stock_code)
-            if row is not None:
-                net_inflow = _safe_float(_pick_by_keywords(row, ["主力净流入", "净流入", "净额"]))
-                inflow_5d = _safe_float(_pick_by_keywords(row, ["5日", "五日"]))
-                inflow_10d = _safe_float(_pick_by_keywords(row, ["10日", "十日"]))
-                result["stock_flow"] = {
-                    "main_net_inflow": net_inflow,
-                    "inflow_5d": inflow_5d,
-                    "inflow_10d": inflow_10d,
-                }
-                result["source_chain"].append(f"capital_stock:{stock_source}")
+        stock_flow = self._fetch_main_fund_flow(stock_code)
+        if stock_flow is not None:
+            result["stock_flow"] = stock_flow
+            result["source_chain"].append("capital_stock:push2his_daykline")
+        else:
+            result["errors"].append("stock_individual_fund_flow:unreachable")
 
-        sector_df, sector_source, sector_errors = self._call_df_candidates([
-            ("stock_sector_fund_flow_rank", {}),
-            ("stock_sector_fund_flow_summary", {}),
-        ])
-        result["errors"].extend(sector_errors)
-        if sector_df is not None:
-            name_col = next((c for c in sector_df.columns if any(k in str(c) for k in ("板块", "行业", "名称", "name"))), None)
-            flow_col = next((c for c in sector_df.columns if any(k in str(c) for k in ("净流入", "主力", "flow", "净额"))), None)
-            if name_col and flow_col:
-                work_df = sector_df[[name_col, flow_col]].copy()
-                work_df[flow_col] = pd.to_numeric(work_df[flow_col], errors="coerce")
-                work_df = work_df.dropna(subset=[flow_col])
-                top_df = work_df.nlargest(top_n, flow_col)
-                bottom_df = work_df.nsmallest(top_n, flow_col)
-                result["sector_rankings"] = {
-                    "top": [{"name": _safe_str(r[name_col]), "net_inflow": float(r[flow_col])} for _, r in top_df.iterrows()],
-                    "bottom": [{"name": _safe_str(r[name_col]), "net_inflow": float(r[flow_col])} for _, r in bottom_df.iterrows()],
-                }
-                result["source_chain"].append(f"capital_sector:{sector_source}")
-
-        has_content = bool(result["stock_flow"] or result["sector_rankings"]["top"] or result["sector_rankings"]["bottom"])
+        # ponytail: sector rankings dropped from the hot path. The akshare
+        # stock_sector_fund_flow_* endpoints hit push2.eastmoney (realtime), which
+        # the WSL watch host blocks — each call takes ~10s to fail via internal
+        # retries, blowing the block's timeout budget and discarding the good
+        # stock_flow above. Add it back only behind its own working http source.
+        has_content = bool(result["stock_flow"])
         result["status"] = "partial" if has_content else "not_supported"
         return result
 

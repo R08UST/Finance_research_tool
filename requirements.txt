@@ -29,6 +29,9 @@ json-repair>=0.55.1
 # Used by name-to-code resolver — kept because data_tools imports a util chain
 pypinyin>=0.50.0
 
+# Trading-day guard for the scheduled watch reports (tools/is_trading_day.py)
+chinese-calendar>=1.10
+
 
 # -----------------------------------------------------------------------------
 # Data-source backends — ALL OPTIONAL.

@@ -2272,6 +2272,11 @@ class DataFetcherManager:
         config = get_config()
         stock_code = normalize_stock_code(stock_code)
         timeout = float(budget_seconds if budget_seconds is not None else config.fundamental_fetch_timeout_seconds)
+        # capital_flow makes one direct http fetch (push2his daykline); a cold TCP
+        # connect runs ~1.4s, so the 0.8s fundamental default would discard a good
+        # result. Floor the budget above the fetch's own 4s timeout.
+        if budget_seconds is None:
+            timeout = max(timeout, 5.0)
         if _market_tag(stock_code) != "cn" or _is_etf_code(stock_code):
             return self._build_fundamental_block(
                 "not_supported",

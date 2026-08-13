@@ -43,6 +43,19 @@ from tenacity import (
 
 from patch.eastmoney_patch import eastmoney_patch
 from src.config import get_config
+
+# Transient network errors raised by akshare's underlying `requests` calls.
+# NOTE: requests.exceptions.ConnectionError is NOT a subclass of the builtin
+# ConnectionError, so both must be listed explicitly for tenacity to retry.
+# Eastmoney endpoints (e.g. stock_cyq_em chip distribution) intermittently
+# reset the connection (RemoteDisconnected) under light anti-bot throttling.
+_TRANSIENT_NET_EXC = (
+    requests.exceptions.ConnectionError,
+    requests.exceptions.Timeout,
+    requests.exceptions.ChunkedEncodingError,
+    ConnectionError,
+    TimeoutError,
+)
 from .base import BaseFetcher, DataFetchError, RateLimitError, STANDARD_COLUMNS, is_bse_code, is_st_stock, is_kc_cy_stock, normalize_stock_code
 from .realtime_types import (
     UnifiedRealtimeQuote, ChipDistribution, RealtimeSource,
@@ -1443,10 +1456,26 @@ class AkshareFetcher(BaseFetcher):
             circuit_breaker.record_failure(sina_key, str(e))
             return None
     
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=8),
+        retry=retry_if_exception_type(_TRANSIENT_NET_EXC),
+        before_sleep=before_sleep_log(logger, logging.WARNING),
+        reraise=True,
+    )
+    def _fetch_chip_raw(self, stock_code: str) -> "pd.DataFrame":
+        """Call ak.stock_cyq_em with retry on transient connection resets.
+
+        Eastmoney drops ~1 in 8 chip requests with RemoteDisconnected; without
+        a retry a single blip turns the whole chip slot into "no data".
+        """
+        import akshare as ak
+        return ak.stock_cyq_em(symbol=stock_code)
+
     def get_chip_distribution(self, stock_code: str) -> Optional[ChipDistribution]:
         """
         获取筹码分布数据
-        
+
         数据来源：ak.stock_cyq_em()
         包含：获利比例、平均成本、筹码集中度
         
@@ -1483,9 +1512,9 @@ class AkshareFetcher(BaseFetcher):
             logger.info(f"[API调用] ak.stock_cyq_em(symbol={stock_code}) 获取筹码分布...")
             import time as _time
             api_start = _time.time()
-            
-            df = ak.stock_cyq_em(symbol=stock_code)
-            
+
+            df = self._fetch_chip_raw(stock_code)
+
             api_elapsed = _time.time() - api_start
             
             if df.empty:
