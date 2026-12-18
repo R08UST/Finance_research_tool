@@ -649,7 +649,7 @@ def _handle_get_capital_flow(stock_code: str) -> dict:
         return {
             "stock_code": stock_code,
             "status": "not_supported",
-            "note": "Capital flow data is only available for A-share stocks (not ETFs/indices).",
+            "note": "Capital flow data is only available for A-share stocks and exchange-traded ETFs.",
         }
 
     data = ctx.get("data", {})
@@ -657,7 +657,7 @@ def _handle_get_capital_flow(stock_code: str) -> dict:
     sector_rankings = data.get("sector_rankings") or {}
     errors = ctx.get("errors") or []
 
-    return {
+    out = {
         "stock_code": stock_code,
         "status": status,
         "main_net_inflow": stock_flow.get("main_net_inflow"),
@@ -669,15 +669,26 @@ def _handle_get_capital_flow(stock_code: str) -> dict:
         },
         "errors": errors,
     }
+    for extra_key in (
+        "latest_date",
+        "small_net_inflow",
+        "medium_net_inflow",
+        "large_net_inflow",
+        "super_large_net_inflow",
+        "main_net_inflow_pct",
+    ):
+        if stock_flow.get(extra_key) is not None:
+            out[extra_key] = stock_flow[extra_key]
+    return out
 
 
 get_capital_flow_tool = ToolDefinition(
     name="get_capital_flow",
     description=(
-        "Get main-force (主力) capital flow data for an A-share stock. "
-        "Returns today's net inflow, 5-day and 10-day cumulative inflows, "
+        "Get main-force (主力) capital flow data for an A-share stock or ETF. "
+        "Returns today's net inflow (with order-size breakdown), 5-day and 10-day cumulative inflows, "
         "and top sector-level capital flow rankings. "
-        "Only supported for A-share individual stocks (not ETFs, indices, HK, or US stocks)."
+        "Supported for A-share stocks and exchange-traded ETFs (not indices, HK, or US stocks)."
     ),
     parameters=[
         ToolParameter(

@@ -324,3 +324,20 @@ def _handle_get_etf_share_flow(code: str, days: int = 30) -> Dict[str, Any]:
         }
 
     return {"error": "no etf share-flow endpoint matched in this akshare build"}
+
+
+# ============================================================
+# ETF Cash Dividend History (场内 ETF 分红记录)
+# ============================================================
+
+def _handle_get_etf_dividend(code: str, max_events: int = 8) -> Dict[str, Any]:
+    """Fetch historical & announced per-unit cash dividends for a China ETF."""
+    from data_provider.fundamental_adapter import AkshareFundamentalAdapter
+
+    symbol = _normalize_symbol(code)
+    if not symbol:
+        return {"error": "code is required"}
+    try:
+        return AkshareFundamentalAdapter().get_etf_dividend(symbol, max_events=max_events)
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {exc}"}

@@ -203,5 +203,36 @@ class BaiduVoteTests(unittest.TestCase):
         self.assertEqual(out["bearish"], 50)
 
 
+class MarginFinancingTests(unittest.TestCase):
+    def test_try_margin_financing_normalizes_symbol_and_returns_payload(self):
+        seen = {}
+
+        def fake_fetch(symbol):
+            seen["symbol"] = symbol
+            return {
+                "as_of": "2026-12-17",
+                "code": symbol,
+                "margin_balance": 14725558742.0,
+                "margin_net_buy": 75525999.0,
+                "source": "eastmoney:RPTA_WEB_RZRQ_GGMX",
+            }
+
+        with _Patch("_fetch_margin_financing_payload", fake_fetch):
+            out = st._try_margin_financing("600519.SH")
+        self.assertEqual(seen["symbol"], "600519")
+        self.assertEqual(out["margin_balance"], 14725558742.0)
+
+    def test_handle_get_sentiment_includes_margin_financing_signal(self):
+        with (
+            _Patch("_try_em_hot_rank", lambda s: {"rank": 5}),
+            _Patch("_try_xueqiu_followers", lambda s: {"followers": 1000}),
+            _Patch("_try_baidu_vote", lambda s: {"bullish_pct": 60.0}),
+            _Patch("_try_margin_financing", lambda s: {"as_of": "2026-12-17", "margin_net_buy": 123.0}),
+        ):
+            out = st._handle_get_sentiment("SH600519")
+        self.assertIn("margin_financing", out["signals"])
+        self.assertEqual(out["signals"]["margin_financing"]["margin_net_buy"], 123.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -2277,7 +2277,7 @@ class DataFetcherManager:
         # result. Floor the budget above the fetch's own 4s timeout.
         if budget_seconds is None:
             timeout = max(timeout, 5.0)
-        if _market_tag(stock_code) != "cn" or _is_etf_code(stock_code):
+        if _market_tag(stock_code) != "cn":
             return self._build_fundamental_block(
                 "not_supported",
                 {},

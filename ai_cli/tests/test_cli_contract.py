@@ -65,6 +65,7 @@ def _patch_all_tools():
     stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_premium", return_value={"code": "510300"}))
     stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_tracking_error", return_value={"code": "510300"}))
     stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_share_flow", return_value={"code": "510300"}))
+    stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_dividend", return_value={"code": "510300", "events": []}))
     stack.enter_context(patch("src.agent.tools.search_tools._handle_search_stock_news", return_value=_NEWS))
     return stack
 

@@ -27,6 +27,22 @@ class ParseFflowKlinesTests(unittest.TestCase):
         out = FundamentalAdapter._parse_fflow_klines([row])
         self.assertEqual(out["main_net_inflow"], 952045008.0)
         self.assertEqual(out["main_net_inflow"], 112765328.0 + 839279680.0)
+        self.assertEqual(out["latest_date"], "2026-07-10")
+        self.assertEqual(out["small_net_inflow"], -531731872.0)
+        self.assertEqual(out["medium_net_inflow"], -420313152.0)
+        self.assertEqual(out["large_net_inflow"], 112765328.0)
+        self.assertEqual(out["super_large_net_inflow"], 839279680.0)
+        self.assertEqual(out["main_net_inflow_pct"], 16.39)
+
+    def test_eastmoney_secid_maps_sh_etf_and_stocks_correctly(self):
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("600519"), "1.600519")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("510300"), "1.510300")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("515080.SH"), "1.515080")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("588000"), "1.588000")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("159883"), "0.159883")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("002050"), "0.002050")
+        self.assertEqual(FundamentalAdapter._to_eastmoney_secid("300750"), "0.300750")
+        self.assertIsNone(FundamentalAdapter._to_eastmoney_secid("AAPL"))
 
     def test_5d_10d_cumulative_sums(self):
         # 12 days, col[1] = 1.0 .. 12.0

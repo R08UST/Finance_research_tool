@@ -392,9 +392,13 @@ def _not_applicable_reason(slot: str, market: str, kind: str) -> Optional[str]:
         )
     if slot in ("quote", "history", "trend"):
         return None
-    if slot in ("chip", "capital_flow"):
+    if slot == "chip":
         if market != "cn" or kind != "stock":
             return f"{slot} 仅支持 A 股个股"
+        return None
+    if slot == "capital_flow":
+        if market != "cn" or kind not in ("stock", "etf"):
+            return "capital_flow 仅支持 A 股个股 / 场内 ETF"
         return None
     if slot in ("disclosure", "sentiment"):
         if market != "cn" or kind != "stock":
@@ -783,8 +787,10 @@ def _shape_slot(slot: str, raw: Any, detail: str) -> Any:
 
     if slot == "capital_flow":
         return _pick(raw, (
-            "stock_code", "status", "main_net_inflow", "inflow_5d",
-            "inflow_10d", "sector_rankings",
+            "stock_code", "status", "latest_date", "main_net_inflow",
+            "main_net_inflow_pct", "inflow_5d", "inflow_10d",
+            "super_large_net_inflow", "large_net_inflow",
+            "medium_net_inflow", "small_net_inflow", "sector_rankings",
         ))
 
     if slot == "quality_screen":

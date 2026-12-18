@@ -415,26 +415,64 @@ class AkshareFundamentalAdapter:
 
     @staticmethod
     def _parse_fflow_klines(klines: List[str]) -> Optional[Dict[str, Any]]:
-        """Parse eastmoney fflow daykline rows into main-force net inflow.
+        """Parse eastmoney fflow daykline rows into main-force net inflow + order breakdown.
 
-        Each row is CSV: 日期,主力净流入净额,小单,中单,大单,超大单,...占比...,收盘价,涨跌幅.
+        Each row is CSV:
+        日期,主力净流入净额,小单净流入,中单净流入,大单净流入,超大单净流入,
+        主力净占比,小单净占比,中单净占比,大单净占比,超大单净占比,收盘价,涨跌幅,...
         col[1] is 主力净流入-净额 (= 大单 + 超大单). Returns the latest day plus
-        5d/10d cumulative sums (¥), or None if nothing parseable.
+        5d/10d cumulative sums (¥) and latest-day order-size breakdown, or None if
+        nothing parseable.
         """
         vals: List[float] = []
+        last_parts: List[str] = []
         for row in klines:
             parts = str(row).split(",")
             try:
                 vals.append(float(parts[1]))
+                last_parts = parts
             except (IndexError, ValueError):
                 continue
         if not vals:
             return None
-        return {
+
+        def _col_float(parts: List[str], idx: int) -> Optional[float]:
+            if idx >= len(parts):
+                return None
+            return _safe_float(parts[idx])
+
+        out: Dict[str, Any] = {
             "main_net_inflow": vals[-1],
             "inflow_5d": sum(vals[-5:]),
             "inflow_10d": sum(vals[-10:]),
         }
+        if last_parts and last_parts[0].strip():
+            out["latest_date"] = last_parts[0].strip()
+        breakdown_cols = (
+            ("small_net_inflow", 2),
+            ("medium_net_inflow", 3),
+            ("large_net_inflow", 4),
+            ("super_large_net_inflow", 5),
+            ("main_net_inflow_pct", 6),
+        )
+        for key, idx in breakdown_cols:
+            val = _col_float(last_parts, idx)
+            if val is not None:
+                out[key] = val
+        return out
+
+    @staticmethod
+    def _to_eastmoney_secid(stock_code: str) -> Optional[str]:
+        """Map 6-digit A-share stock or exchange-traded ETF code to EastMoney secid.
+
+        Shanghai (1.): 6xxxxx stocks, 5xxxxx ETFs/funds, 90xxxx B-shares.
+        Shenzhen/Beijing (0.): 0xxxxx, 3xxxxx, 15/16/18xxxx ETFs, 4/8/92xxxx BSE.
+        """
+        code = _normalize_code(stock_code)
+        if len(code) != 6 or not code.isdigit():
+            return None
+        market = "1" if code.startswith(("5", "6", "90")) else "0"
+        return f"{market}.{code}"
 
     def _fetch_main_fund_flow(self, stock_code: str) -> Optional[Dict[str, Any]]:
         """Fetch daily main-force fund flow directly from eastmoney over HTTP.
@@ -445,10 +483,9 @@ class AkshareFundamentalAdapter:
         ponytail: one direct http call beats akshare's drifted https wrapper + its
         5 wrong-signature candidates (individual_fund_flow now requires a `market` arg).
         """
-        code = _normalize_code(stock_code)
-        if len(code) != 6 or not code.isdigit():
+        secid = self._to_eastmoney_secid(stock_code)
+        if not secid:
             return None
-        secid = f"{'1' if code[0] == '6' else '0'}.{code}"  # 6xx = SH(1); else SZ/BJ(0)
         try:
             import requests
             resp = requests.get(
@@ -557,3 +594,240 @@ class AkshareFundamentalAdapter:
         result["status"] = "ok"
         result["source_chain"].append(f"dragon_tiger:{source}")
         return result
+
+    @staticmethod
+    def _query_eastmoney_datacenter(
+        report_name: str,
+        filter_expr: str,
+        *,
+        sort_columns: Optional[str] = None,
+        sort_types: int = -1,
+        page_size: int = 10,
+        timeout: float = 6.0,
+    ) -> Optional[List[Dict[str, Any]]]:
+        """Query EastMoney datacenter-web v1 table API (fail-open).
+
+        Returns the list of row dicts (possibly empty when the ticker has no
+        records) or ``None`` when the HTTP request / API response fails.
+        """
+        import requests
+
+        params: Dict[str, Any] = {
+            "reportName": report_name,
+            "columns": "ALL",
+            "filter": filter_expr,
+            "pageNumber": 1,
+            "pageSize": max(1, int(page_size)),
+        }
+        if sort_columns:
+            params["sortColumns"] = sort_columns
+            params["sortTypes"] = sort_types
+
+        try:
+            resp = requests.get(
+                "https://datacenter-web.eastmoney.com/api/data/v1/get",
+                params=params,
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=timeout,
+            )
+            if resp.status_code != 200:
+                logger.debug(
+                    "eastmoney datacenter %s HTTP %s", report_name, resp.status_code
+                )
+                return None
+            body = resp.json() or {}
+        except Exception as exc:  # fail-open
+            logger.debug("eastmoney datacenter %s failed: %s", report_name, exc)
+            return None
+
+        # code == 9201 ("返回数据为空") is a normal empty result for ineligible tickers.
+        if not body.get("success"):
+            if body.get("code") == 9201:
+                return []
+            logger.debug(
+                "eastmoney datacenter %s error: code=%s msg=%s",
+                report_name, body.get("code"), body.get("message"),
+            )
+            return None
+
+        data = (body.get("result") or {}).get("data")
+        if not isinstance(data, list):
+            return []
+        return [row for row in data if isinstance(row, dict)]
+
+    @staticmethod
+    def _parse_margin_financing_rows(rows: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """Parse EastMoney ``RPTA_WEB_RZRQ_GGMX`` margin-financing rows into normalized metrics."""
+        valid: List[Tuple[str, Dict[str, Any]]] = []
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            dt = _normalize_report_date(row.get("DATE"))
+            if not dt:
+                continue
+            valid.append((dt, row))
+        if not valid:
+            return None
+
+        valid.sort(key=lambda item: item[0], reverse=True)
+        latest_date, latest = valid[0]
+
+        history: List[Dict[str, Any]] = []
+        for dt, row in valid[:5]:
+            history.append({
+                "date": dt,
+                "margin_balance": _safe_float(row.get("RZYE")),
+                "margin_net_buy": _safe_float(row.get("RZJME")),
+                "short_balance": _safe_float(row.get("RQYE")),
+                "total_balance": _safe_float(row.get("RZRQYE")),
+            })
+
+        return {
+            "as_of": latest_date,
+            "code": _normalize_code(latest.get("SCODE")),
+            "name": _safe_str(latest.get("SECNAME")) or None,
+            "margin_balance": _safe_float(latest.get("RZYE")),
+            "margin_balance_ratio_pct": _safe_float(latest.get("RZYEZB")),
+            "margin_balance_chg_pct": _safe_float(latest.get("FIN_BALANCE_GR")),
+            "margin_buy": _safe_float(latest.get("RZMRE")),
+            "margin_repay": _safe_float(latest.get("RZCHE")),
+            "margin_net_buy": _safe_float(latest.get("RZJME")),
+            "margin_net_buy_3d": _safe_float(latest.get("RZJME3D")),
+            "margin_net_buy_5d": _safe_float(latest.get("RZJME5D")),
+            "margin_net_buy_10d": _safe_float(latest.get("RZJME10D")),
+            "short_balance": _safe_float(latest.get("RQYE")),
+            "short_volume": _safe_float(latest.get("RQYL")),
+            "short_net_sell_volume": _safe_float(latest.get("RQJMG")),
+            "total_balance": _safe_float(latest.get("RZRQYE")),
+            "currency": "CNY",
+            "source": "eastmoney:RPTA_WEB_RZRQ_GGMX",
+            "history": history,
+        }
+
+    def get_margin_financing(self, stock_code: str, limit: int = 10) -> Dict[str, Any]:
+        """Fetch recent A-share margin financing & securities lending records (融资融券)."""
+        code = _normalize_code(stock_code)
+        if len(code) != 6 or not code.isdigit():
+            return {"error": f"invalid A-share code for margin financing: {stock_code}"}
+
+        rows = self._query_eastmoney_datacenter(
+            "RPTA_WEB_RZRQ_GGMX",
+            f'(SCODE="{code}")',
+            sort_columns="DATE",
+            sort_types=-1,
+            page_size=limit,
+        )
+        if rows is None:
+            return {"error": "eastmoney margin financing endpoint unavailable"}
+        if not rows:
+            return {"info": "no margin financing data (not margin-eligible or unavailable)"}
+
+        parsed = self._parse_margin_financing_rows(rows)
+        if parsed is None:
+            return {"info": "no parseable margin financing records"}
+        return parsed
+
+    @staticmethod
+    def _build_etf_dividend_payload(
+        rows: List[Dict[str, Any]],
+        stock_code: str,
+        max_events: int = 8,
+        *,
+        today: Optional[datetime] = None,
+    ) -> Dict[str, Any]:
+        """Parse EastMoney ``RPT_F10_FUND_DIVIDEND`` rows into per-unit ETF cash dividends.
+
+        Unlike A-share stocks (which report per-10-shares ``PRETAX_BONUS_RMB``),
+        ETF fund dividends report per-unit cash distribution directly in
+        ``DIVIDEND`` / ``UNIT_DIVIDEND`` (no ``/ 10``).
+        """
+        now_date = (today or datetime.now()).date()
+        ttm_start_date = now_date - timedelta(days=365)
+        dedupe_keys = set()
+        events: List[Dict[str, Any]] = []
+
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            raw_div = row.get("DIVIDEND")
+            per_unit = _safe_float(raw_div)
+            if per_unit is None:
+                unit_text = _safe_str(row.get("UNIT_DIVIDEND")).replace("元", "").strip()
+                per_unit = _safe_float(unit_text)
+            if per_unit is None or per_unit <= 0:
+                continue
+
+            ex_dt = _safe_datetime(row.get("EXCHANGE_EXDIVIDENDDATE"))
+            record_dt = _safe_datetime(row.get("RECORD_DATE_YY"))
+            pay_dt = _safe_datetime(row.get("EXCHANGE_PAYDATE"))
+            notice_dt = _safe_datetime(row.get("NOTICE_DATE"))
+            event_dt = ex_dt or record_dt or notice_dt
+            if event_dt is None:
+                continue
+
+            event_date = event_dt.date()
+            dedupe_key = (event_date.isoformat(), round(per_unit, 6))
+            if dedupe_key in dedupe_keys:
+                continue
+            dedupe_keys.add(dedupe_key)
+
+            events.append({
+                "event_date": event_date.isoformat(),
+                "ex_dividend_date": ex_dt.date().isoformat() if ex_dt else None,
+                "record_date": record_dt.date().isoformat() if record_dt else None,
+                "pay_date": pay_dt.date().isoformat() if pay_dt else None,
+                "announcement_date": notice_dt.date().isoformat() if notice_dt else None,
+                "cash_dividend_per_unit": round(per_unit, 6),
+                "upcoming": event_date > now_date,
+                "currency": "CNY",
+            })
+
+        if not events:
+            return {}
+
+        events.sort(key=lambda item: item.get("event_date") or "", reverse=True)
+        ttm_events = [
+            item for item in events
+            if (dt := _safe_datetime(item.get("event_date"))) is not None
+            and ttm_start_date <= dt.date() <= now_date
+        ]
+        upcoming_events = [item for item in events if item.get("upcoming")]
+
+        return {
+            "code": _normalize_code(stock_code),
+            "events": events[:max(1, max_events)],
+            "total_events_fetched": len(events),
+            "upcoming_count": len(upcoming_events),
+            "ttm_event_count": len(ttm_events),
+            "ttm_cash_dividend_per_unit": (
+                round(sum(float(item["cash_dividend_per_unit"]) for item in ttm_events), 6)
+                if ttm_events else None
+            ),
+            "coverage": "etf_cash_dividend_per_unit",
+            "currency": "CNY",
+            "source": "eastmoney:RPT_F10_FUND_DIVIDEND",
+            "as_of": now_date.isoformat(),
+        }
+
+    def get_etf_dividend(self, stock_code: str, max_events: int = 8) -> Dict[str, Any]:
+        """Fetch historical & announced cash dividend distributions for a China ETF."""
+        code = _normalize_code(stock_code)
+        if len(code) != 6 or not code.isdigit():
+            return {"error": f"invalid ETF code for dividend lookup: {stock_code}"}
+
+        rows = self._query_eastmoney_datacenter(
+            "RPT_F10_FUND_DIVIDEND",
+            f'(SECURITY_CODE="{code}")',
+            sort_columns="EXCHANGE_EXDIVIDENDDATE",
+            sort_types=-1,
+            page_size=max(20, max_events * 2),
+        )
+        if rows is None:
+            return {"error": "eastmoney ETF dividend endpoint unavailable"}
+        if not rows:
+            return {"code": code, "events": [], "info": "no dividend history for this ETF"}
+
+        payload = self._build_etf_dividend_payload(rows, code, max_events=max_events)
+        if not payload:
+            return {"code": code, "events": [], "info": "no parseable cash dividend events"}
+        return payload

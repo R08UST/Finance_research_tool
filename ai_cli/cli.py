@@ -226,6 +226,7 @@ def _build_stock_bundle(code: str, args: argparse.Namespace, kind: str = "stock"
             _handle_get_etf_premium,
             _handle_get_etf_tracking_error,
             _handle_get_etf_share_flow,
+            _handle_get_etf_dividend,
         )
         bundle["nav"] = _safe_call(_handle_get_etf_nav, code, days=args.days)
         bundle["premium"] = _safe_call(_handle_get_etf_premium, code)
@@ -233,6 +234,7 @@ def _build_stock_bundle(code: str, args: argparse.Namespace, kind: str = "stock"
             _handle_get_etf_tracking_error, code, days=max(args.days, 120),
         )
         bundle["share_flow"] = _safe_call(_handle_get_etf_share_flow, code, days=30)
+        bundle["dividend"] = _safe_call(_handle_get_etf_dividend, code)
 
     info = bundle["info"] if isinstance(bundle["info"], dict) else {}
     stock_name = info.get("name") or code

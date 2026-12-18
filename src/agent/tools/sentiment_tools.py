@@ -13,7 +13,8 @@ Returned shape::
       "signals": {
         "em_hot_rank":      {"rank": 12, "title": "贵州茅台"} | {"error": "..."},
         "xueqiu_followers": {"followers": 354123, "snapshot_at": "2026-05-08"} | {...},
-        "baidu_vote":       {"bullish_pct": 68.4, "bearish_pct": 31.6} | {...}
+        "baidu_vote":       {"bullish_pct": 68.4, "bearish_pct": 31.6} | {...},
+        "margin_financing": {"as_of": "2026-12-17", "margin_balance": ..., "margin_net_buy": ...} | {...}
       }
     }
 """
@@ -322,6 +323,25 @@ def _parse_baidu_vote(df) -> Dict[str, Any]:
     return out
 
 
+def _fetch_margin_financing_payload(symbol: str) -> Dict[str, Any]:
+    """Fetch A-share margin financing & securities lending snapshot (融资融券)."""
+    from data_provider.fundamental_adapter import AkshareFundamentalAdapter
+
+    return AkshareFundamentalAdapter().get_margin_financing(symbol)
+
+
+def _try_margin_financing(symbol: str) -> Dict[str, Any]:
+    target = (symbol or "").strip().upper()
+    if "." in target:
+        target = target.split(".", 1)[0]
+    if target.startswith(("SH", "SZ", "BJ")):
+        target = target[2:]
+    res = _safe_call(_fetch_margin_financing_payload, target)
+    if not isinstance(res, dict):
+        return {"error": "unexpected margin financing response"}
+    return res
+
+
 def _handle_get_sentiment(code: str) -> Dict[str, Any]:
     code = (code or "").strip()
     if not code:
@@ -335,6 +355,7 @@ def _handle_get_sentiment(code: str) -> Dict[str, Any]:
         "em_hot_rank": _try_em_hot_rank(symbol),
         "xueqiu_followers": _try_xueqiu_followers(symbol),
         "baidu_vote": _try_baidu_vote(symbol),
+        "margin_financing": _try_margin_financing(symbol),
     }
 
     return {

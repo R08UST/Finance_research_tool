@@ -536,34 +536,62 @@ class AkshareFetcher(BaseFetcher):
     
     def _fetch_etf_data(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
         """
-        获取 ETF 基金历史数据
-        
-        数据来源：ak.fund_etf_hist_em()
-        
+        获取 ETF 基金历史数据（支持多源降级）
+
+        策略：
+        1. 优先尝试东方财富接口 (ak.fund_etf_hist_em)
+        2. 失败后尝试新浪财经接口 (ak.fund_etf_hist_sina)
+        3. 最后尝试腾讯财经接口 (ak.stock_zh_a_hist_tx)
+
         Args:
             stock_code: ETF 代码，如 '512400', '159883'
             start_date: 开始日期，格式 'YYYY-MM-DD'
             end_date: 结束日期，格式 'YYYY-MM-DD'
-            
+
         Returns:
             ETF 历史数据 DataFrame
         """
+        methods = [
+            (self._fetch_etf_data_em, "东方财富(ETF)"),
+            (self._fetch_etf_data_sina, "新浪财经(ETF)"),
+            (self._fetch_etf_data_tx, "腾讯财经(ETF)"),
+        ]
+
+        last_error = None
+        for fetch_method, source_name in methods:
+            try:
+                logger.info(f"[数据源] 尝试使用 {source_name} 获取 {stock_code}...")
+                df = fetch_method(stock_code, start_date, end_date)
+                if df is not None and not df.empty:
+                    logger.info(f"[数据源] {source_name} 获取成功")
+                    return df
+            except Exception as e:
+                last_error = e
+                logger.warning(f"[数据源] {source_name} 获取失败: {e}")
+
+        if isinstance(last_error, RateLimitError):
+            raise last_error
+        raise DataFetchError(f"Akshare 所有 ETF 渠道获取失败: {last_error}") from last_error
+
+    def _fetch_etf_data_em(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
+        """获取 ETF 历史数据（东方财富接口 ak.fund_etf_hist_em）。"""
         import akshare as ak
-        
+
         # 防封禁策略 1: 随机 User-Agent
         self._set_random_user_agent()
-        
+
         # 防封禁策略 2: 强制休眠
         self._enforce_rate_limit()
-        
-        logger.info(f"[API调用] ak.fund_etf_hist_em(symbol={stock_code}, period=daily, "
-                   f"start_date={start_date.replace('-', '')}, end_date={end_date.replace('-', '')}, adjust=qfq)")
-        
+
+        logger.info(
+            f"[API调用] ak.fund_etf_hist_em(symbol={stock_code}, period=daily, "
+            f"start_date={start_date.replace('-', '')}, end_date={end_date.replace('-', '')}, adjust=qfq)"
+        )
+
         try:
             import time as _time
             api_start = _time.time()
-            
-            # 调用 akshare 获取 ETF 日线数据
+
             df = ak.fund_etf_hist_em(
                 symbol=stock_code,
                 period="daily",
@@ -571,10 +599,9 @@ class AkshareFetcher(BaseFetcher):
                 end_date=end_date.replace('-', ''),
                 adjust="qfq"  # 前复权
             )
-            
+
             api_elapsed = _time.time() - api_start
-            
-            # 记录返回数据摘要
+
             if df is not None and not df.empty:
                 logger.info(f"[API返回] ak.fund_etf_hist_em 成功: 返回 {len(df)} 行数据, 耗时 {api_elapsed:.2f}s")
                 logger.info(f"[API返回] 列名: {list(df.columns)}")
@@ -582,18 +609,88 @@ class AkshareFetcher(BaseFetcher):
                 logger.debug(f"[API返回] 最新3条数据:\n{df.tail(3).to_string()}")
             else:
                 logger.warning(f"[API返回] ak.fund_etf_hist_em 返回空数据, 耗时 {api_elapsed:.2f}s")
-            
+
             return df
-            
+
         except Exception as e:
             error_msg = str(e).lower()
-            
-            # 检测反爬封禁
             if any(keyword in error_msg for keyword in ['banned', 'blocked', '频率', 'rate', '限制']):
                 logger.warning(f"检测到可能被封禁: {e}")
                 raise RateLimitError(f"Akshare 可能被限流: {e}") from e
-            
             raise DataFetchError(f"Akshare 获取 ETF 数据失败: {e}") from e
+
+    def _fetch_etf_data_sina(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
+        """获取 ETF 历史数据（新浪财经接口 ak.fund_etf_hist_sina）。"""
+        import akshare as ak
+
+        symbol = _to_sina_tx_symbol(stock_code)
+        self._enforce_rate_limit()
+
+        df = ak.fund_etf_hist_sina(symbol=symbol)
+        if df is None or df.empty:
+            return pd.DataFrame()
+
+        df = df.copy()
+        if 'date' in df.columns:
+            date_str = pd.to_datetime(df['date'], errors='coerce').dt.strftime('%Y-%m-%d')
+            mask = (date_str >= start_date) & (date_str <= end_date)
+            df = df.loc[mask].copy()
+            if df.empty:
+                return pd.DataFrame()
+            df['date'] = date_str.loc[mask]
+
+        rename_map = {
+            'date': '日期',
+            'open': '开盘', 'high': '最高', 'low': '最低',
+            'close': '收盘', 'volume': '成交量', 'amount': '成交额',
+        }
+        df = df.rename(columns=rename_map)
+        if '收盘' in df.columns:
+            df['涨跌幅'] = pd.to_numeric(df['收盘'], errors='coerce').pct_change() * 100
+            df['涨跌幅'] = df['涨跌幅'].fillna(0)
+        return df
+
+    def _fetch_etf_data_tx(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
+        """获取 ETF 历史数据（腾讯财经接口 ak.stock_zh_a_hist_tx，前复权）。"""
+        import akshare as ak
+
+        symbol = _to_sina_tx_symbol(stock_code)
+        self._enforce_rate_limit()
+
+        df = ak.stock_zh_a_hist_tx(
+            symbol=symbol,
+            start_date=start_date.replace('-', ''),
+            end_date=end_date.replace('-', ''),
+            adjust="qfq",
+        )
+        if df is None or df.empty:
+            return pd.DataFrame()
+
+        df = df.copy()
+        has_volume = 'volume' in df.columns
+        rename_map = {
+            'date': '日期', 'open': '开盘', 'high': '最高',
+            'low': '最低', 'close': '收盘',
+        }
+        if has_volume:
+            rename_map['volume'] = '成交量'
+            rename_map['amount'] = '成交额'
+        df = df.rename(columns=rename_map)
+
+        # ak.stock_zh_a_hist_tx returns `amount` in lots (手 = 100 shares/units) without `volume`.
+        if not has_volume and 'amount' in df.columns:
+            vol_units = pd.to_numeric(df['amount'], errors='coerce') * 100
+            df = df.drop(columns=['amount'])
+            df['成交量'] = vol_units
+            if '收盘' in df.columns:
+                df['成交额'] = vol_units * pd.to_numeric(df['收盘'], errors='coerce')
+
+        if 'pct_chg' in df.columns:
+            df = df.rename(columns={'pct_chg': '涨跌幅'})
+        elif '收盘' in df.columns:
+            df['涨跌幅'] = pd.to_numeric(df['收盘'], errors='coerce').pct_change() * 100
+            df['涨跌幅'] = df['涨跌幅'].fillna(0)
+        return df
     
     def _fetch_us_data(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
         """
@@ -817,11 +914,33 @@ class AkshareFetcher(BaseFetcher):
         elif _is_hk_code(stock_code):
             return self._get_hk_realtime_quote(stock_code)
         elif _is_etf_code(stock_code):
-            source_key = "akshare_etf"
-            if not circuit_breaker.is_available(source_key):
-                logger.info(f"[熔断] 数据源 {source_key} 处于熔断状态，跳过")
-                return None
-            return self._get_etf_realtime_quote(stock_code)
+            if source == "sina":
+                if not circuit_breaker.is_available("akshare_sina"):
+                    logger.info("[熔断] 数据源 akshare_sina 处于熔断状态，跳过")
+                    return None
+                return self._get_stock_realtime_quote_sina(stock_code)
+            elif source == "tencent":
+                if not circuit_breaker.is_available("akshare_tencent"):
+                    logger.info("[熔断] 数据源 akshare_tencent 处于熔断状态，跳过")
+                    return None
+                return self._get_stock_realtime_quote_tencent(stock_code)
+
+            # Default source="em": try EastMoney ETF spot first, then fall back to
+            # single-symbol Tencent / Sina endpoints (which natively accept sh51xxxx/sz15xxxx).
+            quote = None
+            if circuit_breaker.is_available("akshare_etf"):
+                quote = self._get_etf_realtime_quote(stock_code)
+            else:
+                logger.info("[熔断] 数据源 akshare_etf 处于熔断状态，尝试腾讯/新浪单票兜底")
+            if quote is not None and quote.has_basic_data():
+                return quote
+            if circuit_breaker.is_available("akshare_tencent"):
+                quote = self._get_stock_realtime_quote_tencent(stock_code)
+                if quote is not None and quote.has_basic_data():
+                    return quote
+            if circuit_breaker.is_available("akshare_sina"):
+                return self._get_stock_realtime_quote_sina(stock_code)
+            return None
         else:
             source_key = f"akshare_{source}"
             if not circuit_breaker.is_available(source_key):
