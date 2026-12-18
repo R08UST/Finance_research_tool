@@ -161,14 +161,42 @@ def _build_kol_layer(ticker: str, days: int, aliases: Optional[List[str]] = None
     }
 
 
-def _build_news_layer(ticker: str, name_hint: Optional[str] = None) -> Dict[str, Any]:
-    """Call existing news search tool."""
-    try:
-        from src.agent.tools.search_tools import _handle_search_stock_news
-    except Exception as exc:  # noqa: BLE001
-        return {"error": f"news search not available: {exc}"}
+_CACHE_MISS = object()
 
-    result = _safe_call(_handle_search_stock_news, ticker, name_hint or ticker)
+
+def _cache_get(cache: Any, key: str) -> Any:
+    if cache is None:
+        return _CACHE_MISS
+    try:
+        return cache.get(key, _CACHE_MISS)
+    except Exception:  # noqa: BLE001
+        return _CACHE_MISS
+
+
+def _cache_set(cache: Any, key: str, value: Any) -> None:
+    if cache is None:
+        return
+    try:
+        cache[key] = value
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _build_news_layer(
+    ticker: str,
+    name_hint: Optional[str] = None,
+    cache: Any = None,
+) -> Dict[str, Any]:
+    """Call existing news search tool (reuses ``cache["news"]`` if provided)."""
+    result = _cache_get(cache, "news")
+    if result is _CACHE_MISS:
+        try:
+            from src.agent.tools.search_tools import _handle_search_stock_news
+        except Exception as exc:  # noqa: BLE001
+            result = {"error": f"news search not available: {exc}"}
+        else:
+            result = _safe_call(_handle_search_stock_news, ticker, name_hint or ticker)
+        _cache_set(cache, "news", result)
     if isinstance(result, dict) and "error" in result:
         return result
 
@@ -176,20 +204,23 @@ def _build_news_layer(ticker: str, name_hint: Optional[str] = None) -> Dict[str,
     return {"items": items[:10], "total": len(items)}
 
 
-def _build_crowd_layer(ticker: str, market: str) -> Dict[str, Any]:
-    """A-share: re-use sentiment_tools. US/HK: info slot."""
+def _build_crowd_layer(ticker: str, market: str, cache: Any = None) -> Dict[str, Any]:
+    """A-share: re-use sentiment_tools (reuses ``cache["sentiment"]``). US/HK: info slot."""
     if market != "cn":
         return {
             "info": "crowd layer not yet integrated for US/HK — Reddit/X public search planned for v2",
             "label": "noise — confirm only, do not use as signal",
         }
 
-    try:
-        from src.agent.tools.sentiment_tools import _handle_get_sentiment
-    except Exception as exc:  # noqa: BLE001
-        return {"error": f"sentiment_tools import failed: {exc}"}
-
-    result = _safe_call(_handle_get_sentiment, ticker)
+    result = _cache_get(cache, "sentiment")
+    if result is _CACHE_MISS:
+        try:
+            from src.agent.tools.sentiment_tools import _handle_get_sentiment
+        except Exception as exc:  # noqa: BLE001
+            result = {"error": f"sentiment_tools import failed: {exc}"}
+        else:
+            result = _safe_call(_handle_get_sentiment, ticker)
+        _cache_set(cache, "sentiment", result)
     if isinstance(result, dict) and "signals" in result:
         return {
             "signals": result["signals"],
@@ -282,7 +313,12 @@ def _compute_cross_signals(kol: Dict[str, Any], crowd: Dict[str, Any], market: s
 # ============================================================================
 
 
-def _handle_get_voice(ticker: str, days: int = 14, aliases: Optional[List[str]] = None) -> Dict[str, Any]:
+def _handle_get_voice(
+    ticker: str,
+    days: int = 14,
+    aliases: Optional[List[str]] = None,
+    cache: Any = None,
+) -> Dict[str, Any]:
     ticker = (ticker or "").strip()
     if not ticker:
         return {"error": "ticker is required"}
@@ -291,8 +327,8 @@ def _handle_get_voice(ticker: str, days: int = 14, aliases: Optional[List[str]] 
     name_hint = aliases[0] if aliases else None
 
     kol_layer = _build_kol_layer(ticker, days, aliases=aliases)
-    news_layer = _build_news_layer(ticker, name_hint=name_hint)
-    crowd_layer = _build_crowd_layer(ticker, market)
+    news_layer = _build_news_layer(ticker, name_hint=name_hint, cache=cache)
+    crowd_layer = _build_crowd_layer(ticker, market, cache=cache)
     cross = _compute_cross_signals(kol_layer, crowd_layer, market)
 
     return {

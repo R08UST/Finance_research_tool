@@ -1,0 +1,96 @@
+theme_id: ai_hardware_capex
+name: AI 硬件资本开支与台股月营收交叉验证
+description: >-
+  用台股强制披露的月营收（每月约 10 日前公布上月）作为 AI 硬件景气的月度同步/略领先
+  指标，交叉验证美股与 A 股 AI 硬件节点（GPU、服务器、光模块、PCB 等）的资本开支叙事。
+  台股月营收不能单独当作买入信号，但能暴露“股价叙事强、产业营收弱”的背离。
+linked_codes:
+  - "2330"
+  - "2317"
+  - "2382"
+  - "NVDA"
+  - "300308"
+linked_stocks:
+  - code: "2330"
+    name: 台積電
+    market: tw
+    role: 晶圆代工 / CoWoS / AI 加速卡制造瓶颈
+    leading_indicator: true
+  - code: "2317"
+    name: 鴻海
+    market: tw
+    role: AI 服务器整机与机柜组装
+    leading_indicator: true
+  - code: "2382"
+    name: 廣達
+    market: tw
+    role: AI 服务器 ODM
+    leading_indicator: true
+  - code: "NVDA"
+    name: NVIDIA
+    market: us
+    role: AI 加速卡终端需求
+    leading_indicator: false
+  - code: "300308"
+    name: 中际旭创
+    market: cn
+    role: 高速光模块（A 股 AI 硬件节点）
+    leading_indicator: false
+leading_indicators:
+  - code: "2330"
+    metric: monthly_revenue_yoy
+    source: twstock-data
+    cadence: monthly
+    release_window: "每月约 10 日前披露上月营收"
+  - code: "2317"
+    metric: monthly_revenue_yoy
+    source: twstock-data
+    cadence: monthly
+    release_window: "每月约 10 日前披露上月营收"
+  - code: "2382"
+    metric: monthly_revenue_yoy
+    source: twstock-data
+    cadence: monthly
+    release_window: "每月约 10 日前披露上月营收"
+cross_validation_playbook:
+  - "每月 10 日后：scripts/fin twstock-data --code 2330 --action revenue --months 13（同样查 2317 / 2382）"
+  - "看最新月 yoy_pct 与 cumulative.yoy_pct 是否连续 2–3 个月同向改善/恶化；单月受汇率、工作日与合并口径扰动，不凭单月下结论"
+  - "与美股/A 股节点交叉：NVDA 数据中心收入与指引、A 股光模块/PCB 龙头季度营收增速是否同向"
+  - "若台股月营收同比连续 2–3 个月走弱而 AI 硬件股价/估值继续扩张，标注『叙事—营收背离』并下调主题仓位假设"
+  - "所有金额为 TWD；汇率换算与公司合并报表口径差异必须回原始财报核对"
+shared_hypotheses:
+  - id: TH-A1
+    statement: "AI 服务器/加速卡需求景气可由台股 2330/2317/2382 月营收同比交叉验证"
+    observable_evidence:
+      - "2330 台積電月营收 yoy_pct 与 cumulative.yoy_pct"
+      - "2317 鴻海月营收 yoy_pct 与 cumulative.yoy_pct"
+      - "2382 廣達月营收 yoy_pct 与 cumulative.yoy_pct"
+      - "连续 3 个月趋势（非单月噪音）"
+    linked_hypotheses:
+      - "2330:monthly_revenue_yoy"
+      - "2317:monthly_revenue_yoy"
+      - "2382:monthly_revenue_yoy"
+    check_cadence: monthly
+    next_review_date: "2027-01-15"
+    falsification_condition: >-
+      2330 / 2317 / 2382 月营收同比连续 3 个月同时转负且累计同比转负，
+      而 AI 硬件相关持仓估值仍在扩张。
+    status: active
+  - id: TH-A2
+    statement: "美股/A 股 AI 硬件节点的资本开支叙事需与台股月营收相互验证，背离时降低主题仓位"
+    observable_evidence:
+      - "NVDA 数据中心收入同比与下季指引（美股 10-Q/10-K）"
+      - "300308 中际旭创等 A 股光模块/服务器龙头季度营收同比"
+      - "台股领先指标 2330/2317/2382 月营收趋势是否与之同向"
+    linked_hypotheses:
+      - "NVDA:dc_revenue_yoy"
+      - "300308:quarterly_revenue_yoy"
+    check_cadence: monthly
+    next_review_date: "2027-01-31"
+    falsification_condition: >-
+      台股领先指标连续 3 个月走弱且 NVDA 数据中心指引下修，或 A 股节点季度营收同比
+      连续两季低于一致预期。
+    status: active
+concentration_note: >-
+  2330 + 2317 + 2382 + NVDA + 300308 属于同一 AI 硬件资本开支主题；台股月营收是
+  共享的月度验证变量，不应把多个节点当作彼此独立的分散化押注。

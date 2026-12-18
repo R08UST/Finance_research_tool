@@ -44,6 +44,7 @@ _PATTERN = {"code": "600519", "patterns": [], "summary": ""}
 _INFO = {"code": "600519", "name": "贵州茅台", "pe_ratio": 28.5, "belong_boards": []}
 _CHIP = {"code": "600519", "concentration": 0.78}
 _FLOW = {"stock_code": "600519", "main_net_inflow": 1.2e8}
+_LIQUIDITY = {"code": "600519", "avg_amount_20d": 1.0e9}
 _NEWS = {"results": [{"title": "茅台 Q1 业绩", "url": "..."}]}
 
 
@@ -59,6 +60,11 @@ def _patch_all_tools():
     stack.enter_context(patch("src.agent.tools.analysis_tools._handle_analyze_trend", return_value=_TREND))
     stack.enter_context(patch("src.agent.tools.analysis_tools._handle_get_volume_analysis", return_value=_VOLUME))
     stack.enter_context(patch("src.agent.tools.analysis_tools._handle_analyze_pattern", return_value=_PATTERN))
+    stack.enter_context(patch("src.agent.tools.risk_tools._handle_get_liquidity", return_value=_LIQUIDITY))
+    stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_nav", return_value={"code": "510300"}))
+    stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_premium", return_value={"code": "510300"}))
+    stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_tracking_error", return_value={"code": "510300"}))
+    stack.enter_context(patch("src.agent.tools.etf_tools._handle_get_etf_share_flow", return_value={"code": "510300"}))
     stack.enter_context(patch("src.agent.tools.search_tools._handle_search_stock_news", return_value=_NEWS))
     return stack
 

@@ -41,6 +41,8 @@ def _patch_some(quote=None, history=None, trend=None, volume=None,
                               return_value=volume or _err("volume down")))
     stack.enter_context(patch("src.agent.tools.analysis_tools._handle_analyze_pattern",
                               return_value=pattern or _err("pattern down")))
+    stack.enter_context(patch("src.agent.tools.risk_tools._handle_get_liquidity",
+                              return_value=_err("liquidity down")))
     stack.enter_context(patch("src.agent.tools.search_tools._handle_search_stock_news",
                               return_value=news or _err("news down")))
     return stack
@@ -102,6 +104,8 @@ class PartialBundleTestCase(unittest.TestCase):
             stack.enter_context(patch("src.agent.tools.analysis_tools._handle_get_volume_analysis",
                                       return_value=_err("x")))
             stack.enter_context(patch("src.agent.tools.analysis_tools._handle_analyze_pattern",
+                                      return_value=_err("x")))
+            stack.enter_context(patch("src.agent.tools.risk_tools._handle_get_liquidity",
                                       return_value=_err("x")))
 
             rc, stdout, _ = _run(["stock-data", "--codes", "GOOD,BAD", "--no-news"])

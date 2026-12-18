@@ -1,7 +1,7 @@
 {
   "name": "finance-research-tool",
-  "description": "A-share / HK / US stock, ETF, and fund analysis skills for Claude Code. Bundles 15 data-layer skills covering quotes / K-line / indicators / NAV / holdings / disclosures / retail sentiment plus the v0.3 additions: analyze-estimates (consensus), analyze-earnings (preview/recap), analyze-valuation (DCF + relative + SOTP), analyze-voice (KOL × news × crowd crossover on your roster), analyze-funda (US SEC EDGAR filings), analyze-options (8 strategies payoff), analyze-saas-valuation (EV/ARR + Rule of 40 + peer compression). CLI returns raw data only — the agent writes the analysis. Self-contained — clone + pip install -r requirements.txt and you are running.",
-  "version": "0.3.0",
+  "description": "A-share / HK / US stock, ETF, fund, portfolio, valuation, earnings, options and SEC filing data-layer skills for Claude Code. Two-layer skills: fin-guide router + fin-* atomic skills (fin-stock, fin-valuation, fin-strategy, fin-verify, fin-quality, fin-earnings, fin-estimates, fin-disclosure, fin-funda, fin-sentiment, fin-voice, fin-options, fin-portfolio, fin-market, fin-notebook, fin-bottleneck) plus the composite `bundle` fetch engine with slot metadata and sufficiency grading. CLI returns raw data only — the agent writes the analysis.",
+  "version": "0.4.0",
   "author": {
     "name": "Finance_research_tool contributors"
   },
@@ -23,5 +23,5 @@
     "kol-tracking",
     "agent-skills"
   ],
-  "skills": "./ai_cli/skills/"
+  "skills": "./skills/"
 }

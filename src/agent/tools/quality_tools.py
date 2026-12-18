@@ -153,20 +153,141 @@ def score_quality(fin: Dict[str, Any]) -> Dict[str, Any]:
 # Thin network fetchers → normalized financials dict (never raise)
 # ---------------------------------------------------------------------------
 
-def _series(df, *keywords) -> List[float]:
-    """First DataFrame row whose index label contains any keyword → values,
-    most-recent-first (yfinance statement orientation). Empty list if absent."""
+def _series_map(df, *keywords, allow_substring: bool = False) -> Dict[Any, float]:
+    """Match a DataFrame row and return ``{column: float}`` in column order.
+
+    Matches exact row labels (case-insensitive) in keyword priority order FIRST
+    so ``"Total Revenue"`` / ``"Operating Revenue"`` never accidentally match
+    ``"Reconciled Cost Of Revenue"`` or ``"Cost Of Revenue"``.  Preserving the
+    column key lets downstream ratio calculations align identical fiscal
+    periods even when individual rows contain ``NaN``.
+    """
     if df is None or getattr(df, "empty", True):
+        return {}
+
+    index_labels = list(df.index)
+    lower_map = {str(lbl).strip().lower(): lbl for lbl in index_labels}
+
+    matched_label = None
+    for kw in keywords:
+        hit = lower_map.get(kw.strip().lower())
+        if hit is not None:
+            matched_label = hit
+            break
+
+    if matched_label is None and allow_substring:
+        for kw in keywords:
+            kw_l = kw.strip().lower()
+            for lbl in index_labels:
+                if kw_l in str(lbl).strip().lower():
+                    matched_label = lbl
+                    break
+            if matched_label is not None:
+                break
+
+    if matched_label is None:
+        return {}
+
+    try:
+        row = df.loc[matched_label]
+        # If duplicate index labels exist, pick the first row
+        if getattr(row, "ndim", 1) > 1:
+            row = row.iloc[0]
+        out: Dict[Any, float] = {}
+        for col, v in row.items():
+            if v is not None and v == v:  # drop NaN
+                out[col] = float(v)
+        return out
+    except Exception:
+        return {}
+
+
+def _series(df, *keywords, allow_substring: bool = False) -> List[float]:
+    """First matching DataFrame row → values, most-recent-first."""
+    return list(_series_map(df, *keywords, allow_substring=allow_substring).values())
+
+
+def _aligned_pct(num_map: Dict[Any, float], den_map: Dict[Any, float]) -> List[float]:
+    """Compute ``num / den * 100`` only across matching fiscal period columns."""
+    if not num_map or not den_map:
         return []
-    for label in df.index:
-        ls = str(label)
-        if any(k in ls for k in keywords):
-            try:
-                vals = [float(v) for v in df.loc[label].tolist() if v == v]  # drop NaN
-                return vals
-            except Exception:
-                return []
-    return []
+    out: List[float] = []
+    for col, num in num_map.items():
+        den = den_map.get(col)
+        if den:
+            out.append(num / den * 100.0)
+    return out
+
+
+def _aligned_fcf(ocf_map: Dict[Any, float], capex_map: Dict[Any, float]) -> List[float]:
+    """Compute ``ocf - abs(capex)`` across aligned columns (falls back to ocf)."""
+    if not ocf_map:
+        return []
+    if not capex_map:
+        return list(ocf_map.values())
+    aligned = [ocf_map[col] - abs(capex_map[col]) for col in ocf_map if col in capex_map]
+    return aligned if aligned else list(ocf_map.values())
+
+
+def _aligned_latest_ratio(num_map: Dict[Any, float], den_map: Dict[Any, float]) -> Optional[float]:
+    """Return ``num / abs(den)`` for the most recent period present in both maps."""
+    for col, num in num_map.items():
+        den = den_map.get(col)
+        if den:
+            return num / abs(den)
+    return None
+
+
+def _extract_yf_financials(inc, cf, bs, info: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Pure extractor turning yfinance statement DataFrames into normalized metrics."""
+    info = info or {}
+    revenue_map = _series_map(inc, "Total Revenue", "Operating Revenue", "Revenue")
+    ni_map = _series_map(
+        inc,
+        "Net Income",
+        "Net Income Common Stockholders",
+        "Net Income Including Noncontrolling Interests",
+        "Net Income From Continuing Operation Net Minority Interest",
+    )
+    gp_map = _series_map(inc, "Gross Profit")
+    ebit_map = _series_map(inc, "EBIT", "Operating Income", "Total Operating Income As Reported")
+    interest_map = _series_map(inc, "Interest Expense", "Interest Expense Non Operating")
+    equity_map = _series_map(
+        bs,
+        "Stockholders Equity",
+        "Common Stock Equity",
+        "Total Equity Gross Minority Interest",
+        "Total Equity",
+    )
+    ocf_map = _series_map(
+        cf,
+        "Operating Cash Flow",
+        "Cash Flow From Continuing Operating Activities",
+        "Total Cash From Operating",
+        allow_substring=True,
+    )
+    capex_map = _series_map(cf, "Capital Expenditure", "Capital Expenditures")
+    shares = _series(bs, "Ordinary Shares Number", "Share Issued")
+
+    ocf = list(ocf_map.values())
+    net_income = list(ni_map.values())
+    n = max(len(revenue_map), len(ni_map))
+
+    sector = str(info.get("sector") or "")
+    return {
+        "roe_series": _aligned_pct(ni_map, equity_map),
+        "fcf_series": _aligned_fcf(ocf_map, capex_map),
+        "interest_coverage": _aligned_latest_ratio(ebit_map, interest_map),
+        "gross_margin_series": _aligned_pct(gp_map, revenue_map),
+        "ocf_series": ocf,
+        "ni_series": net_income,
+        "net_margin_series": _aligned_pct(ni_map, revenue_map),
+        "shares_start": shares[-1] if shares else None,
+        "shares_end": shares[0] if shares else None,
+        "ipo_years": None,
+        "is_bank_or_insurer": any(k in sector for k in ("Financial", "Bank", "Insurance")),
+        "_n_years": n,
+    }
 
 
 def _fetch_yf_financials(ticker: str) -> Dict[str, Any]:
@@ -185,35 +306,7 @@ def _fetch_yf_financials(ticker: str) -> Dict[str, Any]:
     except Exception as exc:  # noqa: BLE001
         return {"error": f"yfinance failed: {exc}"}
 
-    revenue = _series(inc, "Total Revenue", "Revenue")
-    net_income = _series(inc, "Net Income")
-    gross_profit = _series(inc, "Gross Profit")
-    ebit = _series(inc, "EBIT", "Operating Income")
-    interest = _series(inc, "Interest Expense")
-    equity = _series(bs, "Stockholders Equity", "Total Equity")
-    ocf = _series(cf, "Operating Cash Flow", "Total Cash From Operating")
-    capex = _series(cf, "Capital Expenditure")
-    shares = _series(bs, "Ordinary Shares Number", "Share Issued")
-
-    n = max(len(revenue), len(net_income))
-    pct = lambda a, b: [x / y * 100 for x, y in zip(a, b) if y] if a and b else []
-    fcf = [o - abs(c) for o, c in zip(ocf, capex)] if ocf and capex else ocf
-
-    sector = str(info.get("sector") or "")
-    return {
-        "roe_series": pct(net_income, equity),
-        "fcf_series": fcf,
-        "interest_coverage": (ebit[0] / abs(interest[0])) if ebit and interest and interest[0] else None,
-        "gross_margin_series": pct(gross_profit, revenue),
-        "ocf_series": ocf,
-        "ni_series": net_income,
-        "net_margin_series": pct(net_income, revenue),
-        "shares_start": shares[-1] if shares else None,
-        "shares_end": shares[0] if shares else None,
-        "ipo_years": None,
-        "is_bank_or_insurer": any(k in sector for k in ("Financial", "Bank", "Insurance")),
-        "_n_years": n,
-    }
+    return _extract_yf_financials(inc, cf, bs, info=info)
 
 
 def _fetch_ashare_financials(code: str) -> Dict[str, Any]:

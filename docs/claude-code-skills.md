@@ -1,184 +1,121 @@
-# Claude Code Skill 接入
+# Claude Code / Agent Skills 接入
 
-本仓库提供两个**自然语言自动触发**的 Claude Code skill。在 Claude Code 中说人话即可驱动股票数据查询，**分析由 Claude 直接基于数据完成**，不依赖项目侧的 LLM key。
+本仓库提供 **20 个自然语言自动触发的顶层 skill**（`skills/fin-*/SKILL.md`），在 Claude Code / Codex / Cursor / Gemini CLI / OpenCode 中说人话即可驱动投研取数、规则评估与数字验算。**分析由调用方 Agent 直接基于 CLI 返回的原始数据完成**，不需要项目侧的 `LLM_API_KEY`。
 
-| Skill | 触发示例 | 调用入口 |
-|---|---|---|
-| `analyze-stock` | "帮我分析下 600519"、"看看 hk00700 和 AAPL"、"519066 这只基金怎么样"、"深度调研 600519" | `python -m ai_cli stock-data --codes ... [--intel]` |
-| `market-review` | "今天大盘怎么样"、"帮我复盘下今天" | `python -m ai_cli market-data` |
-| `analyze-portfolio` | "我现在持仓怎么样"、"浮盈多少"、"我的仓位集中度高吗"、"离止损还多远" | `python -m ai_cli portfolio-data [...]` |
-| `backtest` | "bull_trend 历史胜率怎么样"、"600519 之前的分析准不准"、"项目里都有哪些策略"、"系统整体回测指标" | `python -m ai_cli backtest-data [--strategy id \| --stock code \| --list-strategies]` |
-
-`analyze-stock` 同时支持 **个股 / ETF / 开放式基金**（详见下文 `kind` 字段）。`--intel` flag 触发多维度深度调研（机构分析 / 风险 / 公告 / 业绩预期 / 行业地位 / 龙头题材），**慢约 30 秒**。
+> 权威清单与路由表见 [`AGENTS.md`](../AGENTS.md)。本文件只做总体接入说明。
 
 ## 架构：data-layer skill
 
-这两个 skill 的核心设计是**职责分离**：
-
 ```
-用户问 → Claude 决定调 skill → CLI 拉数据（行情/K线/指标/新闻）→ Claude 基于数据写分析
+用户问 → Agent 决定调 skill → scripts/fin <subcommand> 取原始 JSON → Agent 基于数据写分析
 ```
 
-- Python 端只跑**纯数据**：`src/agent/tools/*` 下的 quote / history / trend / volume / pattern / info / chip / capital_flow / news / indices / sectors。这些 handler 全部是已有产出，零 LLM 调用。
-- **分析与建议由 Claude 自己完成**：你看到的回复中的"短中期判断 / 买卖点位 / 风险提示"是 Claude 基于客观指标推出来的，不是项目侧另一个 LLM 的二手结论。
-- **不需要配 `LLM_API_KEY`**：CLI 跑不动 LLM，自然不需要。
-
-> 项目主链路（`main.py` / 定时分析任务）仍然走完整 LLM pipeline，那是给非 agent 场景用的，**本 skill 是另一条路径**，互不影响。
+- Python 端只跑**纯数据 / 纯规则**：`src/agent/tools/*` 的 quote / history / trend / chip / capital_flow / disclosure / sentiment / valuation / quality 等 handler，加上 `src/services/rules/*`（`bundle_service`、`watch_rules`）与零依赖 `rigor_tools`。**零 LLM 调用**。
+- **判断与建议由 Agent 完成**：回复中的结论、关键位、风险提示由调用方 Agent 基于客观指标/规则引擎输出推导，不是项目侧另一个 LLM 的二手结论。
+- **不需要配 `LLM_API_KEY`**：CLI 本身跑不了 LLM，自然不需要。
+- 统一入口：`scripts/fin`（Git Bash / WSL / Linux / macOS）或 `scripts\fin.cmd`（Windows cmd/PowerShell），锁定 WSL `.venv/bin/python -m ai_cli`。
 
 ## 目录布局
 
 ```
+skills/
+├── fin-guide/                  # 极薄路由入口
+├── fin-stock/                  # 行情 + 技术面 + 流动性
+├── fin-portfolio/              # 持仓 + 浮盈 + 集中度 + 风险告警
+├── fin-disclosure/             # A 股公告（巨潮）
+├── fin-sentiment/              # A 股散户情绪代理
+├── fin-earnings/               # 财报前瞻 / 复盘
+├── fin-estimates/              # 卖方一致预期 + 评级修正
+├── fin-valuation/              # DCF / 相对 / SOTP + 美股 SaaS 压缩
+├── fin-funda/                  # 美股 SEC EDGAR filings
+├── fin-options/                # 美股期权策略 payoff
+├── fin-voice/                  # KOL / News / Crowd 三层声音
+├── fin-market/                 # 大盘 + 板块涨跌复盘
+├── fin-strategy/               # 11 个策略评估 + 只读回测摘要
+├── fin-notebook/               # 财报 PDF → NotebookLM RAG
+├── fin-verify/                 # 精确验算 + Benford + 报告数字审计
+├── fin-quality/                # 7 条去劣硬指标 + A/B/C 置信分级
+├── fin-bottleneck/             # 供应链瓶颈猎手（方法论，无 CLI）
+├── fin-quick-screen/           # 巴菲特 6 闸门 10 分钟快筛（PASS/FAIL/GRAY）
+├── fin-news-pulse/             # 单票异动 / 新闻脉冲归因
+└── fin-thesis-guardian/        # 论文基线 + 假设 ID + 红线检查 + 漂移检测
+tools/
+├── validate_skills.py          # skill 树校验（frontmatter / 体积 / references）
+├── package_skills.py           # 打包 dist/skills/*.zip
+├── run_watch_rule.py           # YAML 规则引擎 CLI（0 静默 / 10 需复核 / 2 参数 / 1 失败）
+├── research_index.py           # 规则 / 假设 / 报告索引（JSON 或 --brief）
+├── watch_601689.sh             # 601689 每日盯盘（静默日确定性简报，不调 claude）
+└── is_trading_day.py           # 交易日守卫
+watchlist/
+├── 601689_拓普集团.md          # 人工论文速览（权威源见 rules/）
+├── rules/*.yaml                # 论文基线 + 假设 H1..Hn + 触发器 + 质量检查
+└── reports/                    # 盯盘报告
 ai_cli/
-├── __init__.py / __main__.py / cli.py
-├── skills/
-│   ├── README.md                       # 4 skill 加载指南 + 维护工具说明
-│   ├── _validate.py                    # frontmatter linter
-│   ├── _package.py                     # 打包 .zip（用于 claude.ai 上传）
-│   ├── analyze-stock/
-│   │   ├── SKILL.md                    # frontmatter + 操作手册
-│   │   └── references/bundle-schema.md # 详细 JSON schema（按需 Read）
-│   ├── market-review/{SKILL.md, references/output-schema.md}
-│   ├── analyze-portfolio/{SKILL.md, references/snapshot-schema.md}
-│   └── backtest/{SKILL.md, references/output-schema.md}
+├── cli.py                      # 25 个子命令（业务 / NotebookLM / meta / bundle）
+├── capabilities.py             # 离线能力发现元数据
 └── tests/
-    ├── test_cli_contract.py
-    └── test_cli_partial_failure.py
-
-.claude/skills/
-├── analyze-stock       → ../../ai_cli/skills/analyze-stock      (软链接)
-├── market-review       → ../../ai_cli/skills/market-review      (软链接)
-├── analyze-portfolio   → ../../ai_cli/skills/analyze-portfolio  (软链接)
-└── backtest            → ../../ai_cli/skills/backtest           (软链接)
+src/services/
+├── bundle_service.py           # 复合取数 profiles（snapshot/watch/screen/pulse/earnings/deep）
+├── watch_rules.py              # 纯函数 YAML 规则引擎
+└── history_loader.py           # 零未来函数历史加载
 ```
 
-每个 skill 文件夹符合 [Anthropic Agent Skills 标准](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills)：`SKILL.md` 里 frontmatter（name + description）+ 操作手册，详细 JSON schema 拆到 `references/` 由 Agent 按需 Read。详见 [`ai_cli/skills/README.md`](../ai_cli/skills/README.md)。
-
-`.claude/skills/<name>` 是 Claude Code 自动发现的固定位置；通过软链接指向 `ai_cli/skills/<name>`，让 skill 文档与 CLI 实现住在一起。
+Skill 发现：若插件已安装，宿主 `Skill`/`activate_skill` 工具按 `name` 查找；若在仓库内开发但未安装插件，直接 `Read skills/<fin-name>/SKILL.md` 并按其「调用方式」运行 `scripts/fin`。本地同步可运行 `.venv/bin/python scripts/sync_host_skills.py`（生成到 `.claude/skills/` 或 `.agents/skills/`，不提交）。
 
 ## 直接使用 CLI
 
 ```bash
-# 个股 / ETF / 基金 原始数据
-python -m ai_cli stock-data --codes 600519
-python -m ai_cli stock-data --codes 600519,hk00700,AAPL,510300,519066
-python -m ai_cli stock-data --codes 600519 --no-news       # 跳新闻
-python -m ai_cli stock-data --codes 600519 --days 120
-python -m ai_cli stock-data --codes 600519 --intel         # 深度调研（慢 ~30s）
+# 快照（quote + trend）
+scripts/fin bundle --profile snapshot --codes 600519 --detail summary
 
-# 大盘原始数据
-python -m ai_cli market-data
-python -m ai_cli market-data --region us
-python -m ai_cli market-data --top-n 15
+# 规则盯盘（quote/history/trend/chip/disclosure/sentiment）
+scripts/fin bundle --profile watch --codes 601689 --detail full
+.venv/bin/python tools/run_watch_rule.py --rule "watchlist/rules/601689_拓普集团.yaml" --json
 
-# 持仓 + 风险快照
-python -m ai_cli portfolio-data
-python -m ai_cli portfolio-data --account-id 1 --include-positions
-python -m ai_cli portfolio-data --cost-method avg --as-of 2026-04-20
+# 异动归因（含 benchmark）
+scripts/fin bundle --profile pulse --codes 601689 --detail evidence
 
-# 回测摘要（只读，不会触发新回测）
-python -m ai_cli backtest-data                              # 整体
-python -m ai_cli backtest-data --strategy bull_trend        # 按策略
-python -m ai_cli backtest-data --stock 600519 --limit 20    # 按个股
-python -m ai_cli backtest-data --list-strategies            # 列出 11 个策略 id
+# 10 分钟快筛
+scripts/fin bundle --profile screen --codes 600519 --detail evidence
+
+# 报告数字审计
+scripts/fin verify-data --mode audit-report --audit-action extract --report "watchlist/601689_拓普集团.md"
+scripts/fin verify-data --mode audit-report --audit-action verdict --results @audited_results.json
+
+# 离线自检
+scripts/fin capabilities
+scripts/fin describe stock-data
+scripts/fin doctor --offline
 ```
-
-等价写法：`python ai_cli/cli.py <subcommand> ...`
 
 ## 输出契约
 
-- **stdout**：单行 JSON（便于直接 `| jq`）；`run()` 在业务调用期间把 `sys.stdout` 重定向到 stderr，挡住 baostock 等第三方库的 stray `print()`
-- **stderr**：日志（`LOG_LEVEL` 默认 `WARNING`）
-- **副作用**：不调 LLM，不发通知；新闻搜索会触发 SearXNG 网络请求并写入本地数据库缓存
-- **错误模型**：每个数据子模块单独 fallback，失败的 slot 返回 `{"error": "..."}`，bundle 仍会发出。整体 `errors[]` 只在某只股票**所有**数据源都失败时填入（`code: "NO_DATA"`）
+- **stdout**：单行 JSON（便于 `| jq`）；stderr 是日志（`LOG_LEVEL` 默认 `WARNING`）。
+- **副作用**：不调 LLM，不发通知；网络取数只读行情/公告/财报等公开数据。
+- **bundle 槽位契约**：`slot_meta[slot]` = `status`（`ok`/`missing`/`stale`/`failed`/`not_applicable`）+ `source`/`observed_at`/`fetched_at`/`retryable`/`recovery`；顶层 `sufficiency` = `level`（`complete`/`degraded`/`insufficient`）。缺数据就是缺数据：规则引擎标 `UNKNOWN`，公告关键词命中永远 `PENDING_VERIFY`，基金不适用 OHLCV 槽位统一 `not_applicable`。
+- **退出码**：`0` 至少一个成功/静默；`1` 全部失败/运行失败；`2` 参数或规则错误；`3` 依赖或解释器缺失；`tools/run_watch_rule.py` 另用 `10` 表示 `needs_agent_review=true`。
 
-### `stock-data` bundle（按 `kind` 分形）
-
-| `kind` | 适用代码 | 字段集 |
-|---|---|---|
-| `stock` | A 股普通股票（60xxxx/30xxxx/00xxxx/68xxxx）、港股（HK00700）、美股（AAPL） | quote / history / trend / volume / pattern / info / chip / capital_flow / news |
-| `etf` | 51/52/56/58/15/16/18 开头的 ETF / LOF | 同上（OHLCV 完整）；info.pe/pb/板块归属通常空 |
-| `fund` | 519/110/070/040/080/090/217/270/320/470/481/540/590 开头的开放式基金 | **info / nav / holdings**（**不**含 quote/history/trend 等 OHLCV 字段） |
-
-```jsonc
-// kind == "stock" 或 "etf"
-{
-  "code": "600519",
-  "kind": "stock",
-  "quote":   { 实时行情 },
-  "history": { K 线列表 },
-  "trend":   { MA / MACD / RSI / 支撑压力 / 信号 },
-  "volume":  { 量能分析 },
-  "pattern": { K 线形态 },
-  "info":    { 估值 / 板块归属 },
-  "chip":    { 筹码分布 },
-  "capital_flow": { 资金流 },
-  "news":    { 新闻列表 }   // --no-news 时无此字段
-}
-
-// kind == "fund"
-{
-  "code": "519066",
-  "kind": "fund",
-  "info":     { name / type / scale / manager / company / inception_date / strategy / benchmark },
-  "nav":      { rows / latest_date / latest_unit_nav / returns_pct{1d,1w,1m,3m,6m,1y} / data[] },
-  "holdings": { as_of_quarter / top_holdings_weight_total_pct / top_holdings[{stock_code, stock_name, weight_pct}] }
-}
-```
-
-### `market-data` bundle
-
-```jsonc
-{
-  "ok": true,
-  "command": "market-data",
-  "as_of": "...",
-  "region": "cn",
-  "indices": { "indices": [上证 / 深证 / 创业 / 沪深300 / ...] },
-  "sectors": { "top_sectors": [...], "bottom_sectors": [...] },
-  "errors": []
-}
-```
-
-## 退出码
-
-| Code | 含义 |
-|---|---|
-| 0 | 至少一只 / 一边数据拿到了 |
-| 1 | 全部失败 |
-| 2 | 参数错误（argparse） |
-| 3 | 项目依赖缺失（`pip install -r requirements.txt` 后重试） |
-
-## 测试
+## 测试与校验
 
 ```bash
-python -m pytest ai_cli/tests/ -v
+# 全量离线测试（WSL .venv）
+.venv/bin/python -m pytest ai_cli/tests tests/ -q
+
+# skill 树校验（20 skills + 4 host manifests）
+.venv/bin/python tools/validate_skills.py
+
+# 报告审计离线 live
+scripts/fin verify-data --mode audit-report --audit-action extract --report "watchlist/601689_拓普集团.md"
+.venv/bin/python tools/research_index.py
 ```
-
-- 37 条用例，全部 mock `src/agent/tools/*` 的 handler，标记 `@pytest.mark.unit`
-- 覆盖：stock/etf/fund 三种 kind 路由、code 分类器（`519` 不被误判为 ETF）、stdout 卫生（含第三方 print 重定向）、`--no-news` / `--intel`、批量、部分失败、全部失败、依赖缺失（exit 3）、`portfolio-data`（成功/失败/not_supported/参数透传）、`backtest-data`（overall / strategy / stock / list-strategies / info-not-error / hard-error）
-
-## 设计原则
-
-- **不动现有业务代码**：`analyzer_service.py` / `main.py` / `pyproject.toml` 全部零改动
-- **不引入新依赖**：仅 stdlib（argparse、json、logging）+ 已有 `src/agent/tools/*`
-- **JSON 走 stdout、日志走 stderr**
-- **不调 LLM**：CLI 永远只取数据，分析交给调用方
-- **frontmatter 自动触发**：与现有 `.claude/skills/` 下的 `analyze-issue` / `analyze-pr` / `fix-issue`（斜杠命令风格）不同，本系列依赖 frontmatter `description` 由 Claude 自动选择
 
 ## 排查
 
 | 现象 | 排查方向 |
 |---|---|
-| Claude 不触发 skill | 检查 `.claude/skills/<name>` 软链接是否存在；`git config core.symlinks` 在 Windows 上需要为 true |
-| stdout 不是合法 JSON | 通常是底层模块写了 stdout；查看 stderr 日志定位 `print()` 来源 |
-| `exit 3 DEPENDENCY_MISSING` | 依赖未装：`pip install -r requirements.txt` 或 `uv pip install -r requirements.txt` |
-| SearXNG 全限流 → news 字段全 error | 加 `--no-news` 跳过；或在 `.env` 配 SearXNG / Bocha / Brave / Tavily 的 key |
-| capital_flow / fundamental 大量 failed | 数据源未配（如 Tushare token）或限流；Claude 应在分析中明确告知用户数据缺失，不要硬编结论 |
-
-## 后续可能演进
-
-- MCP Server 模式：把 stock-data / market-data 包成 MCP tools 给 Cursor / Claude Desktop / 其他 Agent 使用
-- 历史查询 skill：让 AI 用结构化方式查 SQLite 历史报告
-- 自选股 skill：基于 `.env` 的 `STOCK_LIST` 提供一键分析全部自选
-
-不动现有契约，等当前版本验证后再迭代。
+| Claude 不触发 skill | 检查宿主插件/同步后的 skill 目录；`description` 是否包含用户原话关键词 |
+| stdout 不是合法 JSON | 查看 stderr 日志定位第三方库 `print()` |
+| `exit 3 DEPENDENCY_MISSING` | 确认 WSL `.venv/bin/python` 存在并装有依赖；**不要**在 Windows 侧重装 venv |
+| 某 slot `failed` / `UNKNOWN` | 数据源限流或未配置；在分析中明确告知数据缺失，不要硬编结论 |
+| `run_watch_rule.py` 返回 10 | `needs_agent_review=true`，查看 `review_reasons` 后由 Agent 复核 |
+| 静默日仍想看 LLM 复核 | `tools/watch_601689.sh --force-llm` |

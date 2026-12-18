@@ -54,7 +54,6 @@ finance-research = "ai_cli.__main__:main"
 # Treat ai_cli, src, data_provider as flat packages at repo root.
 packages = [
   "ai_cli",
-  "ai_cli.skills",
   "ai_cli.tests",
   "data_provider",
   "data_provider.kol",

@@ -1,7 +1,7 @@
 {
   "name": "finance-research-tool",
-  "version": "0.3.0",
-  "description": "A-share / HK / US stock, ETF, fund + valuation / earnings / options / SEC filings skills (15 skills).",
+  "version": "0.4.0",
+  "description": "A-share / HK / US stock, ETF, fund + valuation / earnings / options / SEC filings two-layer fin-* skills with composite bundle fetch engine.",
   "author": {
     "name": "Finance_research_tool contributors"
   },
@@ -20,11 +20,11 @@
     "kol-tracking",
     "agent-skills"
   ],
-  "skills": "./ai_cli/skills/",
+  "skills": "./skills/",
   "interface": {
     "displayName": "Finance Research Tool",
     "shortDescription": "Stock / ETF / fund / valuation / earnings / options / SEC / KOL data skills for the agent",
-    "longDescription": "Bundles 15 data-layer skills. Core: analyze-stock, market-review, analyze-portfolio, backtest, strategy-analysis (11 built-in YAML strategies), analyze-disclosure (cninfo filings), analyze-sentiment (东财 / 雪球 / 百度 retail signals), notebook-research (NotebookLM deep-research on A-share filings). v0.3 additions: analyze-estimates (consensus + revisions), analyze-earnings (preview/recap auto-mode), analyze-valuation (DCF + relative + SOTP), analyze-voice (KOL × news × crowd crossover with 4 cross-flags), analyze-funda (US SEC EDGAR), analyze-options (8 strategies payoff), analyze-saas-valuation (EV/ARR + Rule of 40 + peer compression). The CLI returns raw data only; the agent writes the analysis.",
+    "longDescription": "Two-layer fin-* skills (fin-guide router + 16 atomic fin-* skills) backed by a data-layer CLI that returns raw JSON only; the agent writes the analysis. Covers quotes/K-line/NAV, portfolio snapshots, 11 built-in strategy rubrics + read-only backtest summaries, A-share disclosures and retail sentiment, consensus estimates, earnings preview/recap, DCF + relative + SOTP valuation, US SaaS EV/ARR compression, US SEC EDGAR filings, options payoff, KOL x news x crowd crossover, NotebookLM deep-research, Decimal verification, quality screening and the supply-chain bottleneck methodology. v0.4 adds offline capabilities/describe/doctor plus composite `bundle` profiles (snapshot / watch / screen / pulse / earnings / deep) with shared in-call caching, per-slot metadata and sufficiency grading.",
     "developerName": "Finance_research_tool contributors",
     "category": "Finance",
     "capabilities": [

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Unified cross-platform executor for the ai_cli data-layer CLI.
+#
+# - Git Bash / MSYS / Cygwin on Windows: hand off to WSL with --cd and invoke
+#   the venv interpreter directly (no bash -lc re-parsing, no login profile
+#   stdout pollution).
+# - Linux / WSL / macOS: exec the repo's .venv/bin/python directly.
+#   Never falls back to a system python3/python.
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if ! command -v cygpath >/dev/null 2>&1; then
+      echo "fin: cygpath not found; cannot resolve the Windows repository path for WSL." >&2
+      exit 3
+    fi
+    if ! command -v wsl.exe >/dev/null 2>&1; then
+      echo "fin: wsl.exe not found in PATH; run this from WSL/Linux or install WSL." >&2
+      exit 3
+    fi
+    WIN_ROOT="$(cygpath -w "$REPO_ROOT")"
+    exec wsl.exe --cd "$WIN_ROOT" -e .venv/bin/python -m ai_cli "$@"
+    ;;
+  *)
+    PY="$REPO_ROOT/.venv/bin/python"
+    if [ ! -x "$PY" ]; then
+      echo "fin: required interpreter not found or not executable: $PY" >&2
+      echo "fin: use the repository's existing WSL-built .venv (do not fall back to system python3)." >&2
+      exit 3
+    fi
+    exec "$PY" -m ai_cli "$@"
+    ;;
+esac

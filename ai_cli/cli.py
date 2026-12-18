@@ -68,6 +68,55 @@ def _log_stderr(msg: str) -> None:
     sys.stderr.flush()
 
 
+def _load_json_arg(raw: str, arg_name: str) -> Any:
+    """Parse a JSON-valued CLI argument.
+
+    Accepts three forms, all 100% backward compatible with literal JSON:
+
+    - ``-``               → read JSON from stdin
+    - ``@path/to.json``   → read UTF-8 JSON from that file
+    - anything else       → parse as literal JSON
+
+    Raises ``ValueError`` with a human-readable message when a file is missing
+    or the JSON is malformed. Callers translate that into stderr + exit 2.
+    """
+    if raw is None:
+        raise ValueError(f"{arg_name}: 缺少 JSON 参数")
+
+    raw = str(raw)
+    if raw == "-":
+        stream = getattr(sys, "stdin", None)
+        buf = getattr(stream, "buffer", None)
+        try:
+            if buf is not None:
+                text = buf.read().decode("utf-8-sig")
+            else:
+                text = stream.read() if stream is not None else ""
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(f"{arg_name}: 读取 stdin 失败: {exc}") from exc
+        origin = "stdin"
+    elif raw.startswith("@"):
+        file_part = raw[1:]
+        if not file_part:
+            raise ValueError(f"{arg_name}: '@' 后缺少 JSON 文件路径")
+        path = Path(file_part)
+        if not path.is_file():
+            raise ValueError(f"{arg_name}: JSON 文件不存在: {path}")
+        try:
+            text = path.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(f"{arg_name}: 无法读取 JSON 文件 {path}: {exc}") from exc
+        origin = str(path)
+    else:
+        text = raw
+        origin = "字面量"
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{arg_name}: JSON 语法错误 ({origin}): {exc}") from exc
+
+
 def _safe_call(fn: Callable[..., Dict[str, Any]], *args: Any, **kwargs: Any) -> Dict[str, Any]:
     """Call a tool handler that returns a dict. Convert any exception into a
     ``{"error": ...}`` dict so a single tool failure never poisons the bundle.
@@ -915,6 +964,128 @@ def cmd_valuation_data(args: argparse.Namespace) -> int:
 
 
 # --------------------------------------------------------------------------
+# twstock-data — Taiwan monthly revenue / quote / 5y financials (TWD)
+# --------------------------------------------------------------------------
+
+
+def cmd_twstock_data(args: argparse.Namespace) -> int:
+    try:
+        from data_provider import twstock_fetcher as TW
+    except ImportError as exc:
+        _emit({
+            "ok": False, "command": "twstock-data", "as_of": _now_iso(),
+            "errors": [{"code": "DEPENDENCY_MISSING", "message": f"{type(exc).__name__}: {exc}"}],
+        })
+        return 3
+
+    search_q = getattr(args, "search", None)
+    if search_q:
+        result = _safe_call(TW.search_tw_stock, search_q)
+        has_error = isinstance(result, dict) and "error" in result
+        _emit({
+            "ok": not has_error,
+            "command": "twstock-data",
+            "as_of": _now_iso(),
+            "action": "search",
+            "query": search_q,
+            "result": result if not has_error else None,
+            "errors": [{"code": "TWSTOCK_FAILED", "message": result.get("error", "")}] if has_error else [],
+        })
+        return 1 if has_error else 0
+
+    code = str(getattr(args, "code", None) or "").strip()
+    if not code:
+        msg = "--code <4-digit> or --search <query> is required for twstock-data"
+        _log_stderr(f"error: {msg}")
+        _emit({
+            "ok": False, "command": "twstock-data", "as_of": _now_iso(),
+            "result": None, "errors": [{"code": "BAD_ARGS", "message": msg}],
+        })
+        return 2
+    if not (len(code) == 4 and code.isdigit()):
+        msg = "--code must be a 4-digit Taiwan stock code (e.g. 2330 / 2317 / 2382)"
+        _log_stderr(f"error: {msg}")
+        _emit({
+            "ok": False, "command": "twstock-data", "as_of": _now_iso(),
+            "code": code, "result": None,
+            "errors": [{"code": "BAD_ARGS", "message": msg}],
+        })
+        return 2
+    months = getattr(args, "months", None)
+    if months is None:
+        months = 13
+    if not isinstance(months, int) or months <= 0:
+        msg = "--months must be a positive integer"
+        _log_stderr(f"error: {msg}")
+        _emit({
+            "ok": False, "command": "twstock-data", "as_of": _now_iso(),
+            "code": code, "result": None,
+            "errors": [{"code": "BAD_ARGS", "message": msg}],
+        })
+        return 2
+
+    action = getattr(args, "action", None) or "revenue"
+    if action == "all":
+        parts = {
+            "quote": _safe_call(TW.get_tw_quote, code),
+            "revenue": _safe_call(TW.get_tw_monthly_revenue, code, months=months),
+            "financials": _safe_call(TW.get_tw_financials, code),
+        }
+        errors = []
+        ok_parts = 0
+        for name, value in parts.items():
+            if isinstance(value, dict) and "error" in value:
+                errors.append({
+                    "code": f"TWSTOCK_{name.upper()}_FAILED",
+                    "message": str(value.get("error", "")),
+                })
+            else:
+                ok_parts += 1
+        observed_at = _now_iso()
+        result = {
+            "code": code, "action": "all", "currency": "TWD",
+            "source": "FinMind", "observed_at": observed_at, **parts,
+        }
+        _emit({
+            "ok": ok_parts > 0,
+            "command": "twstock-data",
+            "as_of": observed_at,
+            "code": code,
+            "action": "all",
+            "currency": "TWD",
+            "source": "FinMind",
+            "observed_at": observed_at,
+            "result": result,
+            "errors": errors,
+        })
+        return 0 if ok_parts > 0 else 1
+
+    if action == "quote":
+        result = _safe_call(TW.get_tw_quote, code)
+    elif action == "financials":
+        result = _safe_call(TW.get_tw_financials, code)
+    else:
+        result = _safe_call(TW.get_tw_monthly_revenue, code, months=months)
+
+    has_error = isinstance(result, dict) and "error" in result
+    observed_at = (result.get("observed_at") if isinstance(result, dict) else None) or _now_iso()
+    source = (result.get("source") if isinstance(result, dict) else None) or "FinMind"
+    _emit({
+        "ok": not has_error,
+        "command": "twstock-data",
+        "as_of": _now_iso(),
+        "code": code,
+        "action": action,
+        "currency": "TWD",
+        "source": source,
+        "observed_at": observed_at,
+        "result": result if not has_error else None,
+        "errors": [{"code": "TWSTOCK_FAILED", "message": result.get("error", "")}] if has_error else [],
+    })
+    return 1 if has_error else 0
+
+
+# --------------------------------------------------------------------------
 # verify-data — exact Decimal verification + Benford fabrication check
 # --------------------------------------------------------------------------
 
@@ -930,19 +1101,134 @@ def cmd_verify_data(args: argparse.Namespace) -> int:
         return 3
 
     mode = args.mode
+    parsed_values: Any = None
+    if mode in ("cross-validate", "benford"):
+        try:
+            parsed_values = _load_json_arg(args.values, "--values")
+        except ValueError as exc:
+            _log_stderr(f"error: {exc}")
+            return 2
+
+    if mode == "terminal-value":
+        missing = [f"--{n}" for n in ("roic", "g", "r") if getattr(args, n, None) is None]
+        if missing:
+            msg = (
+                "--mode terminal-value requires " + ", ".join(missing)
+                + " (decimals: 0.20 = 20%)"
+            )
+            _log_stderr(f"error: {msg}")
+            _emit({
+                "ok": False, "command": "verify-data", "as_of": _now_iso(),
+                "mode": mode, "result": None,
+                "errors": [{"code": "BAD_ARGS", "message": msg}],
+            })
+            return 2
+        result = _safe_call(
+            R.terminal_value_analysis,
+            args.roic, args.g, args.r,
+            years=args.years if args.years is not None else 10,
+            current_mcap=args.mcap,
+            terminal_profit=args.terminal_profit,
+            payout_ratio=args.payout_ratio,
+            delta_roic=args.delta_roic,
+            delta_g=args.delta_g,
+            delta_r=args.delta_r,
+            target_irr=args.target_irr,
+        )
+        has_error = isinstance(result, dict) and "error" in result
+        _emit({
+            "ok": not has_error,
+            "command": "verify-data",
+            "as_of": _now_iso(),
+            "mode": mode,
+            "result": result if not has_error else None,
+            "errors": [{"code": "VERIFY_FAILED", "message": result.get("error", "")}] if has_error else [],
+        })
+        return 1 if has_error else 0
+
+    if mode == "audit-report":
+        action = getattr(args, "audit_action", None) or "extract"
+        if action == "extract":
+            report_path = getattr(args, "report", None)
+            if not report_path:
+                msg = "--report is required for --mode audit-report --audit-action extract"
+                _log_stderr(f"error: {msg}")
+                _emit({
+                    "ok": False, "command": "verify-data", "as_of": _now_iso(),
+                    "mode": mode, "result": None,
+                    "errors": [{"code": "BAD_ARGS", "message": msg}],
+                })
+                return 2
+            try:
+                md_text = Path(report_path).read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as exc:
+                msg = f"failed to read report {report_path}: {exc}"
+                _log_stderr(f"error: {msg}")
+                _emit({
+                    "ok": False, "command": "verify-data", "as_of": _now_iso(),
+                    "mode": mode, "result": None,
+                    "errors": [{"code": "REPORT_READ_FAILED", "message": msg}],
+                })
+                return 2
+            result = _safe_call(R.audit_report_extract, md_text, args.ratio, args.seed)
+        elif action == "verdict":
+            raw_results = getattr(args, "results", None)
+            if raw_results is None:
+                msg = "--results is required for --mode audit-report --audit-action verdict"
+                _log_stderr(f"error: {msg}")
+                _emit({
+                    "ok": False, "command": "verify-data", "as_of": _now_iso(),
+                    "mode": mode, "result": None,
+                    "errors": [{"code": "BAD_ARGS", "message": msg}],
+                })
+                return 2
+            try:
+                parsed_results = _load_json_arg(raw_results, "--results")
+            except ValueError as exc:
+                _log_stderr(f"error: {exc}")
+                return 2
+            if isinstance(parsed_results, dict):
+                items = parsed_results.get("items", parsed_results.get("results"))
+            else:
+                items = parsed_results
+            if not isinstance(items, list):
+                msg = "--results must be a JSON array of audit items (or extract output with 'items')"
+                _log_stderr(f"error: {msg}")
+                return 2
+            report_name = ""
+            if getattr(args, "report", None):
+                report_name = Path(args.report).name
+            result = _safe_call(
+                R.audit_report_verdict, items, args.tolerance, report_name,
+            )
+        else:
+            result = {"error": f"unknown audit-action: {action}"}
+
+        has_error = isinstance(result, dict) and "error" in result
+        _emit({
+            "ok": not has_error,
+            "command": "verify-data",
+            "as_of": _now_iso(),
+            "mode": mode,
+            "result": result if not has_error else None,
+            "errors": [{"code": "VERIFY_FAILED", "message": result.get("error", "")}] if has_error else [],
+        })
+        return 1 if has_error else 0
+
     if mode == "market-cap":
         result = _safe_call(R.verify_market_cap, args.price, args.shares, args.reported, args.currency)
     elif mode == "valuation":
         result = _safe_call(R.verify_valuation, args.price, args.eps, args.bvps,
                             args.fcf_per_share, args.dividend, args.revenue_per_share)
     elif mode == "cross-validate":
-        result = _safe_call(R.cross_validate, args.field, json.loads(args.values),
+        result = _safe_call(R.cross_validate, args.field, parsed_values,
                             args.unit, args.tolerance)
     elif mode == "benford":
-        result = _safe_call(R.benford_check, json.loads(args.values))
+        result = _safe_call(R.benford_check, parsed_values)
     elif mode == "three-scenario":
+        years = args.years if args.years is not None else 3
         result = _safe_call(R.three_scenario, args.price, args.eps, args.growth,
-                            args.pe, args.years, args.currency)
+                            args.pe, years, args.currency)
     else:  # argparse 'required=True' makes this unreachable, but keep the contract
         result = {"error": f"unknown mode: {mode}"}
 
@@ -1163,6 +1449,189 @@ def _cmd_notebook_delete(args: argparse.Namespace) -> int:
         **{k: v for k, v in result.items() if k != "ok"},
     })
     return 0 if result.get("ok") else 1
+
+
+# --------------------------------------------------------------------------
+# capabilities / describe / doctor / bundle  (Phase 1b meta & composite)
+# --------------------------------------------------------------------------
+
+
+def cmd_capabilities(args: argparse.Namespace) -> int:
+    try:
+        from ai_cli.capabilities import get_capabilities
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "capabilities",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    try:
+        payload = get_capabilities(category=getattr(args, "category", None))
+    except Exception as exc:  # noqa: BLE001
+        _emit({
+            "ok": False,
+            "command": "capabilities",
+            "as_of": _now_iso(),
+            "errors": [{"code": "CAPABILITIES_FAILED", "message": f"{type(exc).__name__}: {exc}"}],
+        })
+        return 1
+    _emit(payload)
+    return 0
+
+
+def cmd_describe(args: argparse.Namespace) -> int:
+    try:
+        from ai_cli.capabilities import describe_command, available_commands
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "describe",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    name = getattr(args, "subcommand", "") or ""
+    payload = describe_command(name)
+    if payload is None:
+        available = available_commands()
+        _log_stderr(f"error: unknown subcommand: {name}")
+        _emit({
+            "ok": False,
+            "command": "describe",
+            "subcommand": name,
+            "error": f"unknown subcommand: {name}",
+            "available": available,
+            "errors": [{
+                "code": "UNKNOWN_SUBCOMMAND",
+                "message": f"unknown subcommand: {name}",
+                "recovery": "运行 scripts/fin capabilities 查看全部子命令",
+            }],
+        })
+        return 2
+    _emit(payload)
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    try:
+        from ai_cli.capabilities import run_doctor
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "doctor",
+            "as_of": _now_iso(),
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+    try:
+        payload = run_doctor(offline=bool(getattr(args, "offline", False)))
+    except Exception as exc:  # noqa: BLE001
+        _emit({
+            "ok": False,
+            "command": "doctor",
+            "as_of": _now_iso(),
+            "errors": [{"code": "DOCTOR_FAILED", "message": f"{type(exc).__name__}: {exc}"}],
+        })
+        return 1
+    _emit(payload)
+    return 0 if payload.get("ok") else 1
+
+
+def cmd_bundle(args: argparse.Namespace) -> int:
+    try:
+        from src.services import bundle_service
+    except ImportError as exc:
+        _emit({
+            "ok": False,
+            "command": "bundle",
+            "as_of": _now_iso(),
+            "profile": getattr(args, "profile", None),
+            "detail": getattr(args, "detail", None),
+            "results": [],
+            "errors": [{
+                "code": "DEPENDENCY_MISSING",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 3
+
+    codes = [c.strip() for c in (args.codes or "").split(",") if c.strip()]
+    if not codes:
+        _log_stderr("error: --codes is empty after parsing")
+        _emit({
+            "ok": False,
+            "command": "bundle",
+            "as_of": _now_iso(),
+            "profile": args.profile,
+            "detail": args.detail,
+            "results": [],
+            "errors": [{
+                "code": "BAD_ARGS",
+                "message": "--codes is empty after parsing",
+                "recovery": "传入逗号分隔的代码，例如 --codes 600519,AAPL",
+            }],
+        })
+        return 2
+
+    try:
+        payload = bundle_service.build_cli_payload(
+            codes,
+            profile=args.profile,
+            detail=args.detail,
+            days=getattr(args, "days", None),
+            out_path=getattr(args, "out", None),
+        )
+    except ValueError as exc:
+        _log_stderr(f"error: {exc}")
+        _emit({
+            "ok": False,
+            "command": "bundle",
+            "as_of": _now_iso(),
+            "errors": [{"code": "BAD_ARGS", "message": str(exc)}],
+        })
+        return 2
+    except OSError as exc:
+        _emit({
+            "ok": False,
+            "command": "bundle",
+            "as_of": _now_iso(),
+            "profile": args.profile,
+            "detail": args.detail,
+            "results": [],
+            "errors": [{
+                "code": "OUT_WRITE_FAILED",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 1
+    except Exception as exc:  # noqa: BLE001
+        _emit({
+            "ok": False,
+            "command": "bundle",
+            "as_of": _now_iso(),
+            "profile": args.profile,
+            "detail": args.detail,
+            "results": [],
+            "errors": [{
+                "code": "BUNDLE_FAILED",
+                "message": f"{type(exc).__name__}: {exc}",
+            }],
+        })
+        return 1
+
+    _emit(payload)
+    return 0 if payload.get("ok") else 1
 
 
 # --------------------------------------------------------------------------
@@ -1436,15 +1905,47 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_saas.set_defaults(func=cmd_saas_valuation_data)
 
+    p_tw = sub.add_parser(
+        "twstock-data",
+        help="台股正式数据源（FinMind）：月营收（近13个月 MoM/YoY/累计同比）+ 行情/市值 + 近5年财务；币种 TWD",
+    )
+    p_tw.add_argument("--code", default=None,
+                      help="台股 4 位代码（如 2330 台积电 / 2317 鸿海 / 2382 广达 / 3017 奇鋐 / 2383 台光电）")
+    p_tw.add_argument("--search", default=None,
+                      help="按代码或名称搜索台股（如 台積 / 2330）；传此参数时忽略 --action")
+    p_tw.add_argument(
+        "--action", choices=["revenue", "quote", "financials", "all"],
+        default="revenue",
+        help="取数动作：revenue 月营收（默认）/ quote 行情 / financials 近5年财务 / all 全部",
+    )
+    p_tw.add_argument("--months", type=int, default=13,
+                      help="月营收回溯月数（默认 13，覆盖近 13 个月与同比）")
+    p_tw.set_defaults(func=cmd_twstock_data)
+
     p_ver = sub.add_parser(
         "verify-data",
-        help="精确十进制验算（市值 / 估值 / 多源交叉 / Benford 造假检测 / 三情景），零依赖",
+        help="精确十进制验算（市值 / 估值 / 多源交叉 / Benford 造假检测 / 三情景 / 报告审计 / 终值三维翻转），零依赖",
     )
     p_ver.add_argument(
         "--mode", required=True,
-        choices=["market-cap", "valuation", "cross-validate", "benford", "three-scenario"],
+        choices=[
+            "market-cap", "valuation", "cross-validate", "benford",
+            "three-scenario", "audit-report", "terminal-value",
+        ],
         help="验证类型",
     )
+    p_ver.add_argument(
+        "--audit-action", dest="audit_action",
+        choices=["extract", "verdict"], default=None,
+        help="audit-report 动作：extract 抽取报告数字 / verdict 汇总验算结论",
+    )
+    p_ver.add_argument("--report", default=None, help="Markdown 报告路径（audit-report extract 必填）")
+    p_ver.add_argument("--ratio", type=float, default=0.15,
+                       help="一般数字抽样比例（audit-report extract，默认 0.15）")
+    p_ver.add_argument("--seed", type=int, default=None,
+                       help="随机种子（audit-report extract；默认由报告内容 sha256 派生）")
+    p_ver.add_argument("--results", default=None,
+                       help="audit-report verdict：JSON 列表或 extract 输出；支持字面量 / @file.json / -")
     p_ver.add_argument("--price", type=float, help="股价（market-cap / valuation / three-scenario）")
     p_ver.add_argument("--shares", type=float, help="总股本（market-cap）")
     p_ver.add_argument("--reported", type=float, help="报告市值（market-cap）")
@@ -1456,14 +1957,36 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--revenue-per-share", dest="revenue_per_share", type=float, default=None)
     p_ver.add_argument("--field", default="", help="字段名（cross-validate）")
     p_ver.add_argument("--values", default=None,
-                       help="cross-validate: JSON {来源:数值}；benford: JSON 数值数组")
+                       help="cross-validate: JSON {来源:数值}；benford: JSON 数值数组。"
+                            "支持字面量、@file.json 或 - (stdin)")
     p_ver.add_argument("--unit", default="", help="单位（cross-validate）")
     p_ver.add_argument("--tolerance", type=float, default=2.0, help="容差百分比（cross-validate）")
     p_ver.add_argument("--growth", nargs=3, type=float, default=None,
                        help="三情景年增速 乐观 中性 悲观，如 0.15 0.08 0.0")
     p_ver.add_argument("--pe", nargs=3, type=float, default=None,
                        help="三情景目标PE，如 25 20 15")
-    p_ver.add_argument("--years", type=int, default=3, help="预测期年数（three-scenario）")
+    p_ver.add_argument("--years", type=int, default=None,
+                       help="预测期年数（three-scenario 默认 3；terminal-value 默认 10）")
+    p_ver.add_argument("--roic", type=float, default=None,
+                       help="terminal-value：稳态 ROIC，小数（0.20 = 20%%；>1 视为误传百分数报错）")
+    p_ver.add_argument("--g", type=float, default=None,
+                       help="terminal-value：永续增速 g，小数（0.04 = 4%%；必须 < r 且 < ROIC）")
+    p_ver.add_argument("--r", type=float, default=None,
+                       help="terminal-value：折现率 r，小数（0.10 = 10%%）")
+    p_ver.add_argument("--mcap", type=float, default=None,
+                       help="terminal-value：当前总市值（用于隐含 IRR / 三维翻转）")
+    p_ver.add_argument("--terminal-profit", dest="terminal_profit", type=float,
+                       default=None, help="terminal-value：终值年利润")
+    p_ver.add_argument("--payout-ratio", dest="payout_ratio", type=float,
+                       default=None, help="terminal-value：可选股息率-稀释率（小数，简化加总）")
+    p_ver.add_argument("--delta-roic", dest="delta_roic", type=float, default=0.03,
+                       help="terminal-value：ROIC 敏感性扰动幅度（默认 0.03）")
+    p_ver.add_argument("--delta-g", dest="delta_g", type=float, default=0.01,
+                       help="terminal-value：g 敏感性扰动幅度（默认 0.01）")
+    p_ver.add_argument("--delta-r", dest="delta_r", type=float, default=0.01,
+                       help="terminal-value：r 敏感性扰动幅度（默认 0.01）")
+    p_ver.add_argument("--target-irr", dest="target_irr", type=float, default=None,
+                       help="terminal-value：结论门槛 IRR（小数；默认 r）")
     p_ver.set_defaults(func=cmd_verify_data)
 
     p_qs = sub.add_parser(
@@ -1530,6 +2053,71 @@ def _build_parser() -> argparse.ArgumentParser:
     p_nbdel.add_argument("--code", default=None)
     p_nbdel.add_argument("--notebook-name", dest="notebook_name", default=None)
     p_nbdel.set_defaults(func=_cmd_notebook_delete)
+
+    # Phase 1b: capability discovery + composite bundle
+    p_cap = sub.add_parser(
+        "capabilities",
+        help="离线列出全部子命令能力（市场 / 资产类型 / 成本 / 副作用 / bundle profiles）",
+    )
+    p_cap.add_argument(
+        "--category",
+        choices=["data", "analysis", "valuation", "rigor", "portfolio", "notebook", "meta"],
+        default=None,
+        help="按能力类别过滤（可选）",
+    )
+    p_cap.set_defaults(func=cmd_capabilities)
+
+    p_desc = sub.add_parser(
+        "describe",
+        help="离线查看某个子命令的参数 schema / 默认值 / 市场 / 副作用 / scripts/fin 示例",
+    )
+    p_desc.add_argument("subcommand", help="子命令名（如 stock-data / bundle）")
+    p_desc.set_defaults(func=cmd_describe)
+
+    p_doc = sub.add_parser(
+        "doctor",
+        help="检查 .venv / 核心与可选依赖 / stock_analysis.db / .env 键名 / skills 目录",
+    )
+    p_doc.add_argument(
+        "--offline",
+        action="store_true",
+        help="仅做本地环境检查，不访问网络（推荐）",
+    )
+    p_doc.set_defaults(func=cmd_doctor)
+
+    p_bundle = sub.add_parser(
+        "bundle",
+        help="按场景 profile 复合取数（单次调用共享缓存 + 槽位元数据 + 数据充分性）",
+    )
+    p_bundle.add_argument(
+        "--profile",
+        required=True,
+        choices=["snapshot", "watch", "screen", "pulse", "earnings", "deep"],
+        help="取数场景：snapshot | watch | screen | pulse | earnings | deep",
+    )
+    p_bundle.add_argument(
+        "--codes",
+        required=True,
+        help="代码，逗号分隔（A 股 / 港股 / 美股，支持混合）",
+    )
+    p_bundle.add_argument(
+        "--detail",
+        choices=["summary", "evidence", "full"],
+        default="summary",
+        help="stdout 输出粒度（默认 summary）；--out 始终写 full bundle",
+    )
+    p_bundle.add_argument(
+        "--days",
+        type=int,
+        default=None,
+        help="覆盖历史窗口天数（与 profile 需求取较大值）",
+    )
+    p_bundle.add_argument(
+        "--out",
+        default=None,
+        help="把完整 full bundle JSON 写到该文件（stdout 仍按 --detail 输出）",
+    )
+    p_bundle.set_defaults(func=cmd_bundle)
 
     return parser
 

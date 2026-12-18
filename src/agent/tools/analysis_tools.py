@@ -22,14 +22,19 @@ def _fetch_trend_data(stock_code: str):
     return df
 
 
-def _handle_analyze_trend(stock_code: str) -> dict:
-    """Run technical trend analysis on a stock."""
+def _handle_analyze_trend(stock_code: str, df=None) -> dict:
+    """Run technical trend analysis on a stock.
+
+    ``df`` lets a caller (e.g. ``bundle_service``) pass an already-fetched
+    OHLCV DataFrame so history is not loaded twice in one research request.
+    """
     from src.stock_analyzer import StockTrendAnalyzer
 
     if not (stock_code and str(stock_code).strip()):
         return {"error": "stock_code is required"}
 
-    df = _fetch_trend_data(stock_code)
+    if df is None:
+        df = _fetch_trend_data(stock_code)
     if df is None or df.empty:
         return {"error": f"No historical data available for trend analysis on {stock_code}"}
 

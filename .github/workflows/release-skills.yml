@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag name to attach the assets to (e.g. v0.2.0)"
+        description: "Tag name to attach the assets to (e.g. v0.4.0)"
         required: true
 
 jobs:
@@ -22,25 +22,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install PyYAML (used by the validator side-effect-free)
-        run: pip install pyyaml
-
       - name: Validate skills first
-        run: python ai_cli/skills/_validate.py
+        run: python tools/validate_skills.py
 
-      - name: Package each skill into ai_cli/skills/_dist/
-        run: python ai_cli/skills/_package.py
-
-      - name: Build plugin variants (finance-data, finance-portfolio)
-        run: python tools/build_plugin_variants.py --out dist/plugin-variants
-
-      - name: Zip plugin variants
-        run: |
-          cd dist/plugin-variants
-          for d in */; do
-            name="${d%/}"
-            zip -r "../${name}.zip" "$name"
-          done
+      - name: Package each skill into dist/skills/
+        run: python tools/package_skills.py
 
       - name: Resolve tag
         id: tag
@@ -55,7 +41,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.name }}
-          files: |
-            ai_cli/skills/_dist/*.zip
-            dist/*.zip
-          fail_on_unmatched_files: false
+          files: dist/skills/*.zip
+          fail_on_unmatched_files: true

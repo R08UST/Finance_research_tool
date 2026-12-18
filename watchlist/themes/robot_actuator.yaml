@@ -1,0 +1,53 @@
+theme_id: robot_actuator
+name: 人形机器人执行器
+description: >-
+  特斯拉 Optimus 等人形机器人量产带来的执行器产业链。三花智控（002050）与
+  拓普集团（601689）共享同一客户、同一量产节奏与同一降价/毛利挤压假设；
+  同时持有两只不是分散，而是对同一产业链假设的隐性加杠杆。
+linked_codes:
+  - "002050"
+  - "601689"
+linked_stocks:
+  - code: "002050"
+    name: 三花智控
+    market: cn
+    role: 执行器 / 热管理
+  - code: "601689"
+    name: 拓普集团
+    market: cn
+    role: 执行器总成
+concentration_note: >-
+  002050 + 601689 同押 robot_actuator：若两者合计仓位偏高，需按单一主题暴露
+  （客户=特斯拉、催化剂=Optimus 量产）而非两只独立个股来评估集中度。
+shared_hypotheses:
+  - id: TH-R1
+    statement: "人形机器人执行器量产节奏决定 002050/601689 的第二增长曲线兑现时点"
+    observable_evidence:
+      - "特斯拉 Optimus 量产/停产/召回官方表述与电话会指引"
+      - "002050 与 601689 季度执行器/机器人业务收入与订单公告原文"
+      - "宁波、泰国、墨西哥工厂投产与产能爬坡公告"
+      - "下游客户定点公告（只认公告正文，传闻/澄清标 PENDING_VERIFY）"
+    linked_hypotheses:
+      - "002050:H1"
+      - "601689:H1"
+    check_cadence: quarterly
+    next_review_date: "2027-01-31"
+    falsification_condition: >-
+      Optimus 量产时间表连续两个季度后移，或 002050/601689 执行器业务在 2026 年报
+      及 2027Q1 均无实质收入贡献。
+    status: active
+  - id: TH-R2
+    statement: "客户年降与产能爬坡成本可能同时压缩 002050/601689 的执行器毛利率"
+    observable_evidence:
+      - "季度毛利率 / 净利率环比变化（公司季报）"
+      - "客户年降幅度、原材料与人工成本、产能利用率"
+      - "主业现金流是否仍能覆盖机器人新业务资本开支"
+    linked_hypotheses:
+      - "002050:H2"
+      - "601689:H3"
+    check_cadence: quarterly
+    next_review_date: "2027-03-31"
+    falsification_condition: >-
+      两家公司主业毛利率与经营现金流同步恶化，或执行器业务毛利率显著低于公司平均
+      且无规模效应改善迹象。
+    status: active

@@ -1,0 +1,100 @@
+code: "002050"
+name: 三花智控
+rule_version: 1
+
+thesis_baseline:
+  version: 1
+  created_at: "2026-06-02"
+  core_thesis: >-
+    好公司、贵价格、坏时机：当前下跌是杀估值+杀情绪而非杀业绩，不接刀；
+    只等量化右侧信号（筹码底企稳 / 收复MA60放量 / 突破MA20与成本墙）或机器人执行器基本面催化。
+  red_lines:
+    - "收盘放量跌破筹码底（90%成本低位）→ 逻辑失效，不买/不加"
+    - "机器人执行器订单/定点若被澄清或否认，不得当作基本面催化"
+    - "公告拉取失败时不得假定无减持；数据缺失一律标 UNKNOWN"
+
+hypotheses:
+  - id: H1
+    statement: "机器人执行器（Optimus 等）定点/量产打开第二增长曲线，带动营收与估值重估"
+    evidence_needed: "定点/订单公告原文、执行器业务季度收入与毛利率、客户量产时间表"
+    check_cadence: "quarterly"
+    next_review_date: "2027-03-31"
+    falsification_condition: "2026 年报及 2027Q1 执行器业务无实质收入贡献且无新增定点公告"
+    status: active
+  - id: H2
+    statement: "制冷主业现金流与份额稳健，支撑研发与机器人新业务投入"
+    evidence_needed: "年报营收增速、经营现金流、毛利率、主要客户份额变化"
+    check_cadence: "quarterly"
+    next_review_date: "2027-03-31"
+    falsification_condition: "主业营收连续两季负增长或经营现金流显著恶化"
+    status: active
+  - id: H3
+    statement: "当前估值消化的是情绪与高预期，而非盈利下修；业绩未破位前不追空"
+    evidence_needed: "卖方一致预期修正、单季净利、PE/PB 分位"
+    check_cadence: "monthly"
+    next_review_date: "2026-12-31"
+    falsification_condition: "连续两个季度净利低于一致预期且指引下修"
+    status: active
+
+triggers:
+  price_triggers:
+    - id: T1
+      label: "T1 试错档(小仓·信仰者)"
+      type: chip_floor_pullback
+      threshold: "价≤筹码底×1.015 且 守筹码底 且 收阳/RSI6<20"
+      params:
+        near_pct: 0.015
+        hold_pct: 0.01
+        rsi_oversold: 20
+    - id: T2
+      label: "T2 确认档(加到2/3)·收复MA60"
+      type: ma_reclaim_consecutive
+      threshold: "连续2日收盘站上MA60 且 量比5d≥1.0"
+      params:
+        ma_window: 60
+        consecutive: 2
+        volume_ratio_min: 1.0
+    - id: T3
+      label: "T3 反转档(补齐)·破MA20/成本墙"
+      type: breakout_above_wall
+      threshold: "收盘>MA20与筹码成本线 且 量比5d≥1.0"
+      params:
+        walls: ["ma20", "avg_cost"]
+        volume_ratio_min: 1.0
+
+  invalidation:
+    id: INV
+    label: "⛔ INV 失效(不加/不补)·放量破筹码底"
+    type: volume_breakdown_floor
+    threshold: "收盘<筹码底 且 量比5d>1.5"
+    params:
+      volume_ratio_threshold: 1.5
+
+  fundamental_triggers:
+    announcement_window_days: 30
+    catalyst_keywords:
+      - "定点"
+      - "订单"
+      - "中标"
+      - "Optimus"
+      - "机器人"
+      - "执行器"
+      - "量产"
+    risk_keywords:
+      - "减持"
+    negation_keywords:
+      - "澄清"
+      - "否认"
+      - "不实"
+      - "不存在"
+      - "未签署"
+      - "无重大"
+      - "风险提示"
+
+  quality_checks:
+    critical_slots:
+      - quote
+      - history
+      - trend
+      - chip
+      - disclosure

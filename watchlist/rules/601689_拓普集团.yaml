@@ -1,0 +1,125 @@
+code: "601689"
+name: 拓普集团
+rule_version: 1
+
+thesis_baseline:
+  version: 1
+  created_at: "2026-06-02"
+  core_thesis: >-
+    汽车零部件基本盘提供现金流，机器人执行器（Optimus）放量是从千万级到亿级的期权；
+    当前处于主题估值消化期，只有执行器实质订单/收入跳升或技术右侧确认才加仓，收盘跌破 54.5 是生死线。
+  red_lines:
+    - "收盘跌破 54.5 → 双底失效，无条件离场"
+    - "机器人执行器季度收入未从千万级跳到亿级前，不把主题故事当业绩"
+    - "出现大股东减持或 H 股发行实质稀释进展 → 降低 T1/T2 力度"
+    - "澄清/否认类公告不得当作订单/定点催化；公告拉取失败不得假定无减持"
+
+hypotheses:
+  - id: H1
+    statement: "特斯拉 Optimus 执行器定点并进入量产，季度收入从千万级跃升至亿级"
+    evidence_needed: "季度执行器收入、定点/订单公告原文、宁波与泰国产能爬坡数据"
+    check_cadence: "quarterly"
+    next_review_date: "2027-03-31"
+    falsification_condition: "2026 年报或 2027Q1 执行器收入仍低于 5000 万元且无新增定点"
+    status: active
+  - id: H2
+    statement: "泰国工厂 2026 年底前投产并按期爬坡，支撑海外客户与关税规避"
+    evidence_needed: "投产公告、产量/产能利用率、海外客户认证进展"
+    check_cadence: "quarterly"
+    next_review_date: "2027-03-31"
+    falsification_condition: "2027Q1 仍未投产或投产时间大幅延期"
+    status: active
+  - id: H3
+    statement: "汽车零部件主业营收维持双位数增长，经营现金流覆盖资本开支"
+    evidence_needed: "年报/季报营收增速、经营现金流、净利率、资本开支"
+    check_cadence: "quarterly"
+    next_review_date: "2027-03-31"
+    falsification_condition: "主业营收增速转负，或经营现金流连续两季为负"
+    status: active
+  - id: H4
+    statement: "H 股发行若落地将带来股本稀释与估值压制，需持续评估发行规模与定价"
+    evidence_needed: "港交所审批进展、招股书、发行规模与定价"
+    check_cadence: "event_driven"
+    next_review_date: "2027-01-31"
+    falsification_condition: "H 股发行取消，或发行规模显著低于市场预期"
+    status: active
+  - id: H5
+    statement: "当前 PE 已计入机器人预期，若无执行器放量，估值向汽车零部件中枢回归"
+    evidence_needed: "PE/PB 分位、卖方一致预期、可比汽车零部件估值"
+    check_cadence: "monthly"
+    next_review_date: "2026-12-31"
+    falsification_condition: "PE 回落至 20x 以下且执行器业务开始贡献显著利润"
+    status: active
+
+triggers:
+  price_triggers:
+    - id: T1
+      label: "T1 试仓(2–3成)"
+      type: price_band_ma_reclaim
+      threshold: "价 60–64 且 收盘站回 MA5 且 不再创新低"
+      params:
+        band: [60, 64]
+        ma: "ma5"
+        no_new_low_days: 5
+        volume_confirm_min: 1.0
+    - id: T2
+      label: "T2 主力仓(3–4成)"
+      type: price_band_volume_contraction
+      threshold: "价 57–59 且 量比5d≤0.7 且 价>54.5"
+      params:
+        band: [57, 59]
+        max_volume_ratio_5d: 0.7
+        floor: 54.5
+    - id: T3
+      label: "T3 右侧加注"
+      type: breakout_threshold
+      threshold: "放量收盘>67 且 量比≥1.5"
+      params:
+        threshold: 67.0
+        volume_ratio_min: 1.5
+
+  invalidation:
+    id: INV
+    label: "⛔ 生死线(无条件离场)"
+    type: price_below
+    threshold: "收盘<54.5"
+    params:
+      threshold: 54.5
+
+  fundamental_triggers:
+    announcement_window_days: 30
+    catalyst_keywords:
+      - "机器人"
+      - "执行器"
+      - "Optimus"
+      - "特斯拉"
+      - "定点"
+      - "订单"
+      - "量产"
+      - "泰国工厂"
+      - "墨西哥"
+      - "H股"
+      - "港交所"
+    risk_keywords:
+      - "减持"
+      - "问询函"
+      - "风险提示"
+      - "预减"
+      - "亏损"
+      - "终止"
+    negation_keywords:
+      - "澄清"
+      - "否认"
+      - "不实"
+      - "不存在"
+      - "未签署"
+      - "无重大"
+      - "传闻"
+
+  quality_checks:
+    critical_slots:
+      - quote
+      - history
+      - trend
+      - chip
+      - disclosure

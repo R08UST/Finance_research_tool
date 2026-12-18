@@ -123,6 +123,41 @@ def _select_best_bars(db, stock_code: str, start: date, end: date) -> Tuple[Opti
     return best_code, best_bars
 
 
+def _filter_df_until(df: Optional[pd.DataFrame], end: date) -> Optional[pd.DataFrame]:
+    """Strictly drop rows dated after *end* (inclusive cutoff, no future leak).
+
+    Used on the network fallback path during historical replay when either an
+    explicit ``target_date`` or a frozen ContextVar date is active.  If the
+    frame has no identifiable date column/index we fail closed (return an
+    empty frame) rather than risk leaking future bars.
+    """
+    if df is None or getattr(df, "empty", True):
+        return df
+
+    data = df.copy()
+    date_series = None
+    for col in ("date", "trade_date", "datetime", "日期"):
+        if col in data.columns:
+            date_series = data[col]
+            break
+    if date_series is None:
+        if isinstance(data.index, pd.DatetimeIndex):
+            date_series = pd.Series(data.index, index=data.index)
+        elif data.index.name and "date" in str(data.index.name).lower():
+            date_series = pd.Series(data.index, index=data.index)
+
+    if date_series is None:
+        logger.warning(
+            "load_history_df: network fallback frame has no date column; "
+            "dropping all rows to guarantee no future-data leak (end=%s)", end,
+        )
+        return data.iloc[0:0].reset_index(drop=True)
+
+    parsed = pd.to_datetime(date_series, errors="coerce")
+    mask = parsed.notna() & (parsed.dt.normalize() <= pd.Timestamp(end))
+    return data.loc[mask].reset_index(drop=True)
+
+
 def load_history_df(
     stock_code: str,
     days: int = 60,
@@ -136,12 +171,19 @@ def load_history_df(
     """
     from src.storage import get_db
 
-    # Resolve effective end date
+    # Resolve effective end date.  When target_date is explicit OR a frozen
+    # replay date is active, the network fallback must be hard-filtered to
+    # <= end so historical replay has zero future-data leakage.
+    frozen = get_frozen_target_date()
     if target_date is not None:
         end = target_date
+        cutoff_explicit = True
+    elif frozen is not None:
+        end = frozen
+        cutoff_explicit = True
     else:
-        frozen = get_frozen_target_date()
-        end = frozen if frozen else date.today()
+        end = date.today()
+        cutoff_explicit = False
 
     # Calendar-day buffer: ~1.8x trading days + margin for long holidays
     start = end - timedelta(days=int(days * 1.8) + 10)
@@ -167,7 +209,14 @@ def load_history_df(
         manager = _get_fetcher_manager()
         df, source = manager.get_daily_data(stock_code, days=days)
         if df is not None and not df.empty:
-            return df, source
+            if cutoff_explicit:
+                df = _filter_df_until(df, end)
+            if df is not None and not df.empty:
+                return df, source
+            logger.warning(
+                "load_history_df(%s): network fallback empty after <= %s filter",
+                stock_code, end,
+            )
     except Exception as e:
         logger.warning("load_history_df(%s): DataFetcherManager failed: %s", stock_code, e)
 

@@ -1,8 +1,8 @@
 {
   "name": "finance-research-tool",
   "displayName": "Finance Research Tool",
-  "description": "A-share / HK / US stock, ETF, fund + valuation / earnings / options / SEC filings / KOL crossover skills (15 skills).",
-  "version": "0.3.0",
+  "description": "A-share / HK / US stock, ETF, fund + valuation / earnings / options / SEC filings / KOL crossover two-layer fin-* skills with composite bundle fetch engine.",
+  "version": "0.4.0",
   "author": {
     "name": "Finance_research_tool contributors"
   },
@@ -21,5 +21,5 @@
     "kol-tracking",
     "agent-skills"
   ],
-  "skills": "./ai_cli/skills/"
+  "skills": "./skills/"
 }

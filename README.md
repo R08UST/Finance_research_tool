@@ -1,25 +1,36 @@
 # Finance_research_tool
 
-A self-contained **data-layer agent toolkit** for A-share / HK / US stocks, ETFs, open-end funds, portfolios, and backtests. Bundles a Python CLI plus 7 [Anthropic Agent Skills](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) so any compatible agent host (Claude Code / Codex / Cursor / OpenCode / Gemini CLI) can ingest market data and write the analysis itself.
+A self-contained **data-layer agent toolkit** for A-share / HK / US stocks, ETFs, open-end funds, portfolios, and backtests. Bundles a Python CLI plus 17 top-level `fin-*` [Anthropic Agent Skills](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) (a thin `fin-guide` router + 16 atomic skills) so any compatible agent host (Claude Code / Codex / Cursor / OpenCode / Gemini CLI) can ingest market data and write the analysis itself.
 
 > **No LLM key required on this side.** The CLI returns raw quotes / K-line / NAV / indicators / news / disclosures / sentiment as JSON — the calling agent does the reasoning.
 
 ## What's in the box
 
+Two-layer skills under top-level `skills/` (all `fin-*`; long schemas stay inside each skill's own `references/`):
+
 | Skill | Triggers (natural language) | CLI subcommand |
 |---|---|---|
-| `analyze-stock` | "帮我分析下 600519" / "看看 hk00700 和 AAPL" / "519066 这只基金怎么样" | `python -m ai_cli stock-data --codes ...` |
-| `market-review` | "今天大盘怎么样" / "帮我复盘下今天" / "美股昨晚什么情况" | `python -m ai_cli market-data` |
-| `analyze-portfolio` | "我现在持仓怎么样" / "浮盈多少" / "离止损还多远" | `python -m ai_cli portfolio-data` |
-| `backtest` | "bull_trend 历史胜率怎么样" / "项目里都有哪些策略" | `python -m ai_cli backtest-data ...` |
-| `strategy-analysis` | "用 chan_theory 看 600519" / "按 SEPA 这只能买吗" / "以箱体震荡评 510300" | `python -m ai_cli strategy-analyze --code ... --strategy ...` |
-| `analyze-disclosure` | "600519 最近有什么公告" / "有没有大股东减持" / "最近的财报披露" | `python -m ai_cli disclosure-data --code ...` |
-| `analyze-sentiment` | "茅台散户情绪怎么样" / "雪球热不热" / "东财热度榜上的位置" | `python -m ai_cli sentiment-data --code ...` |
-| `notebook-research` | "深度研究 600519" / "把茅台五粮液都放进白酒 notebook" | `python -m ai_cli notebook-sync --codes ...` |
+| `fin-guide` | router + offline capability discovery; simple quote → `bundle --profile snapshot` and stop | `bundle` / `capabilities` / `describe` / `doctor` |
+| `fin-stock` | "帮我分析下 600519" / "看看 hk00700 和 AAPL" / "519066 这只基金怎么样" | `stock-data --codes ...` |
+| `fin-market` | "今天大盘怎么样" / "帮我复盘下今天" / "美股昨晚什么情况" | `market-data` |
+| `fin-portfolio` | "我现在持仓怎么样" / "浮盈多少" / "离止损还多远" | `portfolio-data` |
+| `fin-strategy` | "bull_trend 历史胜率怎么样" / "用 chan_theory 看 600519" / "都有哪些策略" | `backtest-data ...` / `strategy-analyze ...` |
+| `fin-disclosure` | "600519 最近有什么公告" / "有没有大股东减持" | `disclosure-data --code ...` |
+| `fin-sentiment` | "茅台散户情绪怎么样" / "东财热度榜上的位置" | `sentiment-data --code ...` |
+| `fin-voice` | "KOL 怎么说 NVDA" / "新闻和散户声音交叉" | `voice-data --ticker ...` |
+| `fin-earnings` | "财报什么时候" / "这次财报超预期吗" | `earnings-data --code ...` |
+| `fin-estimates` | "一致预期多少" / "评级有没有上调" | `estimate-data --code ...` |
+| `fin-valuation` | "估值合理吗" / "DCF 值多少" / "CRM 估值压缩到什么程度" | `valuation-data ...` / `saas-valuation-data ...` |
+| `fin-quality` | "排雷" / "公司质量初筛" | `quality-screen-data --codes ...` |
+| `fin-verify` | "验算市值/PE" / "多源财务对不上" / "Benford 检测" | `verify-data --mode ...` |
+| `fin-funda` | "AAPL 最近的 10-Q" / "SEC filings" | `funda-data --ticker ...` |
+| `fin-options` | "AAPL covered call payoff" | `options-data --ticker ... --strategy ...` |
+| `fin-notebook` | "深度研究 600519" / "把茅台放进 notebook" | `notebook-sync --codes ...` |
+| `fin-bottleneck` | "AI 基建哪一环卡脖子" / "二三线隐形冠军" | — (methodology skill) |
 
-`analyze-stock` covers individual stocks, ETFs, and open-end mutual funds in one command — bundles are tagged with a `kind` field (`stock` / `etf` / `fund`) so the agent reads the right slots.
+`fin-stock` covers individual stocks, ETFs, and open-end mutual funds in one command — bundles are tagged with a `kind` field (`stock` / `etf` / `fund`) so the agent reads the right slots (and never applies technical analysis to `fund`).
 
-`strategy-analysis` returns the YAML rubric of one of [11 built-in strategies](strategies/) plus the data slots that strategy needs; the agent applies the rubric to the data. `analyze-disclosure` and `analyze-sentiment` are A-share-only (data sources don't cover HK / US).
+`fin-strategy` returns the YAML rubric of one of [11 built-in strategies](strategies/) plus the data slots that strategy needs; the agent applies the rubric to the data. `fin-disclosure`, `fin-sentiment`, and `fin-notebook` are A-share-only (data sources don't cover HK / US).
 
 ## Install
 
@@ -29,18 +40,27 @@ cd Finance_research_tool
 
 python -m venv .venv && source .venv/bin/activate     # or: uv venv && source .venv/bin/activate
 pip install -r requirements.txt
+# or install the project + one data backend:
+# pip install -e ".[data-cn]"     # akshare / efinance / baostock / pytdx
+# pip install -e ".[data-all]"    # + yfinance / tushare
 ```
 
-Smoke-check:
+All commands go through the unified executors at the repo root, which lock `.venv/bin/python` (no system Python fallback):
+
+- **Windows PowerShell / cmd.exe**: `scripts\fin.cmd <subcommand> [args...]`
+- **Git Bash / WSL / Linux / macOS**: `scripts/fin <subcommand> [args...]`
+
+Smoke-check (offline):
 
 ```bash
-python -m ai_cli backtest-data --list-strategies
-python -m ai_cli market-data --region cn
+scripts/fin capabilities
+scripts/fin describe stock-data
+scripts/fin doctor --offline
 ```
 
 ## Plug into an agent host
 
-Each host has a manifest at the repo root pointing `skills` → `./ai_cli/skills/`:
+Each host has a manifest at the repo root pointing `skills` → `./skills/`:
 
 | Host | Install command |
 |---|---|
@@ -50,78 +70,89 @@ Each host has a manifest at the repo root pointing `skills` → `./ai_cli/skills
 | OpenCode | add to `opencode.json`'s `plugin` array — see [`.opencode/INSTALL.md`](.opencode/INSTALL.md) |
 | Gemini CLI | `gemini extensions install <this-repo-url>` |
 
-**Runtime prerequisite for every host**: the agent must execute the CLI commands from this repo's root (or with this directory on `PYTHONPATH`), with the venv activated. Plugin manifests register skill metadata; they do not bundle the Python runtime.
+**Runtime prerequisite for every host**: the agent must execute the CLI commands from this repo's root (or with this directory on `PYTHONPATH`), with the venv available. Plugin manifests register skill metadata; they do not bundle the Python runtime.
 
-### Plugin variants (slim install)
-
-Don't need the full pack? Two scoped variants ship as zipped plugin trees on every GitHub Release:
-
-| Variant | Skills | Release asset |
-|---|---|---|
-| `finance-data` | analyze-stock, market-review, analyze-disclosure, analyze-sentiment, strategy-analysis | `finance-data.zip` |
-| `finance-portfolio` | analyze-portfolio, backtest | `finance-portfolio.zip` |
-
-`finance-data` is fully self-contained (data + market read-only). `finance-portfolio` requires a populated SQLite portfolio DB plus `.env` (STOCK_LIST / STOCK_HOLDINGS).
-
-Download the variant zip from the [Releases page](../../releases), extract, and point your agent host at the resulting directory (each variant has its own `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`).
-
-To build the variants locally for inspection or development:
+For local host discovery without plugin install, mirror the top-level skills into `.claude/skills/` (or `.agents/skills/`):
 
 ```bash
-python tools/build_plugin_variants.py            # outputs ./plugins/ (git-ignored)
-python tools/build_plugin_variants.py --out dist/plugin-variants
+python scripts/sync_host_skills.py                  # -> .claude/skills/
+python scripts/sync_host_skills.py --host agents    # -> .agents/skills/
+python scripts/sync_host_skills.py --check          # drift detection
 ```
 
-The `release-skills` workflow regenerates and re-zips the variants on every `v*` tag, so the Release assets always match `ai_cli/skills/`.
+Synced host directories are not committed; `--force` overwrites targets whose mtime is newer than the source.
+
+## Composite bundle fetch (`bundle`)
+
+One scenario request = one CLI call with a shared in-call cache, unified slot metadata and a sufficiency verdict:
+
+```bash
+scripts/fin bundle --profile <snapshot|watch|screen|pulse|earnings|deep> \
+  --codes 600519 [--detail summary|evidence|full] [--days N] [--out bundle.json]
+```
+
+| profile | slots |
+|---|---|
+| `snapshot` | quote + trend (history fetched once internally) |
+| `watch` | quote + 70d history + trend + chip + 30d disclosure + sentiment |
+| `screen` | quote + quality_screen + valuation + 30d disclosure |
+| `pulse` | quote + 65d history + trend + capital_flow + chip + 14d disclosure + sentiment + voice + benchmark |
+| `earnings` | quote + earnings + estimates + 60d disclosure (A 股) / funda (US) |
+| `deep` | quote + 252d history + trend + quality_screen + valuation + estimates + earnings + disclosure/funda + sentiment/voice |
+
+- Duplicate raw fetches are avoided: history is fetched once at the longest window and reused by `trend`; `voice` reuses/populates the same `sentiment` / `news` cache entries as the top-level slots.
+- Every slot has `slot_meta[slot]` = `status` (`ok` / `missing` / `stale` / `failed` / `not_applicable`), `source`, `observed_at`, `fetched_at`, `retryable`, `recovery`; top-level `sufficiency` = `level` (`complete` / `degraded` / `insufficient`), `missing_critical`, `missing_optional`.
+- `--detail` shapes stdout (`summary` / `evidence` / `full`); `--out` always writes the **full** bundle JSON to disk while stdout remains a single-line JSON payload at the requested detail level.
+- Open-end funds (`kind=fund`) mark stock-only slots `not_applicable`.
 
 ## Direct CLI usage
 
 ```bash
 # Individual stocks / ETFs / funds (mixed batch OK)
-python -m ai_cli stock-data --codes 600519
-python -m ai_cli stock-data --codes 600519,hk00700,AAPL,510300,519066
-python -m ai_cli stock-data --codes 600519 --no-news        # skip news
-python -m ai_cli stock-data --codes 600519 --days 120
-python -m ai_cli stock-data --codes 600519 --intel          # 6-dim deep research, ~30s
+scripts/fin stock-data --codes 600519
+scripts/fin stock-data --codes 600519,hk00700,AAPL,510300,519066
+scripts/fin stock-data --codes 600519 --no-news        # skip news
+scripts/fin stock-data --codes 600519 --days 120
+scripts/fin stock-data --codes 600519 --intel          # 6-dim deep research, ~30s
 
 # Market recap
-python -m ai_cli market-data
-python -m ai_cli market-data --region us
-python -m ai_cli market-data --top-n 15
+scripts/fin market-data
+scripts/fin market-data --region us
+scripts/fin market-data --top-n 15
 
 # Portfolio + risk snapshot
-python -m ai_cli portfolio-data
-python -m ai_cli portfolio-data --account-id 1 --include-positions
-python -m ai_cli portfolio-data --cost-method avg --as-of 2026-04-20
+scripts/fin portfolio-data
+scripts/fin portfolio-data --account-id 1 --include-positions
+scripts/fin portfolio-data --cost-method avg --as-of 2026-04-20
 
 # Backtest summary (read-only — does not run new backtests)
-python -m ai_cli backtest-data
-python -m ai_cli backtest-data --strategy bull_trend
-python -m ai_cli backtest-data --stock 600519 --limit 20
-python -m ai_cli backtest-data --list-strategies     # 11 built-in strategies
+scripts/fin backtest-data
+scripts/fin backtest-data --strategy bull_trend
+scripts/fin backtest-data --stock 600519 --limit 20
+scripts/fin backtest-data --list-strategies     # 11 built-in strategies
 
 # Strategy analysis (rubric + data; LLM applies the rubric)
-python -m ai_cli strategy-analyze --list-strategies
-python -m ai_cli strategy-analyze --code 600519 --strategy chan_theory
-python -m ai_cli strategy-analyze --code AAPL --strategy bull_trend --days 120
+scripts/fin strategy-analyze --list-strategies
+scripts/fin strategy-analyze --code 600519 --strategy chan_theory
+scripts/fin strategy-analyze --code AAPL --strategy bull_trend --days 120
 
 # A-share disclosures (cninfo filings)
-python -m ai_cli disclosure-data --code 600519
-python -m ai_cli disclosure-data --code 600519 --days 365 --limit 100
+scripts/fin disclosure-data --code 600519
+scripts/fin disclosure-data --code 600519 --days 365 --limit 100
 
 # A-share retail sentiment proxies
-python -m ai_cli sentiment-data --code 600519
+scripts/fin sentiment-data --code 600519
 
 # NotebookLM 深度研究（首次需 notebook-init 浏览器登录；约 200 MB chromium 二进制由 init 自动安装）
-python -m ai_cli notebook-init
-python -m ai_cli notebook-sync --codes 600519
-python -m ai_cli notebook-sync --codes 002594,300750 --notebook-name "新能源车 2026"
-python -m ai_cli notebook-list
-python -m ai_cli notebook-ask --code 600519 --q "近 3 年关联交易变化"
-python -m ai_cli notebook-delete --code 600519
+scripts/fin notebook-init
+scripts/fin notebook-sync --codes 600519
+scripts/fin notebook-sync --codes 002594,300750 --notebook-name "新能源车 2026"
+scripts/fin notebook-list
+scripts/fin notebook-ask --code 600519 --q "近 3 年关联交易变化"
+scripts/fin notebook-delete --code 600519
 ```
 
-Equivalent: `python ai_cli/cli.py <subcommand> ...`
+Run `scripts/fin capabilities` for every subcommand's markets / asset kinds / cost / side effects, and `scripts/fin describe <subcommand>` for exact parameter schemas and examples.
 
 ## Output contract
 
@@ -129,7 +160,7 @@ Equivalent: `python ai_cli/cli.py <subcommand> ...`
 - **stderr**: logs (`LOG_LEVEL` defaults to `WARNING`).
 - **Side effects**: no LLM calls; news search may hit SearXNG / Tavily / Brave / Bocha and cache results in a local SQLite file.
 - **Error model**: per-slot fallback. A failed slot becomes `{"error": "..."}` inside the bundle; bundle is still emitted. Top-level `errors[]` is populated only when every data source for a code fails (`code: "NO_DATA"`).
-- **Exit codes**: 0 = at least one slot succeeded, 1 = total failure, 2 = argparse, 3 = dependency missing.
+- **Exit codes**: 0 = at least one slot succeeded, 1 = total failure, 2 = bad args (including unknown `describe` subcommand), 3 = dependency missing / missing interpreter.
 
 Detailed JSON schemas live in each skill's `references/` folder.
 
@@ -137,27 +168,32 @@ Detailed JSON schemas live in each skill's `references/` folder.
 
 ```
 ai_cli/
-├── cli.py                     CLI entry; subcommand dispatch
+├── cli.py                     CLI entry; subcommand dispatch (25 subcommands)
+├── capabilities.py            offline capabilities / describe / doctor
 ├── __main__.py                python -m ai_cli
-├── skills/
-│   ├── analyze-stock/SKILL.md + references/
-│   ├── market-review/         (similarly)
-│   ├── analyze-portfolio/
-│   ├── backtest/
-│   ├── _validate.py           lints SKILL.md frontmatter + plugin manifests
-│   └── _package.py            zips each skill for upload
 └── tests/                     pytest unit tests (mocks every handler)
 
 src/
 ├── agent/tools/               pure-data handlers (analysis, backtest, fund, ...)
 ├── repositories/              SQLAlchemy DAO
-├── services/                  PortfolioService, BacktestService, history loader
+├── services/                  PortfolioService, BacktestService, bundle_service, ...
 ├── data/                      stock-name → code map
 ├── core/backtest_engine.py    backtest evaluator
 ├── stock_analyzer.py          MA / MACD / RSI / pattern computation
 ├── search_service.py          news search abstraction
 ├── storage.py                 SQLite ORM
 └── config.py                  env-var driven config
+
+skills/
+├── fin-guide/SKILL.md         thin router (simple quote -> bundle snapshot -> stop)
+├── fin-stock/SKILL.md + references/
+├── fin-valuation/ ...         each skill owns its own references/
+└── fin-bottleneck/ ...        16 atomic fin-* skills in total
+
+scripts/
+├── fin                        Git Bash / WSL / Linux / macOS executor (locks .venv)
+├── fin.cmd                    Windows cmd / PowerShell executor
+└── sync_host_skills.py        mirror skills/fin-* into .claude/skills or .agents/skills
 
 data_provider/                 multi-source fetchers (efinance / akshare / baostock / pytdx / tushare / yfinance / longbridge / tickflow) with auto-fallback
 
@@ -169,26 +205,27 @@ strategies/                    11 built-in YAML strategy descriptors
 .opencode/        OpenCode install instructions
 gemini-extension.json   Gemini CLI manifest
 
-tools/build_plugin_variants.py  generates slim variants (git-ignored ./plugins/)
-                                — finance-data + finance-portfolio
-                                — released as zipped assets, not committed
+tools/
+├── validate_skills.py         lint skills/fin-* + host manifests
+├── package_skills.py          zip each skill into dist/skills/
+└── build_plugin_variants.py   frozen/deprecated stub (exit 2 in v0.4)
 
 .github/workflows/
-├── skill-lint.yml             validates SKILL.md frontmatter on PR / push
-└── release-skills.yml         packages skills + variants on tag push, attaches to release
+├── skill-lint.yml             validates SKILL.md frontmatter/body/references + manifests
+└── release-skills.yml         validates + packages skill zips on tag push
 ```
 
 ## CI
 
-- **`skill-lint`** runs `python ai_cli/skills/_validate.py` on every PR that touches a skill or manifest. The validator checks SKILL.md frontmatter (`name` / `description` / size limits) and host manifests.
-- **`release-skills`** triggers on tag push (`v*`). It validates, runs `_package.py` to zip each skill, runs `tools/build_plugin_variants.py` to materialize the slim variants, and attaches all artifacts to the GitHub release.
+- **`skill-lint`** runs `python tools/validate_skills.py` on every PR / push that touches `skills/**`, the validator, or host manifests. It checks: frontmatter `name` matches folder and starts with `fin-`, description ≤ 1024 bytes, body ≤ 8192 bytes, no `$PY -m ai_cli` / bare `python -m ai_cli`, every referenced `references/` file resolves inside the same skill, and host manifest `skills` point to `./skills/`.
+- **`release-skills`** triggers on tag push (`v*`). It validates, packages each `skills/fin-*` into `dist/skills/*.zip`, and attaches all artifacts to the GitHub release (`fail_on_unmatched_files: true`).
 
 Run locally:
 
 ```bash
-python ai_cli/skills/_validate.py        # lint
-python ai_cli/skills/_package.py         # zip each skill into ai_cli/skills/_dist/
-python tools/build_plugin_variants.py    # regenerate plugins/ trees
+python tools/validate_skills.py          # lint
+python tools/package_skills.py           # zip each skill into dist/skills/
+python scripts/sync_host_skills.py --check
 ```
 
 ## License
