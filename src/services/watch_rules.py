@@ -1033,6 +1033,34 @@ def _evaluate_fundamentals(
     negation_kw = [str(k).lower() for k in fund.get("negation_keywords", [])]
 
     items, err = _disclosure_items(ctx["slots"].get("disclosure"))
+    # US/HK fallback: when A-share cninfo disclosure is explicitly not_applicable,
+    # inspect SEC EDGAR `funda.filings` if available instead of marking UNKNOWN.
+    disc_slot = ctx["slots"].get("disclosure")
+    if err is not None and isinstance(disc_slot, dict) and disc_slot.get("not_applicable"):
+        funda_slot = ctx["slots"].get("funda")
+        if isinstance(funda_slot, dict) and isinstance(funda_slot.get("filings"), list):
+            items = [
+                {
+                    "date": f.get("filed_date") or f.get("period_of_report"),
+                    "title": f"{f.get('type', '')} {f.get('primary_doc', '')}".strip(),
+                    "type": f.get("type", ""),
+                    "url": f.get("url", ""),
+                }
+                for f in funda_slot["filings"]
+                if isinstance(f, dict)
+            ]
+            err = None
+        else:
+            return {
+                "state": "NOT_TRIGGERED",
+                "window_days": window,
+                "hits": [],
+                "catalyst_hits": [],
+                "risk_hits": [],
+                "negation_hits": [],
+                "auto_confirms_fundamentals": False,
+                "reason": "非 A 股标的无 cninfo 公告槽位（SEC 8-K/10-Q 请配合 bundle --profile earnings/deep 或 fin-funda 复核）",
+            }
     if err is not None:
         return {
             "state": "UNKNOWN",

@@ -1,0 +1,101 @@
+code: "APP"
+name: AppLovin
+rule_version: 1
+
+thesis_baseline:
+  version: 1
+  created_at: "2026-12-18"
+  core_thesis: >-
+    AI 广告竞价引擎（AXON + MAX）具备极强现金转化与注销式回购（Q3 FCF $1.4B、EBITDA率 84%），
+    正以全现金收购 Criteo 切入电商与欧洲市场；持仓成本 $321.70，现价合理偏紧，以红线守护浮盈不追高。
+  red_lines:
+    - "KC-1 平台封杀：Apple App Store / Google Play 正式限制或封禁 AppLovin SDK 或归因能力 → 立即降级/离场"
+    - "KC-2 增长失速：单季营收 YoY < 20% 或连续 2 季 miss 指引中枢 → 减仓/重估"
+    - "KC-3 盈利质量崩塌：剔除 Criteo 一次性费用后核心 Adj. EBITDA 率 < 70%，或连续 2 季 FCF/NI < 0.7"
+    - "KC-4 资本配置失控：Criteo 收购加价 > 20% / 监管长期受阻，或停止回购转向股权稀释并购"
+    - "KC-5 浮盈保护底线：收盘有效跌破 MA60（$337）触发风控复核，铁律不让浮盈回吐穿 $321.70 成本线"
+
+hypotheses:
+  - id: H1
+    statement: "收购 Criteo（$1.5B 全现金）在 2027 年中如期交割并成功把 1.7 万家电商广告主数据导入 AXON，加速非游戏增长"
+    evidence_needed: "2027-02-10 电话会协同目标、欧美监管审批进展、2027Q1/Q2 有机电商广告增速"
+    check_cadence: "quarterly"
+    next_review_date: "2027-02-15"
+    falsification_condition: "监管长期受阻/交易加价 > 20%，或并购后有机电商增速失速且整体利润率大幅拖累"
+    status: active
+  - id: H2
+    statement: "新一代 AXON 模型支撑 2027 年维持高增与高利润率（跟踪营收 ~$10.5B、EPS ~$20.84、核心 EBITDA 率 > 80%）"
+    evidence_needed: "2027-02-10 Q4 财报与 Q1 2027 电商淡季指引、季度营收同比与 Adj. EBITDA 率"
+    check_cadence: "quarterly"
+    next_review_date: "2027-02-15"
+    falsification_condition: "单季营收 YoY < 20% 或核心 Adj. EBITDA 率跌破 70%"
+    status: active
+  - id: H3
+    statement: "SEC 调查于 2026-08 结案后，Apple / Google 平台政策与私人集体诉讼不演化为实质性封禁或业务中断"
+    evidence_needed: "SEC 8-K 重大事项披露、Apple/Google 开发者政策变更、联邦地区法院集体诉讼裁定"
+    check_cadence: "event"
+    next_review_date: "2027-03-31"
+    falsification_condition: "Apple 或 Google 正式宣布限制 AppLovin SDK / 归因能力，或 8-K 披露重大合规处罚"
+    status: active
+  - id: H4
+    statement: "强劲自由现金流（Q3 单季 $1.4B）与 $3.6B 回购授权持续推动股本净缩减（>3%/年），增厚每股收益"
+    evidence_needed: "每季 10-Q 实际回购金额与注销股数、OCF/NI 比率、净负债变化"
+    check_cadence: "quarterly"
+    next_review_date: "2027-02-15"
+    falsification_condition: "连续 2 季 FCF/NI < 0.7 或停止回购转向大规模股权稀释"
+    status: active
+  - id: H5
+    statement: "在 $450+ 估值区间（FY27E PE ~21.6x）且卖方极度拥挤（30 买 / 0 卖）背景下，严守 $321.70 成本安全垫不做盲目追高"
+    evidence_needed: "卖方预期修正趋势、季度业绩超/不及预期幅度、MA20($407.89)/MA60($337.03) 结构位置"
+    check_cadence: "monthly"
+    next_review_date: "2027-01-31"
+    falsification_condition: "收盘有效跌破 MA60（$337）且伴随基本面预期下修"
+    status: active
+
+triggers:
+  price_triggers:
+    - id: T1
+      label: "T1 强弱警戒·跌破MA20短线保护($408)"
+      type: price_below
+      threshold: "收盘<$408（跌破MA20强弱分界，复核是否锁盈减仓）"
+      params:
+        threshold: 408.0
+    - id: T2
+      label: "T2 冲高再平衡观察·放量站上$500"
+      type: breakout_threshold
+      threshold: "收盘>$500 且 量比≥1.5（评估浮盈>55%后是否小幅再平衡）"
+      params:
+        threshold: 500.0
+        volume_ratio_min: 1.5
+
+  invalidation:
+    id: INV
+    label: "⛔ INV 浮盈保护生死线·跌破MA60($337)"
+    type: price_below
+    threshold: "收盘<$337（跌破MA60中期保护线，严防回吐穿$321.70成本）"
+    params:
+      threshold: 337.0
+
+  fundamental_triggers:
+    announcement_window_days: 30
+    catalyst_keywords:
+      - "8-k"
+      - "10-q"
+      - "10-k"
+      - "criteo"
+      - "axon"
+    risk_keywords:
+      - "8-k"
+      - "sec"
+      - "apple"
+      - "google"
+      - "lawsuit"
+    negation_keywords:
+      - "clarification"
+      - "denies"
+
+  quality_checks:
+    critical_slots:
+      - quote
+      - history
+      - trend
